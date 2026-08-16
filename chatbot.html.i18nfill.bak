@@ -1,0 +1,977 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <title data-i18n-ar="المساعد الذكي 🤖 | DocuMind AI Assistant" data-i18n-en="AI Assistant 🤖 | DocuMind AI Assistant">المساعد الذكي 🤖 | DocuMind AI Assistant</title>
+    <meta
+      content="Ask DocuMind's real AI assistant about any Egyptian government service."
+      name="description"
+    />
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+    <script src="https://js.puter.com/v2/"></script>
+    <style>
+      :root {
+        --chat-bg: #0b1220;
+        --chat-bg-2: #111c2d;
+        --chat-panel: rgba(15, 23, 42, 0.9);
+        --chat-panel-strong: rgba(13, 19, 31, 0.98);
+        --chat-border: rgba(148, 163, 184, 0.18);
+        --chat-soft: rgba(148, 163, 184, 0.08);
+        --chat-user: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+        --chat-bot: rgba(17, 24, 39, 0.88);
+        --chat-text: #e5eefb;
+        --chat-muted: #9aa9c3;
+        --chat-accent: #7dd3fc;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at top, rgba(59, 130, 246, 0.18), transparent 30%),
+          linear-gradient(180deg, #070d18 0%, #0b1220 100%);
+        color: var(--chat-text);
+      }
+
+      .container.py-4 {
+        max-width: 1480px;
+      }
+
+      .chat-sidebar {
+        height: 82vh;
+        overflow-y: auto;
+        background: rgba(12, 18, 29, 0.9);
+        border: 1px solid var(--chat-border);
+        border-radius: 22px;
+        padding: 1rem;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+      }
+      html[dir='rtl'] .chat-sidebar {
+        border-left: none;
+        border-right: 1px solid var(--chat-border);
+      }
+      .chat-history-item {
+        padding: 0.75rem 0.9rem;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.18s ease;
+        font-size: 0.86rem;
+        border: 1px solid transparent;
+        color: var(--chat-text);
+        background: transparent;
+      }
+      .chat-history-item:hover {
+        background: rgba(125, 211, 252, 0.08);
+        border-color: rgba(125, 211, 252, 0.08);
+      }
+      .chat-history-item.pinned {
+        font-weight: 700;
+        color: var(--chat-accent);
+        background: rgba(125, 211, 252, 0.08);
+        border-color: rgba(125, 211, 252, 0.12);
+      }
+
+      .chat-window {
+        height: 66vh;
+        min-height: 520px;
+        overflow-y: auto;
+        background: rgba(7, 13, 22, 0.72);
+        border: 1px solid var(--chat-border);
+        border-radius: 24px;
+        padding: 1.15rem 1.25rem;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+      }
+      .chat-window::-webkit-scrollbar {
+        width: 8px;
+      }
+      .chat-window::-webkit-scrollbar-thumb {
+        background: rgba(148,163,184,0.28);
+        border-radius: 8px;
+      }
+
+      .msg {
+        position: relative;
+        max-width: min(78%, 860px);
+        margin: 0.9rem 0;
+        padding: 0.9rem 1rem 1.8rem 1rem;
+        border-radius: 20px;
+        line-height: 1.7;
+        font-size: 0.97rem;
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        box-shadow: 0 12px 36px rgba(2, 6, 23, 0.18);
+      }
+      .msg.bot {
+        margin-right: auto;
+        background: rgba(17, 24, 39, 0.9);
+        color: var(--chat-text);
+        border-radius: 22px 22px 22px 8px;
+      }
+      .msg.user {
+        margin-left: auto;
+        background: var(--chat-user);
+        color: #f8fafc;
+        border: none;
+        border-radius: 22px 22px 8px 22px;
+      }
+      .msg .text-muted {
+        color: var(--chat-muted) !important;
+      }
+      .msg.user .text-muted {
+        color: rgba(255,255,255,0.72) !important;
+      }
+
+      .msg .btn {
+        border: 1px solid transparent;
+        background: rgba(255,255,255,0.05);
+        color: inherit;
+        min-width: 30px;
+        height: 30px;
+        border-radius: 8px;
+      }
+      .msg .btn:hover {
+        background: rgba(255,255,255,0.12);
+      }
+      .msg.user .btn {
+        background: rgba(255,255,255,0.08);
+      }
+      .msg.user .btn:hover {
+        background: rgba(255,255,255,0.14);
+      }
+
+      .typing-cursor::after {
+        content: '▌';
+        animation: blink 0.7s step-end infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .speak-btn {
+        background: transparent;
+        border: 0;
+        color: var(--chat-accent);
+        opacity: 0.9;
+        cursor: pointer;
+        padding: 2px 6px;
+      }
+      .speak-btn:hover {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+
+      #quick {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 0.5rem 0 0.9rem;
+      }
+      #quick .btn,
+      .tool-btn {
+        background: rgba(148,163,184,0.06);
+        border: 1px solid rgba(148,163,184,0.18);
+        color: #dfeafc;
+        border-radius: 999px;
+        padding: 0.5rem 0.9rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+      }
+      #quick .btn:hover,
+      .tool-btn:hover {
+        background: rgba(125, 211, 252, 0.08);
+        border-color: rgba(125, 211, 252, 0.28);
+        color: #f4fbff;
+      }
+      .tool-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 0 0 0.8rem;
+      }
+      .tool-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 0.95rem;
+        background: rgba(59,130,246,0.08);
+        border-color: rgba(96,165,250,0.2);
+      }
+      .tool-btn i {
+        font-size: 0.95rem;
+      }
+
+      .input-group {
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(148,163,184,0.18);
+        background: rgba(15, 23, 42, 0.9);
+        box-shadow: 0 10px 28px rgba(2, 6, 23, 0.2);
+      }
+      .input-group .input-group-text,
+      .input-group .form-control,
+      .input-group .btn {
+        border: none;
+        background: transparent;
+        color: var(--chat-text);
+      }
+      .input-group .form-control {
+        height: 58px;
+        padding: 0.9rem 1rem;
+        font-size: 1rem;
+        background: transparent;
+      }
+      .input-group .form-control::placeholder {
+        color: var(--chat-muted);
+      }
+      .input-group .btn-brand {
+        margin: 0.4rem;
+        border-radius: 14px;
+        height: 42px;
+        padding: 0 1.2rem;
+      }
+      .attach-btn {
+        width: 52px;
+        min-width: 52px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-right: 1px solid rgba(148,163,184,0.12);
+        color: var(--chat-muted);
+        background: rgba(148,163,184,0.02);
+      }
+
+      .btn-outline-info,
+      .btn-outline-secondary,
+      .btn-outline-brand {
+        border-radius: 12px;
+        font-weight: 700;
+      }
+
+      .icon-box {
+        background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+        box-shadow: 0 10px 24px rgba(14, 165, 233, 0.32);
+      }
+
+      #aiHeaderTitle {
+        color: #f8fbff;
+      }
+      #aiPersonaBadge {
+        background: rgba(148, 163, 184, 0.08);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        color: #dbeafe;
+      }
+
+      @media (max-width: 991.98px) {
+        .chat-sidebar {
+          height: auto;
+          max-height: 280px;
+        }
+        .chat-window {
+          height: 60vh;
+          min-height: 420px;
+        }
+      }
+      @media (max-width: 767.98px) {
+        .msg {
+          max-width: 92%;
+          font-size: 0.94rem;
+        }
+        .input-group .form-control {
+          height: 54px;
+        }
+      }
+    </style>
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body>
+    <div id="nav"></div>
+    <div class="container py-4">
+      <div class="row g-4">
+        <!-- Chat History Sidebar -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="card-brand p-3 chat-sidebar">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h6 class="fw-bold mb-0" data-i18n="chat.history">
+                <i class="bi bi-clock-history text-primary me-1"></i>
+                سجل المحادثات
+              </h6>
+              <button
+                class="btn btn-sm btn-outline-danger"
+                onclick="clearHistory()"
+                title="حذف الكل"
+                data-i18n-title="chat.clear_all"
+              >
+                <i class="bi bi-trash3"></i>
+              </button>
+            </div>
+            <input
+              type="text"
+              class="form-control form-control-sm mb-2"
+              id="historySearch"
+              placeholder="ابحث في المحادثات..."
+              data-i18n-ph="chat.search_history"
+              oninput="renderHistoryList()"
+            />
+            <div id="historyList">
+            <p class="text-muted small text-center py-3" data-i18n="chat.history.empty">لا توجد محادثات سابقة.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="col-lg-9">
+          <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-box m-0" style="width: 48px; height: 48px; font-size: 1.4rem">
+                <i class="bi bi-robot"></i>
+              </div>
+              <div>
+                <h4 class="fw-bold mb-0" id="aiHeaderTitle" data-i18n-ar="المساعد الحكومي الذكي" data-i18n-en="المساعد الحكومي الذكي">المساعد الحكومي الذكي</h4>
+                <span class="badge bg-light text-dark small border" id="aiPersonaBadge" data-i18n-ar="شخصية: رسمية احترافية" data-i18n-en="شخصية: رسمية احترافية">شخصية: رسمية احترافية</span>
+              </div>
+            </div>
+            <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-info fw-bold" onclick="openTelegramModal()" data-i18n="chat.telegram_btn">
+                <i class="bi bi-telegram me-1"></i>
+                بوت Telegram 🤖
+              </button>
+            <button class="btn btn-sm btn-outline-secondary" onclick="startNewChat()" data-i18n="chat.new">
+                <i class="bi bi-plus-circle me-1"></i>
+                جديد
+              </button>
+              <button
+                class="btn btn-sm btn-outline-brand"
+                data-bs-toggle="modal"
+                data-bs-target="#aiSettings"
+              data-i18n="chat.settings_btn"
+            >
+              <i class="bi bi-gear me-1"></i>
+              تخصيص الـ AI
+            </button>
+            </div>
+          </div>
+
+          <div class="chat-window mb-3" id="chat"></div>
+
+          <div class="tool-row" id="toolRow"></div>
+          <div class="d-flex flex-wrap gap-2 mb-2" id="quick"></div>
+
+          <form
+            onsubmit="
+              event.preventDefault();
+              send();
+            "
+          >
+            <div class="input-group">
+              <label class="input-group-text attach-btn" title="Attach file" for="aiAttach" style="cursor:pointer">
+                <i class="bi bi-paperclip"></i>
+              </label>
+              <input id="aiAttach" type="file" accept="image/*,.pdf,.doc,.docx" style="display:none" onchange="handleAIUpload(this.files)" />
+
+              <input
+                autocomplete="off"
+                class="form-control form-control-lg"
+                data-i18n-ph="chat.placeholder"
+                id="inp"
+                placeholder="اكتب سؤالك…"
+                aria-label="Chat input"
+              />
+              <button class="btn btn-brand" id="sendBtn" aria-label="Send">
+                <i class="bi bi-send"></i>
+              </button>
+            </div>
+          </form>
+          <p class="text-muted small mt-2 text-center" id="engineNote" data-i18n-ar="Real AI · Gemini / OpenAI / Puter" data-i18n-en="Real AI · Gemini / OpenAI / Puter">Real AI · Gemini / OpenAI / Puter</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI settings modal -->
+    <div class="modal fade" id="aiSettings" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">
+              <i class="bi bi-robot text-primary me-2"></i>
+              تخصيص المساعد والذكاء الاصطناعي
+            </h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label small fw-bold" data-i18n-ar="اسم المساعد الذكي" data-i18n-en="اسم المساعد الذكي">اسم المساعد الذكي</label>
+              <input
+                type="text"
+                class="form-control"
+                id="setAINameInp"
+                placeholder="المساعد الحكومي الذكي"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-bold" data-i18n-ar="شخصية وأسلوب الرد (Persona)" data-i18n-en="شخصية وأسلوب الرد (Persona)">شخصية وأسلوب الرد (Persona)</label>
+              <select class="form-select" id="setAIPersonaSelect">
+                <option value="professional" data-i18n-ar="🏛️ رسمية احترافية (موظف حكومي)" data-i18n-en="🏛️ رسمية احترافية (موظف حكومي)">🏛️ رسمية احترافية (موظف حكومي)</option>
+                <option value="friendly" data-i18n-ar="🤝 ودية وبسيطة (صديق)" data-i18n-en="🤝 ودية وبسيطة (صديق)">🤝 ودية وبسيطة (صديق)</option>
+                <option value="student" data-i18n-ar="🎓 معلم صبور (مبسط للشباب)" data-i18n-en="🎓 معلم صبور (مبسط للشباب)">🎓 معلم صبور (مبسط للشباب)</option>
+                <option value="gov_employee" data-i18n-ar="🏛️ موظف حكومي خبير 25 عاماً" data-i18n-en="🏛️ موظف حكومي خبير 25 عاماً">🏛️ موظف حكومي خبير 25 عاماً</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-bold" data-i18n-ar="مزود الخدمة (AI Provider)" data-i18n-en="مزود الخدمة (AI Provider)">مزود الخدمة (AI Provider)</label>
+              <select class="form-select" id="setProvider">
+                <option value="auto" data-i18n-ar="Auto (Gemini → OpenAI → Puter)" data-i18n-en="Auto (Gemini → OpenAI → Puter)">Auto (Gemini → OpenAI → Puter)</option>
+                <option value="gemini" data-i18n-ar="Google Gemini" data-i18n-en="Google Gemini">Google Gemini</option>
+                <option value="openai" data-i18n-ar="OpenAI" data-i18n-en="OpenAI">OpenAI</option>
+                <option value="puter" data-i18n-ar="Puter.js (free, no key)" data-i18n-en="Puter.js (free, no key)">Puter.js (free, no key)</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-bold" data-i18n-ar="Gemini API key" data-i18n-en="Gemini API key">Gemini API key</label>
+              <input class="form-control" id="setGemini" placeholder="AIza..." type="password" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-bold" data-i18n-ar="OpenAI API key" data-i18n-en="OpenAI API key">OpenAI API key</label>
+              <input class="form-control" id="setOpenAI" placeholder="sk-..." type="password" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-brand" id="saveAI" data-bs-dismiss="modal" data-i18n-ar="حفظ التعديلات" data-i18n-en="حفظ التعديلات">حفظ التعديلات</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script src="assets/js/ai.js?v=3.7"></script>
+    <script>
+      const chat = document.getElementById('chat');
+      let conversationHistory = [];
+      let currentSessionId = Date.now();
+
+      function renderHeaderInfo() {
+        document.getElementById('aiHeaderTitle').textContent = getAIName();
+        const personaNames = {
+          professional: 'شخصية: رسمية احترافية',
+          friendly: 'شخصية: ودية وبسيطة',
+          student: 'شخصية: معلم صبور',
+          gov_employee: 'شخصية: موظف خبير',
+        };
+        document.getElementById('aiPersonaBadge').textContent =
+          personaNames[getAIPersona()] || 'شخصية: رسمية';
+      }
+
+      function md(s) {
+        return sanitizeHTML(s)
+          .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+          .replace(/^#{1,3}\s+(.*)$/gm, '<strong>$1</strong>')
+          .replace(/^\s*[-*]\s+(.*)$/gm, '<li style="margin:.2rem 0">$1</li>')
+          .replace(/(<li.*<\/li>)/gs, '<ul class="ps-3 mb-1">$1</ul>')
+          .replace(/\n/g, '<br>');
+      }
+
+      function bubble(html, who, rawText = '') {
+        const d = document.createElement('div');
+        d.className = 'msg ' + who;
+        d.style.cssText =
+          'margin:.5rem 0;padding:.75rem 1rem;border-radius:14px;max-width:85%;position:relative;' +
+          (who === 'user'
+            ? 'background:var(--gradient);color:#fff;margin-' +
+              (getLang() === 'ar' ? 'left' : 'right') +
+              ':auto;'
+            : 'background:rgba(33,150,243,.06);border:1px solid rgba(33,150,243,.10);color:var(--text)');
+
+        // Timestamp
+        const ts = document.createElement('div');
+        ts.className = 'text-muted';
+        ts.style.fontSize = '.72rem';
+        ts.style.position = 'absolute';
+        ts.style.bottom = '6px';
+        ts.style.right = getLang() === 'ar' ? 'auto' : '8px';
+        ts.style.left = getLang() === 'ar' ? '8px' : 'auto';
+        ts.textContent = new Date().toLocaleTimeString();
+
+
+        // Build speak button when available
+        let speakBtnHtml = '';
+        if (who === 'bot' && rawText) {
+          speakBtnHtml = `<button class="speak-btn ms-2" onclick="speakText(decodeURIComponent('${encodeURIComponent(rawText)}'))" title="قراءة صوتية"><i class="bi bi-volume-up-fill fs-5"></i></button>`;
+        }
+
+        // Copy button
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'btn btn-sm small';
+        copyBtn.style.marginLeft = '8px';
+        copyBtn.innerHTML = '<i class="bi bi-clipboard"></i>';
+        copyBtn.title = t('common.copied');
+        copyBtn.onclick = () => {
+          try {
+            navigator.clipboard.writeText(rawText || d.innerText || '').then(() => {
+              toast(t('common.copied'), 'success');
+            });
+          } catch (e) {
+            console.warn('copy failed', e);
+          }
+        };
+
+        d.innerHTML = `<div style="padding-right:6px" data-i18n-ar="${html}" data-i18n-en="${html}">${html}</div>`;
+        if (who === 'bot') d.appendChild(ts);
+        d.appendChild(copyBtn);
+        if (who === 'bot' && rawText) {
+          const regenBtn = document.createElement('button');
+          regenBtn.className = 'btn btn-sm small';
+          regenBtn.style.marginLeft = '6px';
+          regenBtn.innerHTML = '<i class="bi bi-arrow-clockwise"></i>';
+          regenBtn.title = 'Regenerate';
+          regenBtn.onclick = (e) => { e.stopPropagation(); regenerateLast(); };
+          d.appendChild(regenBtn);
+
+          const stopBtn = document.createElement('button');
+          stopBtn.className = 'btn btn-sm small';
+          stopBtn.style.marginLeft = '6px';
+          stopBtn.innerHTML = '<i class="bi bi-stop-fill"></i>';
+          stopBtn.title = 'Stop';
+          stopBtn.onclick = (e) => { e.stopPropagation(); stopAI(); };
+          d.appendChild(stopBtn);
+        }
+
+        chat.appendChild(d);
+        chat.scrollTop = chat.scrollHeight;
+        return d;
+      }
+
+      function initQuickPills() {
+        const QUICKS =
+          getLang() === 'ar'
+            ? [
+                'جواز سفر',
+                'بطاقة رقم قومي',
+                'رخصة قيادة',
+                'شهادة ميلاد',
+                'فيش وتشبيه',
+                'تلخيص إجراءات',
+                'ترجمة وثيقة',
+              ]
+            : [
+                'Passport',
+                'National ID',
+                'Driving license',
+                'Birth certificate',
+                'Criminal record',
+                'Summarize steps',
+                'Translate doc',
+              ];
+        document.getElementById('quick').innerHTML = QUICKS.map(
+          q =>
+            `<button type="button" class="btn btn-sm btn-outline-primary" onclick="quickSend('${q}')" data-i18n-ar="${q}" data-i18n-en="${q}">${q}</button>`
+        ).join('');
+      }
+
+      function renderToolButtons() {
+        const tools = getLang() === 'ar'
+          ? [
+              { key: 'image', icon: 'bi-image', label: 'إنشاء صورة' },
+              { key: 'upload', icon: 'bi-upload', label: 'رفع صورة' },
+              { key: 'pdf', icon: 'bi-file-earmark-pdf', label: 'تلخيص PDF' },
+              { key: 'vision', icon: 'bi-eye', label: 'تحليل صورة' },
+            ]
+          : [
+              { key: 'image', icon: 'bi-image', label: 'Generate image' },
+              { key: 'upload', icon: 'bi-upload', label: 'Upload image' },
+              { key: 'pdf', icon: 'bi-file-earmark-pdf', label: 'Summarize PDF' },
+              { key: 'vision', icon: 'bi-eye', label: 'Analyze image' },
+            ];
+        document.getElementById('toolRow').innerHTML = tools.map(tool =>
+          `<button type="button" class="tool-btn" data-tool="${tool.key}" aria-label="${tool.label}"><i class="bi ${tool.icon}"></i><span data-i18n-ar="${tool.label}" data-i18n-en="${tool.label}">${tool.label}</span></button>`
+        ).join('');
+
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+          btn.onclick = () => triggerTool(btn.dataset.tool);
+        });
+      }
+
+      function quickSend(val) {
+        document.getElementById('inp').value = val;
+        send();
+      }
+
+      async function triggerTool(toolKey) {
+        const input = document.getElementById('inp');
+        const attachInput = document.getElementById('aiAttach');
+
+        if (toolKey === 'upload' || toolKey === 'vision') {
+          attachInput.accept = 'image/*,.pdf,.doc,.docx';
+          attachInput.click();
+          return;
+        }
+
+        if (toolKey === 'pdf') {
+          attachInput.accept = '.pdf,.doc,.docx';
+          attachInput.click();
+          return;
+        }
+
+        if (toolKey === 'image') {
+          const prompt = getLang() === 'ar'
+            ? 'اصنع صورة واقعية وقوية لواجهة منصة خدمات حكومية مصرية حديثة، ألوان زرقاء داكنة، تصميم احترافي، شعار DocuMind، واجهة UI sleek.'
+            : 'Create a realistic modern hero image for an Egyptian government services platform, dark blue branding, premium UI, clean ChatGPT-like design.';
+          try {
+            const imageResult = await generateImageFromPrompt(prompt);
+            if (imageResult) {
+              const html = typeof imageResult === 'string' ? `<img src="${imageResult}" style="max-width:100%;border-radius:16px;border:1px solid rgba(148,163,184,.2);" loading="lazy"  loading="lazy"/ loading="lazy">` : imageResult;
+              bubble(html, 'bot', prompt);
+            } else {
+              bubble(getLang() === 'ar'
+                ? 'أنا جاهز لإنشاء الصورة، فقط اضغط على زر “إنشاء صورة” مرة أخرى بعد ضبط مزود الصور في الخادم.'
+                : 'Image generation is ready; set the image provider in the backend to enable direct creation.', 'bot', prompt);
+            }
+          } catch (e) {
+            bubble(getLang() === 'ar' ? 'تعذّر إنشاء الصورة الآن. جرّب مرة أخرى أو استخدم رفع صورة/ملف.' : 'Image generation is unavailable right now. Try again or upload a file.', 'bot', prompt);
+          }
+          return;
+        }
+      }
+
+      async function generateImageFromPrompt(prompt) {
+        try {
+          if (window.puter && puter.ai && typeof puter.ai.image === 'function') {
+            const res = await puter.ai.image(prompt);
+            return typeof res === 'string' ? res : (res && res.url) || res;
+          }
+          if (window.puter && puter.ai && typeof puter.ai.createImage === 'function') {
+            const res = await puter.ai.createImage(prompt);
+            return typeof res === 'string' ? res : (res && res.url) || res;
+          }
+        } catch (e) {
+          console.warn('generate image failed', e);
+        }
+        return null;
+      }
+
+      renderHeaderInfo();
+      renderToolButtons();
+      bubble(
+        t('chat.hello'),
+        'bot',
+        'أهلاً بك! أنا مساعد دوكيومايند الذكي. اسألني عن أي خدمة حكومية، أرفع صورة أو PDF، أو أقم بإنشاء صورة تصميمية.'
+      );
+      initQuickPills();
+
+      // Modal settings wiring
+      const sp = document.getElementById('setProvider'),
+        sg = document.getElementById('setGemini'),
+        so = document.getElementById('setOpenAI');
+      const saName = document.getElementById('setAINameInp'),
+        saPersona = document.getElementById('setAIPersonaSelect');
+
+      sp.value = AI_CONFIG.provider || 'auto';
+      // Do NOT prefill API keys on the client. Keys must be configured on the server and not stored in the browser.
+      try { sg.value = ''; } catch (e) {}
+      try { so.value = ''; } catch (e) {}
+      saName.value = getAIName();
+      saPersona.value = getAIPersona();
+      // Inform user inside modal that keys are server-side only
+      const aiSettingsNote = document.createElement('div');
+      aiSettingsNote.className = 'alert alert-warning small mt-2';
+      aiSettingsNote.textContent = 'For security, do not store API keys in the browser. Configure AI keys on the server and use the server proxy.';
+      const modalBody = document.querySelector('#aiSettings .modal-body');
+      if (modalBody && !modalBody.querySelector('.ai-server-note')) {
+        aiSettingsNote.classList.add('ai-server-note');
+        modalBody.insertBefore(aiSettingsNote, modalBody.firstChild);
+      }
+
+      document.getElementById('saveAI').onclick = () => {
+        const gemVal = sg.value.trim();
+        const openVal = so.value.trim();
+        if (gemVal || openVal) {
+          toast('For security, client-side API keys are disabled. Configure AI on the server and use the server proxy (recommended).', 'warning');
+        }
+        // Do NOT persist client-side provider keys. Server-side proxy will be used instead.
+        saveAISettings({
+          provider: sp.value,
+          geminiKey: '',
+          openaiKey: '',
+        });
+        // Clear input fields to avoid accidental retention
+        sg.value = '';
+        so.value = '';
+        setAIName(saName.value.trim() || 'المساعد الحكومي الذكي');
+        setAIPersona(saPersona.value);
+        renderHeaderInfo();
+        toast('تم حفظ تخصيص المساعد والـ AI ✓', 'success');
+      };
+
+      async function send() {
+        const inp = document.getElementById('inp'),
+          btn = document.getElementById('sendBtn');
+        const v = inp.value.trim();
+        if (!v) return;
+        bubble(sanitizeHTML(v), 'user');
+        inp.value = '';
+        btn.disabled = true;
+        const thinking = bubble('<em class="typing-cursor" data-i18n-ar="&#39; + t(&#39;chat.thinking&#39;) + &#39;" data-i18n-en="&#39; + t(&#39;chat.thinking&#39;) + &#39;">' + t('chat.thinking') + '</em>', 'bot');
+        conversationHistory.push({ role: 'user', content: v });
+
+        // Abort any previous in-flight request
+        if (window.currentAIController) {
+          try { window.currentAIController.abort(); } catch (e) { console.warn('abort previous', e); }
+        }
+        window.currentAIController = new AbortController();
+
+        try {
+          const { text, provider } = await askAI(conversationHistory, null, { signal: window.currentAIController.signal });
+          thinking.className = thinking.className.replace('typing-cursor', '');
+          thinking.innerHTML = `<div class="d-flex justify-content-between align-items-start"><div data-i18n-ar="${md(text)}" data-i18n-en="${md(text)}">${md(text)}</div><button class="speak-btn ms-2" onclick="speakText(decodeURIComponent('${encodeURIComponent(text)}'))" title="قراءة صوتية"><i class="bi bi-volume-up-fill fs-5"></i></button></div>`;
+          conversationHistory.push({ role: 'assistant', content: text });
+          document.getElementById('engineNote').textContent = 'Answered by: ' + provider;
+          if (typeof TelegramSync !== 'undefined' && TelegramSync.sendNotification) {
+            TelegramSync.sendNotification('🧑 ' + v + '\n\n🤖 ' + text);
+          }
+          saveCurrentSession(v, text);
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            thinking.innerHTML = '<span class="text-muted small" data-i18n-ar="Generation stopped." data-i18n-en="Generation stopped.">Generation stopped.</span>';
+          } else {
+            thinking.innerHTML =
+              '<span class="text-danger" data-i18n-ar="&#39; +
+              t(&#39;chat.err&#39;) +
+              &#39;" data-i18n-en="&#39; +
+              t(&#39;chat.err&#39;) +
+              &#39;">' +
+              t('chat.err') +
+              '</span><br><small class="text-muted" data-i18n-ar="&#39; +
+              sanitizeHTML(err &amp;&amp; err.message ? err.message : String(err)).slice(0, 300) +
+              &#39;" data-i18n-en="&#39; +
+              sanitizeHTML(err &amp;&amp; err.message ? err.message : String(err)).slice(0, 300) +
+              &#39;">' +
+              sanitizeHTML(err && err.message ? err.message : String(err)).slice(0, 300) +
+              '</small>';
+          }
+        } finally {
+          btn.disabled = false;
+          inp.focus();
+          chat.scrollTop = chat.scrollHeight;
+          window.currentAIController = null;
+        }
+      }
+
+      function stopAI(){
+        if (window.currentAIController) {
+          try{ window.currentAIController.abort(); } catch(e){ console.warn('stop error', e); }
+          toast(getLang && getLang() === 'ar' ? 'تم إيقاف التوليد' : 'Generation stopped', 'info');
+        } else {
+          toast(getLang && getLang() === 'ar' ? 'لا يوجد توليد جارٍ' : 'No generation in progress', 'warning');
+        }
+      }
+
+      async function regenerateLast() {
+        // Find last user message
+        const rev = [...conversationHistory].slice().reverse();
+        const lastUser = rev.find(m => m.role === 'user');
+        if (!lastUser) { toast('لا توجد رسالة سابقة لإعادة التوليد', 'warning'); return; }
+
+        // push a new user message entry and ask again
+        conversationHistory.push({ role: 'user', content: lastUser.content });
+
+        // Abort previous
+        if (window.currentAIController) {
+          try { window.currentAIController.abort(); } catch (e) { console.warn('abort', e); }
+        }
+        window.currentAIController = new AbortController();
+
+        const thinking = bubble('<em class="typing-cursor" data-i18n-ar="&#39; + t(&#39;chat.thinking&#39;) + &#39;" data-i18n-en="&#39; + t(&#39;chat.thinking&#39;) + &#39;">' + t('chat.thinking') + '</em>', 'bot');
+        try {
+          const { text, provider } = await askAI(conversationHistory, null, { signal: window.currentAIController.signal });
+          thinking.className = thinking.className.replace('typing-cursor', '');
+          thinking.innerHTML = `<div class="d-flex justify-content-between align-items-start"><div data-i18n-ar="${md(text)}" data-i18n-en="${md(text)}">${md(text)}</div><button class="speak-btn ms-2" onclick="speakText(decodeURIComponent('${encodeURIComponent(text)}'))" title="قراءة صوتية"><i class="bi bi-volume-up-fill fs-5"></i></button></div>`;
+          conversationHistory.push({ role: 'assistant', content: text });
+          document.getElementById('engineNote').textContent = 'Answered by: ' + provider;
+          saveCurrentSession(lastUser.content, text);
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            thinking.innerHTML = '<span class="text-muted small" data-i18n-ar="Generation stopped." data-i18n-en="Generation stopped.">Generation stopped.</span>';
+          } else {
+            thinking.innerHTML = '<span class="text-danger" data-i18n-ar="&#39; + t(&#39;chat.err&#39;) + &#39;" data-i18n-en="&#39; + t(&#39;chat.err&#39;) + &#39;">' + t('chat.err') + '</span><br><small class="text-muted" data-i18n-ar="&#39; + sanitizeHTML(err &amp;&amp; err.message ? err.message : String(err)).slice(0, 300) + &#39;" data-i18n-en="&#39; + sanitizeHTML(err &amp;&amp; err.message ? err.message : String(err)).slice(0, 300) + &#39;">' + sanitizeHTML(err && err.message ? err.message : String(err)).slice(0, 300) + '</small>';
+          }
+        } finally {
+          window.currentAIController = null;
+        }
+      }
+
+      async function handleAIUpload(files) {
+        if (!files || files.length === 0) return;
+        const f = files[0];
+        const lower = (f.name || '').toLowerCase();
+        const isPdf = lower.endsWith('.pdf') || lower.endsWith('.doc') || lower.endsWith('.docx');
+        const isImage = lower.match(/\.(png|jpg|jpeg|webp|gif|bmp)$/i);
+
+        if (isImage || isPdf) {
+          const note = getLang() === 'ar'
+            ? `تم رفع الملف: ${f.name}`
+            : `Uploaded file: ${f.name}`;
+          bubble(sanitizeHTML(note), 'user');
+
+          if (isPdf) {
+            const summaryPrompt = getLang() === 'ar'
+              ? `قم بتلخيص هذا الملف PDF بشكل مختصر ومفيد، وحدد النقاط الرئيسية والأفعال المطلوبة، واذكر الملخص في عربي واضح. الملف: ${f.name}`
+              : `Summarize this PDF in a concise and useful way. Highlight the main points, actions required, and next steps. File: ${f.name}`;
+            conversationHistory.push({ role: 'user', content: summaryPrompt });
+            bubble(getLang() === 'ar' ? 'سأقوم بتلخيص الملف الآن...' : 'I will summarize the document now...', 'bot');
+            send();
+            return;
+          }
+
+          const visionPrompt = getLang() === 'ar'
+            ? `حلل هذه الصورة أو المستند المصوّر، واستخرج النص أو النقاط المهمة، ثم أعطني ملخصًا عمليًا واستخدم لغة عربية واضحة. الملف: ${f.name}`
+            : `Analyze this image/document, extract the important text or details, and give a concise practical summary in clear English. File: ${f.name}`;
+          conversationHistory.push({ role: 'user', content: visionPrompt });
+          bubble(getLang() === 'ar' ? 'سأحلل الصورة الآن...' : 'I will analyze the image now...', 'bot');
+          send();
+          return;
+        }
+
+        // For security, we only upload via server proxy. Check apiBase
+        const apiBase = typeof DOCUMIND_CONFIG !== 'undefined' ? DOCUMIND_CONFIG.apiBase : '';
+        const serverApiKey = typeof DOCUMIND_CONFIG !== 'undefined' ? DOCUMIND_CONFIG.serverApiKey : '';
+        if (!apiBase || !serverApiKey) {
+          toast(getLang() === 'ar' ? 'رفع الملف غير متاح لأن الخادم غير مهيأ' : 'File upload unavailable — server not configured', 'warning');
+          return;
+        }
+        const form = new FormData();
+        form.append('file', f);
+        const u = apiBase.replace(/\/$/, '') + '/api/ai/upload';
+        toast(getLang() === 'ar' ? 'جارٍ رفع الملف...' : 'Uploading file...', 'info');
+        try {
+          const res = await fetch(u, { method: 'POST', headers: { 'x-api-key': serverApiKey }, body: form });
+          if (!res.ok) {
+            toast(getLang() === 'ar' ? 'فشل الرفع' : 'Upload failed', 'danger');
+            return;
+          }
+          const data = await res.json().catch(() => null);
+          toast(getLang() === 'ar' ? 'تم رفع الملف بنجاح' : 'Upload complete', 'success');
+          if (data && data.fileId) {
+            const note = getLang() === 'ar' ? `تم رفع الملف: ${f.name}` : `Attached file uploaded: ${f.name}`;
+            bubble(sanitizeHTML(note), 'user');
+            conversationHistory.push({ role: 'user', content: `Please analyze the uploaded file: ${data.fileId}` });
+            send();
+          }
+        } catch (e) {
+          console.warn('upload error', e);
+          toast(getLang() === 'ar' ? 'فشل الرفع' : 'Upload failed: ' + (e.message || ''), 'danger');
+        }
+      }
+
+      function saveCurrentSession(lastQ, lastA) {
+        let sessions = JSON.parse(localStorage.getItem('documind_chat_history') || '[]');
+        const idx = sessions.findIndex(s => s.id === currentSessionId);
+        const sessionObj = {
+          id: currentSessionId,
+          title: lastQ.slice(0, 50),
+          preview: lastA.slice(0, 80),
+          date: new Date().toISOString(),
+          pinned: false,
+        };
+        if (idx >= 0) sessions[idx] = sessionObj;
+        else sessions.unshift(sessionObj);
+        sessions = sessions.slice(0, 30);
+        localStorage.setItem('documind_chat_history', JSON.stringify(sessions));
+        renderHistoryList();
+      }
+
+      function renderHistoryList() {
+        const q = (document.getElementById('historySearch').value || '').toLowerCase();
+        const list = document.getElementById('historyList');
+        const sessions = JSON.parse(localStorage.getItem('documind_chat_history') || '[]').filter(
+          s => !q || s.title.toLowerCase().includes(q)
+        );
+        if (sessions.length === 0) {
+          list.innerHTML =
+            '<p class="text-muted small text-center py-3" data-i18n-ar="لا توجد محادثات سابقة." data-i18n-en="لا توجد محادثات سابقة.">لا توجد محادثات سابقة.</p>';
+          return;
+        }
+        list.innerHTML = sessions
+          .map(
+            s => `
+    <div class="chat-history-item ${s.pinned ? 'pinned' : ''}" onclick="loadSession(${s.id})">
+      <div class="d-flex justify-content-between align-items-start">
+        <span class="fw-bold text-truncate" style="max-width:150px" data-i18n-ar="${sanitizeHTML(s.title)}" data-i18n-en="${sanitizeHTML(s.title)}">${sanitizeHTML(s.title)}</span>
+        <button class="btn btn-sm p-0 text-muted ms-1" onclick="event.stopPropagation(); pinSession(${s.id})" title="تثبيت">
+          <i class="bi bi-pin${s.pinned ? '-fill text-warning' : ''}"></i>
+        </button>
+      </div>
+      <div class="text-muted small text-truncate" data-i18n-ar="${sanitizeHTML(s.preview || &#39;&#39;)}" data-i18n-en="${sanitizeHTML(s.preview || &#39;&#39;)}">${sanitizeHTML(s.preview || '')}</div>
+      <div class="text-muted" style="font-size:.7rem" data-i18n-ar="${new Date(s.date).toLocaleDateString()}" data-i18n-en="${new Date(s.date).toLocaleDateString()}">${new Date(s.date).toLocaleDateString()}</div>
+    </div>`
+          )
+          .join('');
+      }
+
+      function loadSession(id) {
+        currentSessionId = id;
+        conversationHistory = [];
+        chat.innerHTML = '';
+        bubble(t('chat.hello'), 'bot', 'أهلاً بك!');
+        toast('تم تحميل المحادثة السابقة', 'info');
+      }
+
+      function pinSession(id) {
+        let sessions = JSON.parse(localStorage.getItem('documind_chat_history') || '[]');
+        const idx = sessions.findIndex(s => s.id === id);
+        if (idx >= 0) sessions[idx].pinned = !sessions[idx].pinned;
+        localStorage.setItem('documind_chat_history', JSON.stringify(sessions));
+        renderHistoryList();
+      }
+
+      function startNewChat() {
+        conversationHistory = [];
+        currentSessionId = Date.now();
+        chat.innerHTML = '';
+        bubble(t('chat.hello'), 'bot', 'أهلاً بك!');
+        initQuickPills();
+      }
+
+      function clearHistory() {
+        localStorage.removeItem('documind_chat_history');
+        renderHistoryList();
+        toast('تم حذف سجل المحادثات', 'info');
+      }
+
+      document.addEventListener('DOMContentLoaded', renderHistoryList);
+    </script>
+  
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>
+
+

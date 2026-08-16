@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    <title data-i18n-ar="الأسئلة الشائعة ❓ | DocuMind" data-i18n-en="FAQ ❓ | DocuMind">الأسئلة الشائعة ❓ | DocuMind</title>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+
+    <meta property="og:site_name" content="DocuMind" />
+
+    <meta property="og:type" content="website" />
+
+    <meta property="og:locale" content="ar_EG" />
+
+    <meta property="og:locale:alternate" content="en_US" />
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body>
+    <div id="nav"></div>
+    <div class="container py-4">
+      <h2 class="section-title text-center">
+        <span data-i18n="faq.frequently.asked.questions">الأسئلة الشائعة</span>
+      </h2>
+      <input
+        class="form-control form-control-lg mb-4"
+        data-i18n-ph="faq.search.the.questions"
+        id="fq"
+        placeholder="ابحث في الأسئلة…"
+      />
+      <div class="accordion" id="acc"></div>
+    </div>
+    <div id="footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script>
+      const FAQ_TRANSLATIONS = {
+        'ما هو موقع دوكيومايند؟': 'What is DocuMind?',
+        'هل الموقع مجاني؟': 'Is the platform free?',
+        'هل الرسوم المعروضة رسمية؟': 'Are the displayed fees official?',
+        'كيف أحفظ مستنداتي؟': 'How can I save my documents?',
+        'هل بياناتي تُخزَّن على سيرفر؟': 'Are my data stored on a server?',
+        'كيف أعرف أقرب مكتب لي؟': 'How do I find the nearest office for me?',
+        'هل الشات بوت يرد على كل الأسئلة؟': 'Does the chatbot answer all questions?',
+        'ماذا أفعل لو لم أجد الخدمة التي أبحث عنها؟': 'What should I do if I cannot find the service I am looking for?',
+        'هل يمكنني الموقع العمل بدون إنترنت؟': 'Can I use the site without internet?',
+        'كم عدد الخدمات المتاحة؟': 'How many services are available?',
+        'منصة إلكترونية مصرية تساعدك على معرفة تفاصيل الخدمات الحكومية (مستندات، رسوم، خطوات، أماكن) في مكان واحد مجاني.': 'An Egyptian digital platform that helps you learn the details of government services (documents, fees, steps, locations) in one free place.',
+        'نعم، الموقع مجاني بالكامل. لا توجد رسوم اشتراك.': 'Yes, the platform is completely free. There are no subscription fees.',
+        'الرسوم تقريبية للاسترشاد فقط. يُرجى التحقق من الجهة الرسمية المختصة قبل الذهاب.': 'Fees are approximate for guidance only. Please verify with the official authority before going.',
+        'سجل حساباً واستخدم صفحة المحفظة الرقمية (Drive) لرفع وتنظيم مستنداتك بشكل آمن ومشفر.': 'Create an account and use the digital vault page to upload and organize your documents securely and encrypted.',
+        'لا، جميع بياناتك تُخزَّن على جهازك (IndexedDB) بشكل مشفر محلياً. لا يُرسَل أي شيء لسيرفراتنا.': 'No, all your data is stored on your device (IndexedDB) in encrypted local storage. Nothing is sent to our servers.',
+        'من صفحة "أقرب مكتب"، اسمح للموقع بمعرفة موقعك وسيعرض لك أقرب المكاتب الحكومية على الخريطة.': 'From the “Nearest Office” page, allow the site to know your location and it will show you the nearest government offices on the map.',
+        'المساعد الذكي مُدرَّب على الأسئلة الشائعة للخدمات الحكومية المصرية المتاحة على المنصة.': 'The AI assistant is trained on common questions about the Egyptian government services available on the platform.',
+        'تواصل معنا من صفحة "تواصل معنا" وسنضيفها في أقرب فرصة.': 'Contact us from the “Contact Us” page and we will add it as soon as possible.',
+        'نعم جزئياً، الموقع دعم PWA وبعض ميزاته تعمل offline بعد أول زيارة.': 'Partially yes, the site supports PWA and some features work offline after the first visit.',
+        'يوفر الموقع حالياً 35 خدمة حكومية مصرية مفصلة ويُضاف إليها باستمرار.': 'The platform currently offers 35 detailed Egyptian government services and continues to add more.'
+      };
+
+      function getLocalizedFaqs() {
+        const isEn = getLang() === 'en';
+        if (!isEn) return FAQS;
+        return FAQS.map(item => ({
+          ...item,
+          q: FAQ_TRANSLATIONS[item.q] || item.q,
+          a: FAQ_TRANSLATIONS[item.a] || item.a,
+        }));
+      }
+
+      function render(f = '') {
+        const isAr = getLang() === 'ar';
+        const list = getLocalizedFaqs().filter(x => !f || (x.q + ' ' + x.a).toLowerCase().includes(f.toLowerCase()));
+        document.getElementById('acc').innerHTML =
+          list
+            .map(
+              (x, i) => `
+    <div class="accordion-item mb-2 border" style="border-radius:12px;overflow:hidden">
+      <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a${i}">${x.q}</button></h2>
+      <div id="a${i}" class="accordion-collapse collapse" data-bs-parent="#acc"><div class="accordion-body">${x.a}</div></div>
+    </div>`
+            )
+            .join('') || `<p class="text-center text-muted">${isAr ? 'لا توجد نتائج.' : 'No results found.'}</p>`;
+      }
+      document.getElementById('fq').oninput = e => render(e.target.value);
+      window.addEventListener('documind:lang-changed', () => render(document.getElementById('fq')?.value || ''));
+      render();
+    </script>
+  
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>

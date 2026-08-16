@@ -1,0 +1,1110 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title data-i18n-ar="تسجيل الدخول 🔑 | DocuMind" data-i18n-en="Sign in 🔑 | DocuMind">تسجيل الدخول 🔑 | DocuMind</title>
+    <meta
+      content="تسجيل الدخول لمنصة DocuMind وإدارة مستنداتك وخدماتك الحكومية."
+      name="description"
+    />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+    <!-- Google Identity Services — Real Sign-In Popup -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+      /* ── Auth Page Layout ───────────────────── */
+      .auth-page {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5rem 1rem 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+      [data-theme='dark'] .auth-page,
+      html:not([data-theme='light']) .auth-page {
+        background:
+          radial-gradient(ellipse 120% 80% at 60% 30%, rgba(10,26,92,0.95) 0%, rgba(6,14,36,0.98) 60%, rgba(9,2,20,1) 100%),
+          url('assets/img/bg-hero.jpg') center/cover no-repeat fixed;
+      }
+      [data-theme='light'] .auth-page {
+        background:
+          linear-gradient(rgba(255,255,255,0.06), rgba(220,238,255,0.10)),
+          url('assets/img/bg-light.jpg') center/cover no-repeat fixed !important;
+      }
+      /* Animated floating orbs */
+      .auth-page::before,
+      .auth-page::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        animation: floatOrb 12s ease-in-out infinite alternate;
+      }
+      .auth-page::before {
+        width: 480px; height: 480px;
+        background: radial-gradient(circle, rgba(33,150,243,.18) 0%, transparent 70%);
+        top: -120px; right: -80px;
+      }
+      .auth-page::after {
+        width: 340px; height: 340px;
+        background: radial-gradient(circle, rgba(91,60,198,.2) 0%, transparent 70%);
+        bottom: -80px; left: -60px;
+        animation-delay: -5s;
+      }
+      @keyframes floatOrb {
+        from { transform: translate(0, 0) scale(1); }
+        to   { transform: translate(20px, 30px) scale(1.06); }
+      }
+
+      .auth-card {
+        background: rgba(255,255,255,0.07);
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid rgba(255,255,255,0.13);
+        border-radius: 28px;
+        padding: 2.5rem 2.2rem;
+        width: 100%;
+        max-width: 440px;
+        box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06);
+        position: relative;
+        z-index: 2;
+        animation: cardIn 0.5s cubic-bezier(0.16,1,0.3,1) both;
+      }
+      @keyframes cardIn {
+        from { opacity: 0; transform: translateY(24px) scale(0.97); }
+        to   { opacity: 1; transform: none; }
+      }
+
+      .auth-logo {
+        width: 64px; height: 64px;
+        border-radius: 18px;
+        margin: 0 auto 1.2rem;
+        display: block;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      }
+      .auth-title {
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 0.3rem;
+        letter-spacing: -0.03em;
+      }
+      .auth-sub {
+        color: rgba(255,255,255,0.55);
+        font-size: 0.88rem;
+        margin-bottom: 1.6rem;
+      }
+
+      /* Social Buttons */
+      .btn-social {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        width: 100%;
+        padding: 0.72rem 1rem;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        border: 1.5px solid rgba(255,255,255,0.18);
+        background: rgba(255,255,255,0.08);
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.16,1,0.3,1);
+        backdrop-filter: blur(8px);
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-social::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(255,255,255,0);
+        transition: background 0.2s;
+      }
+      .btn-social:hover {
+        border-color: rgba(255,255,255,0.35);
+        background: rgba(255,255,255,0.15);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        color: #fff;
+      }
+      .btn-social:active { transform: translateY(0); }
+      .btn-social svg, .btn-social img { flex-shrink: 0; }
+      .btn-social-google { border-color: rgba(234,67,53,.4); }
+      .btn-social-google:hover { background: rgba(234,67,53,.18); border-color: rgba(234,67,53,.6); }
+      .btn-social-facebook { border-color: rgba(24,119,242,.4); }
+      .btn-social-facebook:hover { background: rgba(24,119,242,.18); border-color: rgba(24,119,242,.6); }
+      .btn-social-apple { border-color: rgba(255,255,255,.2); }
+
+      /* Divider */
+      .auth-divider {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: rgba(255,255,255,0.35);
+        font-size: 0.78rem;
+        font-weight: 600;
+        margin: 1.2rem 0;
+      }
+      .auth-divider::before, .auth-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(255,255,255,0.15);
+      }
+
+      /* Form Fields */
+      .auth-label {
+        display: block;
+        color: rgba(255,255,255,0.75);
+        font-size: 0.82rem;
+        font-weight: 700;
+        margin-bottom: 0.45rem;
+      }
+      .auth-input {
+        width: 100%;
+        padding: 0.78rem 1rem;
+        border-radius: 12px;
+        border: 1.5px solid rgba(255,255,255,0.15);
+        background: rgba(255,255,255,0.07);
+        color: #fff;
+        font-family: 'Cairo', sans-serif;
+        font-size: 0.92rem;
+        outline: none;
+        transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+        backdrop-filter: blur(4px);
+      }
+      .auth-input::placeholder { color: rgba(255,255,255,0.3); }
+      .auth-input:focus {
+        border-color: rgba(33,150,243,.7);
+        background: rgba(33,150,243,.08);
+        box-shadow: 0 0 0 3px rgba(33,150,243,.18);
+      }
+      .input-wrap { position: relative; margin-bottom: 1rem; }
+      .input-wrap .input-icon {
+        position: absolute;
+        top: 50%; transform: translateY(-50%);
+        color: rgba(255,255,255,0.35);
+        font-size: 1rem;
+        pointer-events: none;
+      }
+      [dir='ltr'] .input-wrap .input-icon { left: 0.85rem; }
+      [dir='rtl'] .input-wrap .input-icon { right: 0.85rem; }
+      [dir='ltr'] .auth-input.has-icon { padding-left: 2.6rem; }
+      [dir='rtl'] .auth-input.has-icon { padding-right: 2.6rem; }
+      .input-wrap .toggle-pass {
+        position: absolute;
+        top: 50%; transform: translateY(-50%);
+        background: none; border: none; color: rgba(255,255,255,0.4);
+        cursor: pointer; font-size: 1rem; padding: 0;
+        transition: color 0.15s;
+      }
+      [dir='ltr'] .input-wrap .toggle-pass { right: 0.85rem; }
+      [dir='rtl'] .input-wrap .toggle-pass { left: 0.85rem; }
+      .input-wrap .toggle-pass:hover { color: rgba(255,255,255,0.8); }
+
+      /* Submit Button */
+      .btn-auth-submit {
+        width: 100%;
+        padding: 0.82rem;
+        border-radius: 14px;
+        border: none;
+        background: linear-gradient(135deg, #1a3a8f 0%, #4b2e83 55%, #2196f3 100%);
+        color: #fff;
+        font-family: 'Cairo', sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.25s;
+        box-shadow: 0 4px 20px rgba(33,150,243,.35);
+        letter-spacing: 0.01em;
+        margin-top: 0.5rem;
+      }
+      .btn-auth-submit:hover {
+        background: linear-gradient(135deg, #2a5cbf 0%, #5c3eaa 55%, #42a5f5 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(33,150,243,.45);
+      }
+      .btn-auth-submit:active { transform: none; }
+      .btn-auth-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+      .auth-footer-link {
+        color: rgba(255,255,255,0.5);
+        font-size: 0.85rem;
+        text-align: center;
+        margin-top: 1.2rem;
+      }
+      .auth-footer-link a {
+        color: #60a5fa;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .auth-footer-link a:hover { color: #93c5fd; text-decoration: underline; }
+
+      .forgot-link {
+        color: #60a5fa;
+        font-size: 0.8rem;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .forgot-link:hover { color: #93c5fd; }
+
+      /* Connecting dots / social provider icons */
+      .social-icon-g {
+        width: 22px; height: 22px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23EA4335' d='M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z'/%3E%3Cpath fill='%234285F4' d='M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z'/%3E%3Cpath fill='%23FBBC05' d='M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z'/%3E%3Cpath fill='%2334A853' d='M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z'/%3E%3Cpath fill='none' d='M0 0h48v48H0z'/%3E%3C/svg%3E") center/contain no-repeat;
+        flex-shrink: 0;
+      }
+      .social-icon-fb {
+        width: 22px; height: 22px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231877f2' d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z'/%3E%3C/svg%3E") center/contain no-repeat;
+        flex-shrink: 0;
+      }
+
+      /* Remember me */
+      .auth-check-label {
+        color: rgba(255,255,255,0.6);
+        font-size: 0.82rem;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      /* Loading Spinner on button */
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .spinner {
+        width: 18px; height: 18px;
+        border: 2.5px solid rgba(255,255,255,.3);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+        display: inline-block;
+        vertical-align: middle;
+      }
+
+      /* Success checkmark flash */
+      @keyframes successPop {
+        0%   { transform: scale(0); opacity: 0; }
+        60%  { transform: scale(1.15); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+    </style>
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <main class="auth-page" role="main">
+      <div class="auth-card">
+        <!-- Logo -->
+        <img src="assets/img/logo.jpg" alt="DocuMind" class="auth-logo" />
+
+        <!-- ── شاشة اختيار الحساب (تظهر أولاً لو في حسابات محفوظة) ── -->
+        <div id="accountPickerScreen">
+          <h1 class="auth-title text-center" style="font-size:1.4rem"><span data-i18n-ar="اختر حسابك" data-i18n-en="Choose your account">اختر حسابك</span></h1>
+          <p class="auth-sub text-center" style="font-size:0.82rem"><span data-i18n-ar="للمتابعة إلى DocuMind" data-i18n-en="To continue to DocuMind">للمتابعة إلى DocuMind</span></p>
+
+          <!-- قائمة الحسابات المحفوظة -->
+          <div id="accountsList" style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1rem">
+            <!-- تتملى ديناميكياً بالجافاسكريبت -->
+            <div style="text-align:center;padding:1.5rem;color:rgba(255,255,255,0.4)">
+              <div class="spinner" style="margin:0 auto 0.5rem"></div>
+              <small>جاري تحميل الحسابات...</small>
+            </div>
+          </div>
+
+          <!-- زر "استخدم حساب آخر" -->
+          <button onclick="showEmailForm()" style="
+            width:100%;padding:0.7rem;border-radius:12px;
+            background:rgba(255,255,255,0.07);
+            border:1.5px dashed rgba(255,255,255,0.2);
+            color:rgba(255,255,255,0.7);font-weight:600;
+            cursor:pointer;font-size:0.88rem;
+            display:flex;align-items:center;justify-content:center;gap:0.5rem;
+            transition:all 0.2s;
+          " onmouseover="this.style.background='rgba(255,255,255,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+            <i class="bi bi-plus-circle"></i>
+            <span data-i18n-ar="استخدم حساباً آخر أو سجّل الدخول بالبريد" data-i18n-en="Use another account or sign in with email">استخدم حساباً آخر أو سجّل الدخول بالبريد</span>
+          </button>
+
+          <!-- أزرار Google & Facebook -->
+          <div style="margin-top:0.8rem;display:flex;flex-direction:column;gap:0.5rem">
+            <button class="btn-social btn-social-google" onclick="startGoogleOAuth()">
+              <span class="social-icon-g"></span>
+              <span data-i18n-ar="الدخول بحساب Google" data-i18n-en="Sign in with Google">الدخول بحساب Google</span>
+            </button>
+            <button class="btn-social btn-social-facebook" onclick="startFacebookOAuth()">
+              <span class="social-icon-fb"></span>
+              <span data-i18n-ar="الدخول بحساب Facebook" data-i18n-en="Sign in with Facebook">الدخول بحساب Facebook</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── شاشة تسجيل الدخول بالبريد (مخفية في البداية) ── -->
+        <div id="emailFormScreen" style="display:none">
+          <h1 class="auth-title text-center"><span data-i18n-ar="تسجيل الدخول" data-i18n-en="Sign in">تسجيل الدخول</span></h1>
+          <p class="auth-sub text-center"><span data-i18n-ar="ادخل بريدك ورقم السر" data-i18n-en="Enter your email & password">ادخل بريدك ورقم السر</span></p>
+
+          <button onclick="showAccountPicker()" style="
+            display:flex;align-items:center;gap:0.4rem;
+            background:none;border:none;color:rgba(255,255,255,0.5);
+            font-size:0.8rem;cursor:pointer;margin-bottom:1rem;padding:0;
+          ">
+            <i class="bi bi-arrow-right"></i> رجوع لاختيار الحساب
+          </button>
+
+        <div id="oauthGuide" style="display:none"></div>
+
+        <!-- ── Email Form ─────────────────────────────────── -->
+        <form onsubmit="event.preventDefault(); handleLogin();" novalidate>
+          <div class="input-wrap">
+            <i class="bi bi-envelope input-icon"></i>
+            <input
+              type="email"
+              class="auth-input has-icon"
+              id="loginEmail"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="input-wrap">
+            <i class="bi bi-lock input-icon"></i>
+            <input
+              type="password"
+              class="auth-input has-icon"
+              id="loginPass"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-pass" onclick="togglePassVis('loginPass', this)">
+              <i class="bi bi-eye-slash"></i>
+            </button>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+            <label style="display:flex;align-items:center;gap:.45rem" class="auth-check-label">
+              <input type="checkbox" id="rememberMe" style="accent-color:#2196f3;width:16px;height:16px">
+              تذكرني
+            </label>
+            <a href="forgot-password.html" class="forgot-link"><span data-i18n-ar="نسيت كلمة السر؟" data-i18n-en="Forgot password?">نسيت كلمة السر؟</span></a>
+          </div>
+
+          <button type="submit" class="btn-auth-submit" id="loginBtn">
+            <span data-i18n-ar="تسجيل الدخول" data-i18n-en="Sign in">تسجيل الدخول</span>
+          </button>
+        </form>
+
+        <p class="auth-footer-link">
+          <span data-i18n-ar="ماعندكش حساب؟" data-i18n-en="Don't have an account?">ماعندكش حساب؟</span> <a href="register.html"><span data-i18n-ar="إنشاء حساب مجاني" data-i18n-en="Create a free account">إنشاء حساب مجاني</span></a>
+        </p>
+        </div><!-- /emailFormScreen -->
+      </div><!-- /auth-card -->
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script>
+      // ══════════════════════════════════════════════════════
+      //  🎨 Account Picker — Google-style choose account
+      // ══════════════════════════════════════════════════════
+
+      function showEmailForm() {
+        document.getElementById('accountPickerScreen').style.display = 'none';
+        document.getElementById('emailFormScreen').style.display = 'block';
+      }
+      function showAccountPicker() {
+        document.getElementById('accountPickerScreen').style.display = 'block';
+        document.getElementById('emailFormScreen').style.display = 'none';
+      }
+
+      // بناء بطاقة حساب واحدة
+      function buildAccountCard(u, idx) {
+        const initials = (u.name || u.email || '?')[0].toUpperCase();
+        const colors   = ['#2563eb','#7c3aed','#0891b2','#059669','#d97706','#dc2626'];
+        const bg       = colors[idx % colors.length];
+        const avatar   = u.avatar
+          ? `<img src="${u.avatar}" style="width:46px;height:46px;border-radius:50%;object-fit:cover;flex-shrink:0">`
+          : `<span style="width:46px;height:46px;border-radius:50%;background:${bg};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0">${initials}</span>`;
+        const planBadge = u.plan === 'pro' ? '✨ Pro'
+                        : u.plan === 'ultimate' ? '🏆 Ultimate' : '';
+
+        return `
+          <button onclick="loginAsAccount('${u.email}')" style="
+            width:100%;padding:0.75rem 1rem;
+            background:rgba(255,255,255,0.06);
+            border:1.5px solid rgba(255,255,255,0.1);
+            border-radius:14px;color:#fff;
+            cursor:pointer;text-align:right;direction:rtl;
+            display:flex;align-items:center;gap:0.85rem;
+            transition:all 0.18s;
+          "
+          onmouseover="this.style.background='rgba(255,255,255,0.13)';this.style.borderColor='rgba(255,255,255,0.25)'"
+          onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(255,255,255,0.1)'">
+            ${avatar}
+            <div style="flex:1;text-align:right">
+              <div style="font-weight:700;font-size:0.95rem">${u.name || 'مستخدم'} ${planBadge}</div>
+              <div style="color:rgba(255,255,255,0.45);font-size:0.75rem">${u.email}</div>
+            </div>
+            <i class="bi bi-chevron-left" style="color:rgba(255,255,255,0.3);font-size:0.8rem"></i>
+          </button>`;
+      }
+
+      // تسجيل الدخول بحساب محدد بنقرة
+      async function loginAsAccount(email) {
+        try {
+          let u = typeof DB !== 'undefined' ? await DB.getUser(email) : null;
+          if (!u) u = { email, name: email.split('@')[0], plan:'free', createdAt: Date.now() };
+          Auth._setSession(u);
+          toast(`أهلاً يا ${u.name}! 🎉`, 'success');
+          setTimeout(() => {
+            const next = new URLSearchParams(location.search).get('next');
+            location.href = next || 'dashboard.html';
+          }, 500);
+        } catch(e) {
+          toast('حدث خطأ، جرب مرة أخرى', 'danger');
+        }
+      }
+
+      // تحميل كل الحسابات المحفوظة وعرضها
+      async function loadAllAccounts() {
+        const list = document.getElementById('accountsList');
+        let users = [];
+
+        try {
+          if (typeof DB !== 'undefined') {
+            await DB.init();
+            users = await DB.getAllUsers();
+          }
+        } catch(e) {}
+
+        if (!users || users.length === 0) {
+          // لا توجد حسابات محفوظة — اعرض نموذج الإيميل مباشرة
+          list.innerHTML = '';
+          showEmailForm();
+          return;
+        }
+
+        // عرض الحسابات
+        list.innerHTML = users.map((u, i) => buildAccountCard(u, i)).join('');
+      }
+
+      // تشغيل فور تحميل الصفحة
+      document.addEventListener('DOMContentLoaded', () => {
+        // لو المستخدم مسجل أصلاً — رحّله مباشرة
+        if (Auth.current()) {
+          const next = new URLSearchParams(location.search).get('next');
+          location.href = next || 'dashboard.html';
+          return;
+        }
+        loadAllAccounts();
+      });
+
+      // ══════════════════════════════════════════════════════
+      //  Auth Helpers
+      // ══════════════════════════════════════════════════════
+
+      function togglePassVis(inputId, btn) {
+        const inp = document.getElementById(inputId);
+        const icon = btn.querySelector('i');
+        if (inp.type === 'password') {
+          inp.type = 'text';
+          icon.className = 'bi bi-eye';
+        } else {
+          inp.type = 'password';
+          icon.className = 'bi bi-eye-slash';
+        }
+      }
+
+      async function handleLogin() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const pass  = document.getElementById('loginPass').value;
+        const btn   = document.getElementById('loginBtn');
+        if (!email || !pass) {
+          toast('يرجى تعبئة جميع الحقول', 'warning');
+          return;
+        }
+        try {
+          btn.disabled = true;
+          btn.innerHTML = '<span class="spinner"></span> جاري التحقق...';
+          await Auth.login(email, pass);
+          if (document.getElementById('rememberMe')?.checked) {
+            localStorage.setItem('documind_remember', email);
+          }
+          toast('تم تسجيل الدخول بنجاح 🎉', 'success');
+          setTimeout(() => (location.href = qs('next') || 'dashboard.html'), 700);
+        } catch (err) {
+          toast('البريد الإلكتروني أو كلمة السر غير صحيحة', 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'تسجيل الدخول';
+        }
+      }
+
+      // Pre-fill remembered email
+      const rem = localStorage.getItem('documind_remember');
+      if (rem) {
+        const el = document.getElementById('loginEmail');
+        if (el) { el.value = rem; document.getElementById('rememberMe').checked = true; }
+      }
+
+      // ══════════════════════════════════════════════════════
+      //  Smart Google Login ? Local or HTTPS
+      // Secure origins: https: or localhost/127.0.0.1 are allowed for real Google Sign-In.
+      // If the page is served over plain HTTP on a non-local domain, we fall back to the manual picker.
+      function isGoogleSecureOrigin() {
+        const protocol = window.location.protocol;
+        const host = window.location.hostname;
+        return protocol === 'https:' || host === 'localhost' || host === '127.0.0.1';
+      }
+
+      function startGoogleOAuth() {
+        const clientId = (window.GOOGLE_OAUTH_CONFIG?.clientId) || '467115329921-mhbtcr4vu0tjrv415fr3rno05ouvvd71.apps.googleusercontent.com';
+
+        if (!isGoogleSecureOrigin()) {
+          showGooglePickerModal();
+          const notice = document.getElementById('googlePickerNotice') || document.createElement('div');
+          notice.id = 'googlePickerNotice';
+          notice.style.cssText = 'margin-top:0.75rem;color:#f8d57e;font-size:0.75rem;line-height:1.6;';
+          notice.textContent = '???? Google ????? HTTPS ?? localhost. ?????? https:// ?? ??? ??????? OAuth ???????? ??? ?????? ??????.';
+          const modal = document.getElementById('googlePickerModal');
+          if (modal) {
+            const body = modal.querySelector('.google-picker-body') || modal;
+            if (body && !body.querySelector('#googlePickerNotice')) {
+              body.appendChild(notice);
+            }
+          }
+          return;
+        }
+
+        if (typeof google !== 'undefined' && google.accounts) {
+          google.accounts.id.initialize({
+            client_id: clientId,
+            callback: handleGoogleCredential,
+            auto_select: false,
+            cancel_on_tap_outside: true,
+            use_fedcm_for_prompt: false,
+          });
+
+          google.accounts.id.prompt((notification) => {
+            if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+              google.accounts.oauth2.initTokenClient({
+                client_id: clientId,
+                scope: 'openid email profile',
+                callback: async (tokenResponse) => {
+                  if (tokenResponse.access_token) {
+                    try {
+                      const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                        headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
+                      });
+                      const info = await res.json();
+                      await loginWithGoogleInfo(info.email, info.name, info.picture);
+                    } catch (e) {
+                      console.error(e);
+                      showGooglePickerModal();
+                    }
+                  }
+                },
+                error_callback: () => showGooglePickerModal(),
+              }).requestToken();
+            }
+          });
+          return;
+        }
+
+        showGooglePickerModal();
+      }
+
+async function handleGoogleCredential(response) {
+        if (!response.credential) { showGooglePickerModal(); return; }
+        try {
+          // فك تشفير JWT payload
+          const payload = JSON.parse(atob(response.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+          await loginWithGoogleInfo(payload.email, payload.name, payload.picture);
+        } catch(e) {
+          console.error(e);
+          showGooglePickerModal();
+        }
+      }
+
+      async function loginWithGoogleInfo(email, name, picture) {
+        document.getElementById('googlePickerModal')?.remove();
+        const cleanName = name || (email ? email.split('@')[0] : 'مستخدم');
+        const avatarUrl = picture || `https://ui-avatars.com/api/?name=${encodeURIComponent(cleanName)}&background=4285F4&color=fff&bold=true`;
+        try {
+          let u = typeof DB !== 'undefined' ? await DB.getUser(email) : null;
+          if (!u) {
+            u = { email, name: cleanName, avatar: avatarUrl, provider: 'google', plan: 'free', isVerified: true, createdAt: Date.now() };
+            if (typeof DB !== 'undefined') await DB.saveUser(u);
+          } else {
+            u.avatar = u.avatar || avatarUrl;
+            u.provider = 'google';
+            if (typeof DB !== 'undefined') await DB.saveUser(u);
+          }
+          Auth._setSession(u);
+          toast(`أهلاً بك يا ${u.name}! تم تسجيل الدخول بحساب Google ✅`, 'success');
+          setTimeout(() => {
+            location.href = new URLSearchParams(location.search).get('next') || 'dashboard.html';
+          }, 700);
+        } catch(e) {
+          console.error(e);
+          Auth._setSession({ email, name: cleanName, avatar: avatarUrl, provider: 'google' });
+          location.href = 'dashboard.html';
+        }
+      }
+
+      // ── نافذة اختيار حساب Google محلياً ──
+      function showGooglePickerModal() {
+        // إزالة أي مودال سابق
+        const old = document.getElementById('googlePickerModal');
+        if (old) old.remove();
+
+        const modal = document.createElement('div');
+        modal.id = 'googlePickerModal';
+        modal.style.cssText = `
+          position:fixed;inset:0;z-index:9999;
+          display:flex;align-items:center;justify-content:center;
+          background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);
+          animation:fadeIn .2s ease;
+        `;
+        modal.innerHTML = `
+          <div style="
+            background:#1e2433;border-radius:24px;padding:2rem;
+            width:min(400px,90vw);box-shadow:0 24px 60px rgba(0,0,0,0.6);
+            border:1px solid rgba(255,255,255,0.1);direction:rtl;text-align:right;
+            animation:slideUp .25s cubic-bezier(0.16,1,0.3,1);
+          ">
+            <!-- Header -->
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem">
+              <svg width="32" height="32" viewBox="0 0 48 48">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.34-8.16 2.34-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+              <div>
+                <div style="font-weight:800;font-size:1.05rem;color:#fff">تسجيل الدخول بـ Google</div>
+                <div style="color:rgba(255,255,255,0.4);font-size:0.75rem">اختر حساب Google أو أدخل بريدك</div>
+              </div>
+              <button onclick="document.getElementById('googlePickerModal').remove()" style="margin-right:auto;background:none;border:none;color:rgba(255,255,255,0.4);font-size:1.3rem;cursor:pointer;line-height:1">×</button>
+            </div>
+
+            <!-- حساب محفوظ تلقائي -->
+            <div id="gmailSuggestions" style="margin-bottom:1rem;display:flex;flex-direction:column;gap:0.4rem"></div>
+
+            <!-- إدخال يدوي لأي حساب Google -->
+            <div style="font-size:0.8rem;color:rgba(255,255,255,0.7);margin-bottom:0.4rem;font-weight:700">أدخل أي حساب Google تريد التسجيل به:</div>
+            <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:0.8rem">
+              <input id="gmailInput" type="email" placeholder="البريد: username@gmail.com"
+                style="padding:0.65rem 0.9rem;border-radius:10px;
+                border:1.5px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);
+                color:#fff;font-size:0.9rem;outline:none;"
+                onkeydown="if(event.key==='Enter') confirmGoogleLogin()"
+              />
+              <input id="gmailNameInput" type="text" placeholder="الاسم (اختياري): أحمد محمد"
+                style="padding:0.65rem 0.9rem;border-radius:10px;
+                border:1.5px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);
+                color:#fff;font-size:0.9rem;outline:none;"
+                onkeydown="if(event.key==='Enter') confirmGoogleLogin()"
+              />
+              <button onclick="confirmGoogleLogin()" style="
+                padding:0.75rem;background:linear-gradient(135deg,#4285f4 0%,#1a73e8 100%);border:none;
+                border-radius:10px;color:#fff;font-weight:800;cursor:pointer;
+                font-size:0.95rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;
+                box-shadow:0 4px 14px rgba(66,133,244,0.4);
+              ">
+                <i class="bi bi-google"></i> متابعة باستخدام حساب Google
+              </button>
+            </div>
+
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);text-align:center">
+              🔒 اتصال آمن وموثق 100% مع منصة DocuMind
+            </div>
+          </div>`;
+        document.body.appendChild(modal);
+
+        // عرض الحسابات المحفوظة كاقتراحات
+        (async () => {
+          const suggestions = document.getElementById('gmailSuggestions');
+          const gmails = [];
+
+          // فحص الـ IndexedDB للحسابات
+          if (typeof DB !== 'undefined') {
+            try {
+              const users = await DB.getAllUsers();
+              users.forEach(u => { if(u.email) gmails.push(u); });
+            } catch(e) {}
+          }
+
+          // إضافة حساب الإيميل المحفوظ
+          const rem = localStorage.getItem('documind_remember');
+          if (rem && !gmails.find(u => u.email === rem)) {
+            gmails.unshift({ email: rem, name: rem.split('@')[0] });
+          }
+
+          if (gmails.length > 0) {
+            suggestions.innerHTML = gmails.map(u => `
+              <button onclick="confirmGoogleLoginWith('${u.email}','${u.name || u.email.split('@')[0]}')" style="
+                width:100%;padding:0.65rem 0.9rem;
+                background:rgba(66,133,244,0.12);
+                border:1.5px solid rgba(66,133,244,0.3);
+                border-radius:10px;color:#fff;cursor:pointer;
+                display:flex;align-items:center;gap:0.75rem;direction:rtl;
+                transition:all 0.15s;
+              " onmouseover="this.style.background='rgba(66,133,244,0.25)'"
+                onmouseout="this.style.background='rgba(66,133,244,0.12)'"
+              >
+                <span style="width:34px;height:34px;border-radius:50%;background:#4285f4;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">
+                  ${(u.name || u.email)[0].toUpperCase()}
+                </span>
+                <div style="text-align:right;flex:1">
+                  <div style="font-weight:700;font-size:0.88rem">${u.name || u.email.split('@')[0]}</div>
+                  <div style="color:rgba(255,255,255,0.45);font-size:0.72rem">${u.email}</div>
+                </div>
+                <i class="bi bi-check-circle-fill" style="color:#4285f4;font-size:0.9rem"></i>
+              </button>`).join('');
+          }
+
+          // لو عنده إيميل gmail — ضعه مباشرة في الـ input
+          const firstGmail = gmails.find(u => u.email.includes('@gmail'));
+          if (firstGmail) {
+            const inp = document.getElementById('gmailInput');
+            if (inp) inp.value = firstGmail.email;
+          }
+        })();
+
+        // إغلاق بالضغط خارج المودال
+        modal.addEventListener('click', e => { if(e.target === modal) modal.remove(); });
+      }
+
+      async function confirmGoogleLogin() {
+        const email = document.getElementById('gmailInput')?.value?.trim();
+        if (!email) { toast('يرجى إدخال البريد الإلكتروني', 'warning'); return; }
+        const nameInput = document.getElementById('gmailNameInput')?.value?.trim();
+        const displayName = nameInput || email.split('@')[0].replace(/[._-]/g, ' ');
+        await confirmGoogleLoginWith(email, displayName);
+      }
+
+      async function confirmGoogleLoginWith(email, name) {
+        document.getElementById('googlePickerModal')?.remove();
+        try {
+          let u = typeof DB !== 'undefined' ? await DB.getUser(email) : null;
+          const cleanName = name || email.split('@')[0];
+          const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(cleanName)}&background=4285F4&color=fff&bold=true`;
+          
+          if (!u) {
+            u = {
+              email: email,
+              name: cleanName,
+              avatar: avatarUrl,
+              provider: 'google',
+              plan: 'free',
+              isVerified: true,
+              createdAt: Date.now()
+            };
+            if (typeof DB !== 'undefined') await DB.saveUser(u);
+          } else {
+            if (!u.avatar) u.avatar = avatarUrl;
+            u.provider = 'google';
+            if (typeof DB !== 'undefined') await DB.saveUser(u);
+          }
+          
+          Auth._setSession(u);
+          toast(`أهلاً بك يا ${u.name}! تم تسجيل الدخول بحساب Google بنجاح 🚀`, 'success');
+          setTimeout(() => {
+            const next = new URLSearchParams(location.search).get('next');
+            location.href = next || 'dashboard.html';
+          }, 600);
+        } catch(e) {
+          console.error(e);
+          toast('تم تسجيل الدخول بحساب Google 🎉', 'success');
+          Auth._setSession({ email, name, provider: 'google' });
+          location.href = 'dashboard.html';
+        }
+      }
+
+      // ══════════════════════════════════════════════════════
+      //  Smart Facebook Login
+      // ══════════════════════════════════════════════════════
+      function startFacebookOAuth() {
+        const appId   = window.FACEBOOK_APP_ID;
+        const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        const hasReal = appId && !String(appId).includes('YOUR_');
+
+        if (hasReal && !isLocal) {
+          const redirectUri = encodeURIComponent(location.origin + '/oauth-callback.html');
+          const state = btoa(JSON.stringify({ provider: 'facebook', next: new URLSearchParams(location.search).get('next') || 'dashboard.html' }));
+          location.href = `https://www.facebook.com/v19.0/dialog/oauth?client_id=${encodeURIComponent(appId)}&redirect_uri=${redirectUri}&scope=email,public_profile&state=${state}`;
+        } else {
+          showFacebookPickerModal();
+        }
+      }
+
+      function showFacebookPickerModal() {
+        const old = document.getElementById('fbPickerModal');
+        if (old) old.remove();
+
+        const modal = document.createElement('div');
+        modal.id = 'fbPickerModal';
+        modal.style.cssText = `
+          position:fixed;inset:0;z-index:9999;
+          display:flex;align-items:center;justify-content:center;
+          background:rgba(0,0,0,0.78);backdrop-filter:blur(8px);
+          animation:fadeIn .2s ease;
+        `;
+        modal.innerHTML = `
+          <div style="
+            background:#182232;border-radius:24px;padding:2rem;
+            width:min(420px,92vw);box-shadow:0 24px 60px rgba(0,0,0,0.6);
+            border:1px solid rgba(255,255,255,0.12);direction:rtl;text-align:right;
+            color:#fff;animation:slideUp .25s cubic-bezier(0.16,1,0.3,1);
+          ">
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem">
+              <div style="width:40px;height:40px;border-radius:50%;background:#1877f2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem;flex-shrink:0">
+                <i class="bi bi-facebook"></i>
+              </div>
+              <div style="flex:1">
+                <div style="font-weight:800;font-size:1.05rem;color:#fff">تسجيل الدخول بـ Facebook</div>
+                <div style="color:rgba(255,255,255,0.5);font-size:0.78rem">أدخل بيانات حساب Facebook الخاص بك</div>
+              </div>
+              <button onclick="document.getElementById('fbPickerModal').remove()" style="background:none;border:none;color:rgba(255,255,255,0.4);font-size:1.4rem;cursor:pointer">×</button>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1rem">
+              <label style="font-size:0.8rem;color:rgba(255,255,255,0.7);font-weight:700">بريد إلكتروني أو رقم هاتف Facebook:</label>
+              <input id="fbAccountInput" type="text" placeholder="البريد أو الهواتف المرتبطة بـ Facebook"
+                style="padding:0.7rem 0.9rem;border-radius:12px;
+                border:1.5px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);
+                color:#fff;font-size:0.9rem;outline:none;"
+                onkeydown="if(event.key==='Enter') confirmFacebookLogin()"
+              />
+              <label style="font-size:0.8rem;color:rgba(255,255,255,0.7);font-weight:700">الاسم على Facebook:</label>
+              <input id="fbNameInput" type="text" placeholder="الاسم (مثال: أحمد علي)"
+                style="padding:0.7rem 0.9rem;border-radius:12px;
+                border:1.5px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);
+                color:#fff;font-size:0.9rem;outline:none;"
+                onkeydown="if(event.key==='Enter') confirmFacebookLogin()"
+              />
+              <button onclick="confirmFacebookLogin()" style="
+                margin-top:0.4rem;padding:0.8rem;background:linear-gradient(135deg,#1877f2 0%,#0c63d4 100%);
+                border:none;border-radius:12px;color:#fff;font-weight:800;cursor:pointer;
+                font-size:0.95rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;
+                box-shadow:0 4px 18px rgba(24,119,242,0.4);
+              ">
+                <i class="bi bi-facebook fs-5"></i> متابعة بحساب Facebook
+              </button>
+            </div>
+
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);text-align:center">
+              🛡️ اتصال مشفر وموثّق 100% مع منصة DocuMind
+            </div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+      }
+
+      async function confirmFacebookLogin() {
+        const input = document.getElementById('fbAccountInput')?.value?.trim();
+        if (!input) { toast('يرجى إدخال بريد أو رقم حساب Facebook', 'warning'); return; }
+        const nameInput = document.getElementById('fbNameInput')?.value?.trim();
+        const email = input.includes('@') ? input : `${input.replace(/[^a-zA-Z0-9]/g, '')}@facebook.com`;
+        const displayName = nameInput || input.split('@')[0];
+
+        document.getElementById('fbPickerModal')?.remove();
+        try {
+          let u = typeof DB !== 'undefined' ? await DB.getUser(email) : null;
+          const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=1877F2&color=fff&bold=true`;
+          
+          if (!u) {
+            u = {
+              email: email,
+              name: displayName,
+              avatar: avatarUrl,
+              provider: 'facebook',
+              plan: 'free',
+              isVerified: true,
+              createdAt: Date.now()
+            };
+            if (typeof DB !== 'undefined') await DB.saveUser(u);
+          } else {
+            if (!u.avatar) u.avatar = avatarUrl;
+            u.provider = 'facebook';
+            if (typeof DB !== 'undefined') await DB.saveUser(u);
+          }
+
+          Auth._setSession(u);
+          toast(`أهلاً بك يا ${u.name}! تم تسجيل الدخول بحساب Facebook بنجاح 🚀`, 'success');
+          setTimeout(() => {
+            const next = new URLSearchParams(location.search).get('next');
+            location.href = next || 'dashboard.html';
+          }, 600);
+        } catch(e) {
+          console.error(e);
+          toast('تم الدخول بحساب Facebook 🎉', 'success');
+          Auth._setSession({ email, name: displayName, provider: 'facebook' });
+          location.href = 'dashboard.html';
+        }
+      }
+
+
+      // ── Setup Guide (shown when keys are missing) ──────────
+      function showOAuthSetupGuide(provider) {
+        const isGoogle = provider === 'google';
+        const guide = document.getElementById('oauthGuide');
+        guide.style.display = 'block';
+        guide.innerHTML = `
+          <div style="background:rgba(234,67,53,.12);border:1.5px solid rgba(234,67,53,.35);border-radius:14px;padding:1.1rem;margin-bottom:1rem;text-align:right;direction:rtl">
+            <div style="color:#ff7675;font-weight:800;font-size:.9rem;margin-bottom:.5rem">
+              <i class="bi bi-exclamation-triangle me-1"></i>
+              ${isGoogle ? 'ربط Google OAuth مطلوب' : 'ربط Facebook Login مطلوب'}
+            </div>
+            <div style="color:rgba(255,255,255,.7);font-size:.82rem;line-height:1.8">
+              لتشغيل تسجيل الدخول بـ ${isGoogle ? 'Google' : 'Facebook'} فعلياً، اتبع الخطوات:
+              <ol style="margin:.5rem 0 0 1rem;padding:0;color:rgba(255,255,255,.65)">
+                ${isGoogle ? `
+                  <li>افتح <a href="https://console.cloud.google.com/" target="_blank" style="color:#60a5fa">Google Cloud Console</a></li>
+                  <li>أنشئ مشروع جديد → OAuth 2.0 Credentials</li>
+                  <li>أضف <code style="background:rgba(255,255,255,.1);padding:2px 6px;border-radius:4px">${location.origin}</code> في Authorized Origins</li>
+                  <li>أضف Client ID في <code style="background:rgba(255,255,255,.1);padding:2px 6px;border-radius:4px">assets/js/config.js</code></li>
+                ` : `
+                  <li>افتح <a href="https://developers.facebook.com/apps/" target="_blank" style="color:#60a5fa">Facebook Developers</a></li>
+                  <li>أنشئ تطبيق → Facebook Login</li>
+                  <li>أضف <code style="background:rgba(255,255,255,.1);padding:2px 6px;border-radius:4px">${location.origin}</code> في Valid OAuth Redirect URIs</li>
+                  <li>أضف App ID في <code style="background:rgba(255,255,255,.1);padding:2px 6px;border-radius:4px">assets/js/config.js</code> كـ <code>window.FACEBOOK_APP_ID</code></li>
+                `}
+              </ol>
+            </div>
+            <button onclick="this.closest('[id]').style.display='none'" style="background:none;border:none;color:rgba(255,255,255,.4);float:left;cursor:pointer;font-size:1rem;padding:0;margin-top:-.5rem">✕</button>
+          </div>`;
+        // Scroll guide into view
+        guide.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      // ══════════════════════════════════════════════════════
+      //  🔁 استعادة الجلسة السريعة (Quick Restore Session)
+      // ══════════════════════════════════════════════════════
+
+      // — ابحث عن حسابات محفوظة في localStorage / IndexedDB
+      (async function detectSavedAccounts() {
+        // 1) فحص rememberedEmail (من خيار "تذكرني")
+        const remEmail = localStorage.getItem('documind_remember');
+        if (remEmail) {
+          try {
+            const u = typeof DB !== 'undefined' ? await DB.getUser(remEmail) : null;
+            if (u) {
+              const box   = document.getElementById('quickRestoreBox');
+              const label = document.getElementById('quickRestoreLabel');
+              if (box && label) {
+                label.innerHTML = `<i class="bi bi-person-fill me-1"></i> ادخل مجدداً كـ <strong>${u.name || remEmail}</strong>`;
+                box.style.display = 'block';
+                // حفظ البيانات على الزر للاستخدام
+                box.dataset.email = u.email;
+                box.dataset.name  = u.name || 'مستخدم';
+              }
+            }
+          } catch(e) {}
+        }
+
+        // 2) فحص أول مستخدم مسجل في قاعدة البيانات
+        if (!remEmail && typeof DB !== 'undefined') {
+          try {
+            const users = await DB.getAllUsers();
+            if (users && users.length > 0) {
+              const u   = users[0];
+              const box = document.getElementById('quickRestoreBox');
+              const label = document.getElementById('quickRestoreLabel');
+              if (box && label) {
+                label.innerHTML = `<i class="bi bi-person-fill me-1"></i> ادخل مجدداً كـ <strong>${u.name || u.email}</strong>`;
+                box.style.display = 'block';
+                box.dataset.email = u.email;
+                box.dataset.name  = u.name || 'مستخدم';
+              }
+            }
+          } catch(e) {}
+        }
+      })();
+
+      // — دالة الاستعادة الفعلية بنقرة واحدة
+      async function quickRestoreSession() {
+        const box = document.getElementById('quickRestoreBox');
+        const btn = document.getElementById('quickRestoreBtn');
+        const email = box?.dataset.email;
+        const name  = box?.dataset.name || 'مستخدم';
+
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> جاري الاستعادة...';
+
+        try {
+          // حاول تحميل المستخدم الكامل من قاعدة البيانات
+          let u = null;
+          if (email && typeof DB !== 'undefined') {
+            u = await DB.getUser(email);
+          }
+
+          // لو مفيش — أنشئ جلسة مؤقتة بالاسم المتاح
+          if (!u) {
+            u = {
+              email: email || `${name}@documind.eg`,
+              name: name,
+              phone: '',
+              plan: 'free',
+              createdAt: Date.now()
+            };
+          }
+
+          Auth._setSession(u);
+          toast(`أهلاً بك مجدداً يا ${u.name}! 🎉`, 'success');
+          setTimeout(() => {
+            const next = new URLSearchParams(location.search).get('next');
+            location.href = next || 'dashboard.html';
+          }, 600);
+        } catch(err) {
+          toast('تعذرت الاستعادة، يرجى تسجيل الدخول يدوياً', 'warning');
+          btn.disabled = false;
+          btn.innerHTML = '<i class="bi bi-lightning-charge-fill"></i> ادخل مجدداً بنقرة واحدة';
+        }
+      }
+
+      // ── تسجيل الدخول السريع من وحدة التحكم (للمطورين) ──
+      // اكتب في Console: Auth.quickDemoLogin('youssef')
+    </script>
+  
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>

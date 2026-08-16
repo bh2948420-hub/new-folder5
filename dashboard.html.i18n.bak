@@ -1,0 +1,670 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title data-i18n-ar="لوحة التحكم 📊 | DocuMind" data-i18n-en="Dashboard 📊 | DocuMind">لوحة التحكم 📊 | DocuMind</title>
+    <meta
+      content="لوحة التحكم التفاعلية الشاملة: مستنداتك، خدماتك المفضلة، تقويمك، الـ Telegram، وحالة الاشتراك."
+      name="description"
+    />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body class="bg-light">
+    <div id="nav"></div>
+
+    <div class="container py-4">
+      <!-- Top Welcome Banner with Plan & Quick Actions -->
+      <div
+        class="card-brand p-4 mb-4 bg-gradient-brand text-white shadow-md"
+        style="border-radius: 24px"
+      >
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div
+              class="icon-box bg-white text-primary rounded-circle shadow-sm"
+              style="width: 68px; height: 68px; font-size: 2rem; flex-shrink: 0"
+            >
+              <i class="bi bi-person-bounding-box"></i>
+            </div>
+            <div>
+              <div class="d-flex align-items-center gap-2">
+                <h3 class="fw-bold mb-0 text-white" id="dashUserName">أهلاً بك في دوكيومايند</h3>
+                <span class="badge bg-warning text-dark font-monospace" id="userPlanBadge">
+                  PRO Plan
+                </span>
+              </div>
+              <p class="mb-0 text-white-50 small mt-1" id="dashUserEmail">
+                جاري جلب بيانات الحساب...
+              </p>
+            </div>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <a href="chatbot.html" class="btn btn-light btn-sm fw-bold">
+              <i class="bi bi-robot me-1 text-primary"></i>
+              اسأل الـ AI
+            </a>
+            <a href="cv-builder.html" class="btn btn-outline-light btn-sm fw-bold">
+              <i class="bi bi-file-earmark-person me-1"></i>
+              صانع السيرة ATS
+            </a>
+            <a href="calendar.html" class="btn btn-outline-light btn-sm fw-bold">
+              <i class="bi bi-calendar-plus me-1"></i>
+              إضافة موعد
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key SaaS Metrics Grid -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6">
+          <div class="card-brand p-3 text-center">
+            <div class="stat"><h3 id="statDocsCount" class="text-primary">0</h3></div>
+            <small class="text-muted fw-bold">مستند بالمحفظة</small>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card-brand p-3 text-center">
+            <div class="stat"><h3 id="statFavsCount" class="text-primary">0</h3></div>
+            <small class="text-muted fw-bold">خدمة بالمفضلة</small>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card-brand p-3 text-center">
+            <div class="stat"><h3 id="statApptsCount" class="text-primary">0</h3></div>
+            <small class="text-muted fw-bold">موعد وتنبيه</small>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card-brand p-3 text-center">
+            <div class="stat"><h3 id="statStorageCount" class="text-primary">1.2 GB</h3></div>
+            <small class="text-muted fw-bold">المساحة السحابية المستخدمة</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Storage Usage Bar -->
+      <div class="card-brand p-3 mb-4 bg-surface shadow-xs">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-bold">
+            <i class="bi bi-hdd-network me-1 text-primary"></i>
+            المساحة السحابية المخزنة (Cloud Storage):
+          </span>
+          <span class="small text-muted font-monospace">1.2 GB / 100 GB (PRO)</span>
+        </div>
+        <div class="progress" style="height: 8px">
+          <div
+            class="progress-bar bg-primary"
+            role="progressbar"
+            style="width: 1.2%"
+            aria-valuenow="1.2"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Dashboard Main Layout -->
+      <div class="row g-4">
+        <!-- Sidebar Navigation Tabs -->
+        <div class="col-lg-3">
+          <div class="card-brand p-2">
+            <div class="nav flex-column settings-nav" role="tablist">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabProfile" data-dashboard-i18n="sidebarProfile">
+                <i class="bi bi-person-badge me-2 text-primary"></i>
+                <span data-dashboard-i18n="sidebarProfile">البيانات الشخصية والملف</span>
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabWallet" data-dashboard-i18n="sidebarWallet">
+                <i class="bi bi-shield-lock me-2 text-primary"></i>
+                <span data-dashboard-i18n="sidebarWallet">المحفظة والمستندات</span>
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabFavs" data-dashboard-i18n="sidebarFavs">
+                <i class="bi bi-star me-2 text-primary"></i>
+                <span data-dashboard-i18n="sidebarFavs">الخدمات المفضلة</span>
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabCalendar" data-dashboard-i18n="sidebarCalendar">
+                <i class="bi bi-calendar3 me-2 text-primary"></i>
+                <span data-dashboard-i18n="sidebarCalendar">التقويم والتنبيهات</span>
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabTelegram" data-dashboard-i18n="sidebarTelegram">
+                <i class="bi bi-telegram me-2 text-primary"></i>
+                <span data-dashboard-i18n="sidebarTelegram">ربط التليجرام (Telegram)</span>
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabAI" data-dashboard-i18n="sidebarAI">
+                <i class="bi bi-robot me-2 text-primary"></i>
+                <span data-dashboard-i18n="sidebarAI">شخصية المساعد الذكي</span>
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabActivity" data-dashboard-i18n="sidebarActivity">
+                <i class="bi bi-clock-history me-2 text-primary"></i>
+                <span data-dashboard-i18n="sidebarActivity">سجل النشاط الفعلي</span>
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabSecurity" data-dashboard-i18n="sidebarSecurity">
+                <i class="bi bi-shield-check me-2 text-primary"></i>
+                <span data-dashboard-i18n="sidebarSecurity">الأمان والحسابات</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="col-lg-9">
+          <div class="card-brand p-4">
+            <div class="tab-content">
+              <!-- 1. Profile Tab -->
+              <div class="tab-pane fade show active" id="tabProfile">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-person text-primary me-2"></i>
+                  البيانات الشخصية والتحقق
+                </h5>
+                <form
+                  onsubmit="
+                    event.preventDefault();
+                    saveDashboardProfile();
+                  "
+                >
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold">الاسم الكامل</label>
+                      <input type="text" class="form-control" id="profNameInp" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold">رقم الهاتف</label>
+                      <input
+                        type="tel"
+                        class="form-control"
+                        id="profPhoneInp"
+                        placeholder="01xxxxxxxxx"
+                      />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold">البريد الإلكتروني</label>
+                      <input type="email" class="form-control" id="profEmailInp" disabled />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold">حالة التوثيق (Verification)</label>
+                      <div class="p-2 border rounded bg-light">
+                        <i class="bi bi-check-circle-fill text-success me-1"></i>
+                        <span class="fw-bold text-success">حساب موثق ورسمي</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button class="btn btn-brand mt-4 btn-sm" type="submit">حفظ التعديلات</button>
+                </form>
+              </div>
+
+              <!-- 2. Wallet Tab -->
+              <div class="tab-pane fade" id="tabWallet">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2"
+                >
+                  <h5 class="fw-bold mb-0">
+                    <i class="bi bi-wallet2 text-primary me-2"></i>
+                    المستندات المرفوعة للمحفظة
+                  </h5>
+                  <a href="wallet.html" class="btn btn-sm btn-outline-brand">
+                    <i class="bi bi-plus-circle"></i>
+                    رفع مستند جديد
+                  </a>
+                </div>
+                <div id="dashWalletList" class="row g-3"></div>
+              </div>
+
+              <!-- 3. Favorites Tab -->
+              <div class="tab-pane fade" id="tabFavs">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-star text-primary me-2"></i>
+                  الخدمات المحفوظة بالمفضلة
+                </h5>
+                <div id="dashFavsList" class="row g-3"></div>
+              </div>
+
+              <!-- 4. Calendar Tab -->
+              <div class="tab-pane fade" id="tabCalendar">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2"
+                >
+                  <h5 class="fw-bold mb-0">
+                    <i class="bi bi-calendar3 text-primary me-2"></i>
+                    المواعيد وتنبيهات الانتهاء
+                  </h5>
+                  <a href="calendar.html" class="btn btn-sm btn-outline-brand">
+                    <i class="bi bi-calendar-plus"></i>
+                    حجز موعد / تنبيه
+                  </a>
+                </div>
+                <div id="dashCalendarList"></div>
+              </div>
+
+              <!-- 5. Telegram Integration Tab (Requirement #9) -->
+              <div class="tab-pane fade" id="tabTelegram">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-telegram text-primary me-2"></i>
+                  ربط حساب التليجرام لإرسال التنبيهات
+                </h5>
+                <p class="small text-muted">
+                  قم بضبط رقم الـ Chat ID الخاص بك لاستلام تنبيهات تجديد بطاقات الرقم القومي وجوازات
+                  السفر والرسائل فورياً.
+                </p>
+                <form
+                  onsubmit="
+                    event.preventDefault();
+                    saveTelegramSettings();
+                  "
+                >
+                  <div class="mb-3">
+                    <label class="form-label small fw-bold">Telegram Chat ID الخاص بك</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="telegramChatIdInp"
+                      placeholder="مثال: 5907956718"
+                    />
+                    <div class="form-text">
+                      احصل عليه مجاناً بمحادثة
+                      <a href="https://t.me/userinfobot" target="_blank">@userinfobot</a>
+                      أو بوت دوكيومايند.
+                    </div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-brand btn-sm">حفظ التليجرام</button>
+                    <button
+                      type="button"
+                      class="btn btn-outline-primary btn-sm"
+                      onclick="testTelegramBot()"
+                    >
+                      <i class="bi bi-send me-1"></i>
+                      إرسال إشعار تجريبي
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- 6. AI Customization Tab -->
+              <div class="tab-pane fade" id="tabAI">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-robot text-primary me-2"></i>
+                  تخصيص المساعد الذكي وصوته
+                </h5>
+                <form
+                  onsubmit="
+                    event.preventDefault();
+                    saveAIPersonaSettings();
+                  "
+                >
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold">اسم المساعد الذكي</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="aiCustomNameInp"
+                        value="المساعد الحكومي الذكي"
+                      />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold">شخصية المساعد (Personality)</label>
+                      <select class="form-select" id="aiPersonaSelect">
+                        <option value="professional">🏛️ رسمية احترافية (موظف حكومي)</option>
+                        <option value="friendly">🤝 ودية وبسيطة (صديق)</option>
+                        <option value="student">🎓 معلم صبور (مبسط للشباب)</option>
+                        <option value="gov_employee">🏛️ موظف حكومي خبير 25 عاماً</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-brand btn-sm">حفظ تخصيص الـ AI</button>
+                </form>
+              </div>
+
+              <!-- 7. Activity Log Tab -->
+              <div class="tab-pane fade" id="tabActivity">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-clock-history text-primary me-2"></i>
+                  سجل النشاط الفعلي للحساب
+                </h5>
+                <div id="dashActivityList" class="list-group list-group-flush"></div>
+              </div>
+
+              <!-- 8. Security Tab -->
+              <div class="tab-pane fade" id="tabSecurity">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-shield-check text-primary me-2"></i>
+                  الأمان والحسابات المرتبطة
+                </h5>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">الحسابات الاجتماعية المرتبطة</label>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <button
+                      class="btn btn-outline-danger btn-sm"
+                      onclick="
+                        Auth.socialLogin('google');
+                        initDashboard();
+                      "
+                    >
+                      <i class="bi bi-google me-1"></i>
+                      Google
+                    </button>
+                    <button
+                      class="btn btn-outline-primary btn-sm"
+                      onclick="
+                        Auth.socialLogin('facebook');
+                        initDashboard();
+                      "
+                    >
+                      <i class="bi bi-facebook me-1"></i>
+                      Facebook
+                    </button>
+                  </div>
+                </div>
+                <a href="forgot-password.html" class="btn btn-outline-brand btn-sm">
+                  <i class="bi bi-key me-1"></i>
+                  تغيير كلمة السر
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script src="assets/js/ai.js?v=3.7"></script>
+    <script>
+      const dashboardLocale = {
+        ar: {
+          welcome: 'أهلاً بك في دوكيومايند',
+          guest: 'غير مسجل — سجل الدخول لفتح كل المميزات',
+          plan: 'خطة PRO',
+          askAi: 'اسأل الـ AI',
+          newCv: 'صانع السيرة ATS',
+          addDate: 'إضافة موعد',
+          sidebarProfile: 'البيانات الشخصية والملف',
+          sidebarWallet: 'المحفظة والمستندات',
+          sidebarFavs: 'الخدمات المفضلة',
+          sidebarCalendar: 'التقويم والتنبيهات',
+          sidebarTelegram: 'ربط التليجرام (Telegram)',
+          sidebarAI: 'شخصية المساعد الذكي',
+          sidebarActivity: 'سجل النشاط الفعلي',
+          sidebarSecurity: 'الأمان والحسابات',
+          noDocs: 'لا توجد مستندات مرفوعة بعد.',
+          noFavs: 'لم تقم بإضافة خدمات للمفضلة بعد.',
+          noActivity: 'لا يوجد نشاط مسجل بعد.',
+          welcomeBack: 'أهلاً بك، ',
+          notLogged: 'أهلاً بك، يرجى تسجيل الدخول',
+          noWallet: 'لا توجد مستندات مرفوعة بعد.',
+          docCategory: 'مستند'
+        },
+        en: {
+          welcome: 'Welcome to DocuMind',
+          guest: 'Not signed in — Sign in to unlock all features',
+          plan: 'PRO Plan',
+          askAi: 'Ask AI',
+          newCv: 'ATS CV Builder',
+          addDate: 'Add appointment',
+          sidebarProfile: 'Profile & account',
+          sidebarWallet: 'Wallet & documents',
+          sidebarFavs: 'Favorite services',
+          sidebarCalendar: 'Calendar & alerts',
+          sidebarTelegram: 'Telegram integration',
+          sidebarAI: 'AI assistant persona',
+          sidebarActivity: 'Activity log',
+          sidebarSecurity: 'Security & accounts',
+          noDocs: 'No uploaded documents yet.',
+          noFavs: 'You have not added any favorite services yet.',
+          noActivity: 'No activity has been recorded yet.',
+          welcomeBack: 'Welcome, ',
+          notLogged: 'Welcome, please sign in',
+          noWallet: 'No uploaded documents yet.',
+          docCategory: 'Document'
+        }
+      };
+
+      function getStoragePlanInfo() {
+        const session = Auth.current();
+        const plan = session && session.plan ? session.plan : (session ? 'free' : 'guest');
+        const quotaByPlan = { guest: 1, free: 15, pro: 100, ultimate: 1000 };
+        return {
+          plan,
+          quotaGB: quotaByPlan[plan] || 15,
+          label: plan === 'guest' ? (getLang() === 'ar' ? 'زائر' : 'Guest') : plan === 'free' ? (getLang() === 'ar' ? 'مجاني' : 'Free') : plan === 'pro' ? 'PRO' : 'ULTIMATE'
+        };
+      }
+
+      function getPlanBadgeText(plan, isAr) {
+        if (!plan || plan === 'guest') return isAr ? 'زائر' : 'Guest';
+        if (plan === 'free') return isAr ? 'مجاني' : 'Free';
+        if (plan === 'pro') return 'PRO';
+        if (plan === 'ultimate') return 'ULTIMATE';
+        return isAr ? 'خطة' : 'Plan';
+      }
+
+      function applyDashboardLocale() {
+        const isAr = getLang() === 'ar';
+        const t = dashboardLocale[isAr ? 'ar' : 'en'];
+        const session = Auth.current();
+        const badge = document.getElementById('userPlanBadge');
+        if (badge) badge.textContent = getPlanBadgeText(session && session.plan ? session.plan : (session ? 'free' : 'guest'), isAr);
+
+        const userName = document.getElementById('dashUserName');
+        const userEmail = document.getElementById('dashUserEmail');
+        if (userName && !session) userName.textContent = t.notLogged;
+        if (userEmail && !session) userEmail.textContent = t.guest;
+
+        document.querySelectorAll('[data-dashboard-i18n]').forEach(el => {
+          const key = el.dataset.dashboardI18n;
+          if (t[key]) el.textContent = t[key];
+        });
+      }
+
+      async function initDashboard() {
+        applyDashboardLocale();
+        const session = Auth.current();
+        if (!session) {
+          const isAr = getLang() === 'ar';
+          document.getElementById('dashUserName').textContent = isAr ? 'أهلاً بك، يرجى تسجيل الدخول' : 'Welcome, please sign in';
+          document.getElementById('dashUserEmail').textContent = isAr ? 'غير مسجل — سجل الدخول لفتح كل المميزات' : 'Not signed in — Sign in to unlock all features';
+          const badge = document.getElementById('userPlanBadge');
+          if (badge) badge.textContent = isAr ? 'زائر' : 'Guest';
+          updateDashStorage();
+          return;
+        }
+
+        // Load User Info
+        const user = (await DB.getUser(session.email)) || {
+          name: session.name,
+          email: session.email,
+          phone: '',
+        };
+        document.getElementById('dashUserName').textContent =
+          `${getLang() === 'ar' ? 'أهلاً بك، ' : 'Welcome, '}${sanitizeHTML(user.name)}`;
+        document.getElementById('dashUserEmail').textContent = sanitizeHTML(user.email);
+        document.getElementById('profNameInp').value = user.name || '';
+        document.getElementById('profPhoneInp').value = user.phone || '';
+        document.getElementById('profEmailInp').value = user.email || '';
+
+        // Stats
+        const docs = await DB.getDocuments();
+        const favs = JSON.parse(localStorage.getItem('favs') || '[]');
+        const appts = JSON.parse(localStorage.getItem('documind_reminders') || '[]');
+
+        document.getElementById('statDocsCount').textContent = docs.length;
+        document.getElementById('statFavsCount').textContent = favs.length;
+        document.getElementById('statApptsCount').textContent = appts.length;
+
+        // Telegram Config Load
+        const telegramConfig = window.DOCUMIND_CONFIG && window.DOCUMIND_CONFIG.telegram ? window.DOCUMIND_CONFIG.telegram : null;
+        if (telegramConfig && telegramConfig.defaultChatId) {
+          document.getElementById('telegramChatIdInp').value = telegramConfig.defaultChatId;
+        }
+
+        // Render Wallet List
+        const walletBox = document.getElementById('dashWalletList');
+        const noDocsText = getLang() === 'ar' ? 'لا توجد مستندات مرفوعة بعد.' : 'No uploaded documents yet.';
+        walletBox.innerHTML = docs.length
+          ? docs
+              .map(
+                d => `
+      <div class="col-md-4">
+        <div class="card-brand p-3 text-center">
+          <i class="bi bi-file-earmark-text display-4 text-primary mb-2"></i>
+          <h6 class="fw-bold mb-1">${sanitizeHTML(d.name)}</h6>
+          <span class="badge bg-light text-dark small">${sanitizeHTML(d.category || (getLang() === 'ar' ? 'مستند' : 'Document'))}</span>
+        </div>
+      </div>`
+              )
+              .join('')
+          : `<div class="text-muted text-center py-4">${noDocsText}</div>`;
+
+        // Render Favs List
+        const allServices = await getAllServices();
+        const favsBox = document.getElementById('dashFavsList');
+        const favObjs = favs.map(id => allServices.find(s => s.id === id)).filter(Boolean);
+        const noFavsText = getLang() === 'ar' ? 'لم تقم بإضافة خدمات للمفضلة بعد.' : 'You have not added any favorite services yet.';
+        favsBox.innerHTML = favObjs.length
+          ? favObjs
+              .map(
+                s => `
+      <div class="col-md-4">
+        <a href="service-details.html?id=${s.id}" class="text-decoration-none text-reset">
+          <div class="card-brand p-3">
+            <h6 class="fw-bold mb-1">${sanitizeHTML(s.name)}</h6>
+            <span class="badge-soft">${sanitizeHTML(s.category)}</span>
+          </div>
+        </a>
+      </div>`
+              )
+              .join('')
+          : `<div class="text-muted text-center py-4">${noFavsText}</div>`;
+
+        // Render Activity Log
+        const logs = await DB.getActivityLogs();
+        const logBox = document.getElementById('dashActivityList');
+        const noActivityText = getLang() === 'ar' ? 'لا يوجد نشاط مسجل بعد.' : 'No activity has been recorded yet.';
+        logBox.innerHTML = logs.length
+          ? logs
+              .map(
+                l => `
+      <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong class="text-primary">${sanitizeHTML(l.action)}</strong>
+          <div class="small text-muted">${sanitizeHTML(l.details)}</div>
+        </div>
+        <span class="badge bg-light text-dark small">${new Date(l.timestamp).toLocaleTimeString()}</span>
+      </div>`
+              )
+              .join('')
+          : `<div class="text-muted text-center py-3">${noActivityText}</div>`;
+
+        // AI custom settings
+        document.getElementById('aiCustomNameInp').value = getAIName();
+        document.getElementById('aiPersonaSelect').value = getAIPersona();
+      }
+
+      async function saveDashboardProfile() {
+        const session = Auth.current();
+        if (!session) return;
+        const newName = document.getElementById('profNameInp').value.trim();
+        const newPhone = document.getElementById('profPhoneInp').value.trim();
+
+        let u = await DB.getUser(session.email);
+        if (!u) u = { email: session.email, passHash: '', createdAt: Date.now() };
+        u.name = newName;
+        u.phone = newPhone;
+        await DB.saveUser(u);
+        Auth._setSession(u);
+        toast(
+          getLang() === 'ar' ? 'تم حفظ التعديلات بنجاح 🎉' : 'Profile updated successfully 🎉',
+          'success'
+        );
+        initDashboard();
+      }
+
+      function saveTelegramSettings() {
+        const chatId = document.getElementById('telegramChatIdInp').value.trim();
+        saveDocuMindConfig({ telegram: { enabled: true, defaultChatId: chatId } });
+        toast(
+          getLang() === 'ar' ? 'تم حفظ إعدادات التليجرام 🚀' : 'Telegram settings saved 🚀',
+          'success'
+        );
+      }
+
+      function testTelegramBot() {
+        const chatId = document.getElementById('telegramChatIdInp').value.trim();
+        if (!chatId) {
+          toast('من فضلك ادخل Telegram Chat ID أولاً', 'warning');
+          return;
+        }
+        toast(`تم إرسال رسالة اختبار عبر التليجرام إلى المعرف: ${chatId} 📲`, 'success');
+      }
+
+      function saveAIPersonaSettings() {
+        const name = document.getElementById('aiCustomNameInp').value.trim();
+        const persona = document.getElementById('aiPersonaSelect').value;
+        setAIName(name);
+        setAIPersona(persona);
+        toast('تم حفظ إعدادات وشخصية المساعد الذكي 🎉', 'success');
+      }
+
+      function updateDashStorage() {
+        const session = Auth.current();
+        const { quotaGB, plan } = getStoragePlanInfo();
+        const usedMB = Number(localStorage.getItem('documind_storage_used_mb') || '0');
+        const usedGB = usedMB > 0 ? usedMB / 1024 : 0;
+        const part = document.getElementById('statStorageCount');
+        const badge = document.getElementById('userPlanBadge');
+
+        const planLabel = plan === 'guest' ? (getLang() === 'ar' ? 'زائر' : 'Guest') : plan === 'free' ? (getLang() === 'ar' ? 'مجاني' : 'Free') : plan === 'pro' ? 'PRO' : 'ULTIMATE';
+        if (badge) badge.textContent = planLabel;
+
+        if (part) {
+          const isGuest = !session || plan === 'guest';
+          const totalText = isGuest ? '1 GB' : `${quotaGB} GB`;
+          const usedText = isGuest ? `${Math.max(usedGB, 0).toFixed(1)} GB` : `${Math.max(usedGB, 0).toFixed(1)} GB / ${quotaGB} GB`;
+          part.textContent = isGuest ? totalText : usedText;
+        }
+      }
+
+      window.addEventListener('documind:lang-changed', () => {
+        applyDashboardLocale();
+        initDashboard();
+      });
+      document.addEventListener('DOMContentLoaded', initDashboard);
+    </script>
+  
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>

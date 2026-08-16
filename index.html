@@ -1,0 +1,1065 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="public/favicon.ico" />
+
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title data-i18n-ar="DocuMind | المنصة المصرية الذكية للخدمات الحكومية" data-i18n-en="DocuMind | Egyptian Smart Government Platform">DocuMind | المنصة المصرية الذكية للخدمات الحكومية</title>
+    <meta
+      content="DocuMind — Egypt's #1 platform for government service details: documents, fees, offices, steps, document vault and AI assistant."
+      name="description"
+    />
+    <!-- Favicon (Requirement #25): Replace /public/favicon.ico to update tab icon -->
+    <link rel="icon" type="image/x-icon" href="public/favicon.ico" />
+    <meta name="theme-color" content="#1a3a8f" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    <meta property="og:title" data-i18n-ar="DocuMind | دليلك الذكي للخدمات الحكومية المصرية" data-i18n-en="DocuMind | Your smart guide for government services" content="DocuMind | دليلك الذكي للخدمات الحكومية المصرية" />
+    <meta property="og:description" content="كل ما تحتاجه من مستندات وخدمات حكومية في مكان واحد — مساعد ذكي، محفظة رقمية، وخارطة مكاتب." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DocuMind" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="https://documind.netlify.app/" />
+    <meta property="og:image" content="https://documind.netlify.app/assets/img/logo.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" data-i18n-ar="DocuMind — المنصة المصرية الذكية للخدمات الحكومية" data-i18n-en="DocuMind — Egyptian smart platform for government services" content="DocuMind — المنصة المصرية الذكية للخدمات الحكومية" />
+    <!-- ربط صفحة Facebook الرسمية للموقع -->
+    <meta property="fb:app_id" content="YOUR_FACEBOOK_APP_ID" />
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" data-i18n-ar="DocuMind | دليلك الذكي للخدمات الحكومية" data-i18n-en="DocuMind | Your smart guide for government services" content="DocuMind | دليلك الذكي للخدمات الحكومية" />
+    <meta name="twitter:description" content="كل ما تحتاجه من مستندات وخدمات حكومية في مكان واحد." />
+    <meta name="twitter:image" content="https://documind.netlify.app/assets/img/logo.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "DocuMind",
+        "alternateName": "دوكيومايند",
+        "url": "https://documind.app/",
+        "description": "Egypt's smart guide for government services — AI assistant, document vault, digital wallet, and more.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://documind.app/search.html?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+    <style>
+      /* ── Hero Particles Canvas ───────────────────────────────── */
+      .hero {
+        position: relative;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 25%, rgba(60, 112, 207, 0.28), transparent 28%),
+          radial-gradient(circle at 15% 15%, rgba(26, 123, 255, 0.12), transparent 22%),
+          linear-gradient(180deg, #020d21 0%, #071a38 52%, #0a1630 100%);
+      }
+
+      #heroCanvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 span.glow {
+        text-shadow: 0 0 40px rgba(124, 196, 255, 0.45);
+      }
+
+      /* ── Glass Icon Boxes ────────────────────────────────────── */
+      .glass-icon {
+        width: 90px;
+        height: 90px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.2rem;
+        color: #fff;
+        transition: transform 0.3s;
+        margin: 0 auto;
+      }
+      .glass-icon:hover {
+        transform: translateY(-6px);
+      }
+
+      /* ── Animated Gradient Badge ─────────────────────────────── */
+      @keyframes shimmer {
+        0% {
+          background-position: 200%;
+        }
+        100% {
+          background-position: -200%;
+        }
+      }
+      .badge-animated {
+        background: linear-gradient(135deg, rgba(21, 90, 200, 0.95), rgba(52, 130, 235, 0.78));
+        border: 1px solid rgba(170, 204, 255, 0.42);
+        color: #f4f9ff;
+        padding: 0.55rem 1.35rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 10px 30px rgba(31, 95, 210, 0.28);
+        letter-spacing: 0.01em;
+      }
+      .badge-animated i,
+      .badge-animated span {
+        color: #f4f9ff;
+      }
+
+      /* ── Hero Search Box ─────────────────────────────────────── */
+      .hero-search-box {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(166, 194, 255, 0.17);
+        border-radius: var(--radius-lg);
+        backdrop-filter: blur(14px);
+        padding: 0.5rem;
+        max-width: 540px;
+        display: flex;
+        gap: 0.4rem;
+        box-shadow: 0 10px 30px rgba(4, 15, 35, 0.2);
+      }
+      .hero-search-box input {
+        background: transparent;
+        border: 0;
+        flex: 1;
+        color: #fff;
+        padding: 0.7rem 1.1rem;
+        font-family: 'Cairo', sans-serif;
+        font-size: 0.95rem;
+        outline: none;
+      }
+      .hero-search-box input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* ── Stats Strip ─────────────────────────────────────────── */
+      .stats-strip {
+        background: rgba(10, 20, 42, 0.38);
+        border: 1px solid rgba(146, 171, 255, 0.12);
+        border-radius: var(--radius);
+        padding: 1.2rem 2rem;
+        display: flex;
+        gap: 3rem;
+        flex-wrap: wrap;
+        backdrop-filter: blur(8px);
+        width: fit-content;
+        margin-top: 2rem;
+        box-shadow: 0 12px 28px rgba(2, 7, 20, 0.18);
+      }
+      .stats-strip .stat h3 {
+        color: #fff;
+        font-size: 1.7rem;
+        font-weight: 900;
+        margin: 0;
+      }
+      .stats-strip .stat p {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.78rem;
+        margin: 0;
+      }
+
+      /* ── Scroll indicator ────────────────────────────────────── */
+      .scroll-indicator {
+        position: absolute;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.7rem;
+        z-index: 2;
+        animation: bob 2s ease-in-out infinite;
+      }
+      @keyframes bob {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(6px);
+        }
+      }
+
+      /* ── Section Styles ──────────────────────────────────────── */
+      .section-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        background: linear-gradient(135deg, rgba(27, 96, 211, 0.2), rgba(84, 135, 255, 0.12));
+        color: #eaf3ff;
+        padding: 0.45rem 1rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(163, 191, 255, 0.2);
+        box-shadow: 0 8px 18px rgba(26, 68, 160, 0.18);
+      }
+      .text-primary-brand {
+        color: var(--primary);
+      }
+
+      /* ── Stat Card ───────────────────────────────────────────── */
+      .stat-card-home {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.8rem 1.5rem;
+        text-align: center;
+        transition: all 0.25s var(--ease);
+      }
+      .stat-card-home:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--accent);
+      }
+      .stat-card-home h3 {
+        font-size: 2.2rem;
+        font-weight: 900;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin: 0;
+      }
+
+      /* ── Testimonials ────────────────────────────────────────── */
+      .test-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 2rem;
+        transition: all 0.25s var(--ease);
+      }
+      .test-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+      }
+      .stars {
+        color: #f59e0b;
+        font-size: 0.9rem;
+      }
+    </style>
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <!-- ══════════════ HERO ══════════════ -->
+    <header class="hero" role="banner">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-content">
+        <div class="row align-items-center g-5 py-5">
+          <div class="col-lg-7" data-aos="fade-right" data-aos-duration="800">
+            <span class="badge-animated mb-3">
+              <i class="bi bi-stars"></i>
+              <span data-i18n="index.the.first.government.services.platform">
+                Egypt's #1 Government Services Platform
+              </span>
+            </span>
+
+            <h1 class="mt-2">
+              <span class="text-white glow" data-i18n="index.every.piece.of.paper.you.need">
+                Every piece of paper you need.
+              </span>
+              <br />
+              <span style="color: #7cc4ff" data-i18n="index.in.one.place">In one place.</span>
+            </h1>
+
+            <p class="lead mt-3" data-i18n="index.know.the.documents.fees.locations.and.steps.">
+              Know the documents, fees, locations, and steps for any Egyptian government service —
+              and keep your documents in your secure vault.
+            </p>
+
+            <!-- Search Box -->
+            <form
+              class="hero-search-box mt-4"
+              onsubmit="
+                event.preventDefault();
+                const q = this.querySelector('input[name=\'q\']');
+                const value = (q && q.value ? q.value : '').trim();
+                if (value) location.href = 'search.html?q=' + encodeURIComponent(value);
+              "
+            >
+              <i
+                class="bi bi-search"
+                style="
+                  color: rgba(255, 255, 255, 0.6);
+                  margin-left: 0.6rem;
+                  font-size: 1.1rem;
+                  align-self: center;
+                "
+              ></i>
+              <input
+                name="q"
+                data-i18n-ph="index.search.for.a.service....such.as.passport.car"
+                placeholder="Search for a service… passport, license, birth certificate"
+              />
+              <button class="btn btn-brand px-4" type="submit" style="border-radius: 12px">
+                <span data-i18n="index.search">Search</span>
+              </button>
+            </form>
+
+            <!-- Stats Strip -->
+            <div class="stats-strip mt-4">
+              <div class="stat">
+                <h3 data-stat-key="servicesCount">35</h3>
+                <p data-i18n="index.government.service">Gov. Services</p>
+              </div>
+              <div class="stat">
+                <h3 data-stat-key="officesCount">25</h3>
+                <p data-i18n="index.office.on.map">Offices Mapped</p>
+              </div>
+              <div class="stat">
+                <h3 data-stat-key="categories">10</h3>
+                <p data-i18n="index.service.categories">Service categories</p>
+              </div>
+              <div class="stat">
+                <h3>24/7</h3>
+                <p data-i18n="index.support">Support</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Icon Grid -->
+          <div
+            class="col-lg-5 text-center"
+            data-aos="fade-left"
+            data-aos-duration="900"
+            data-aos-delay="100"
+          >
+            <div class="row g-3">
+              <div class="col-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="glass-icon mb-2"><i class="bi bi-file-earmark-check"></i></div>
+                <h5 class="text-white" data-i18n="index.15.service">Government Services</h5>
+              </div>
+              <div class="col-6" data-aos="zoom-in" data-aos-delay="300">
+                <div class="glass-icon mb-2"><i class="bi bi-geo-alt"></i></div>
+                <h5 class="text-white" data-i18n="index.20.office">Office Locations</h5>
+              </div>
+              <div class="col-6" data-aos="zoom-in" data-aos-delay="400">
+                <div class="glass-icon mb-2"><i class="bi bi-shield-lock"></i></div>
+                <h5 class="text-white" data-i18n="index.secure.wallet">Secure Vault</h5>
+              </div>
+              <div class="col-6" data-aos="zoom-in" data-aos-delay="500">
+                <div class="glass-icon mb-2"><i class="bi bi-robot"></i></div>
+                <h5 class="text-white" data-i18n="index.smart.assistant">AI Assistant</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <span data-i18n="index.scroll">Scroll</span>
+        <i class="bi bi-chevron-double-down"></i>
+      </div>
+    </header>
+
+    <!-- ══════════════ STATS ══════════════ -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <div class="stat-card glow-card">
+              <div class="stat-icon"><i class="bi bi-file-earmark-check"></i></div>
+              <div>
+                <h3 data-stat-key="servicesCount">35</h3>
+                <p class="text-muted mb-0" data-i18n="index.government.service">
+                  Government services
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card glow-card">
+              <div class="stat-icon"><i class="bi bi-geo-alt"></i></div>
+              <div>
+                <h3 data-stat-key="officesCount">25</h3>
+                <p class="text-muted mb-0" data-i18n="index.office.on.map">Offices on map</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card glow-card">
+              <div class="stat-icon"><i class="bi bi-diagram-3"></i></div>
+              <div>
+                <h3 data-stat-key="categories">10</h3>
+                <p class="text-muted mb-0" data-i18n="index.service.categories">Service categories</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card glow-card">
+              <div class="stat-icon"><i class="bi bi-headset"></i></div>
+              <div>
+                <h3>24/7</h3>
+                <p class="text-muted mb-0" data-i18n="index.support">Support</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ FEATURED SERVICES ══════════════ -->
+    <section class="distinctive-services-section">
+      <div class="glow-orb-1" aria-hidden="true"></div>
+      <div class="glow-orb-2" aria-hidden="true"></div>
+      <div class="container position-relative" style="z-index: 2">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <span class="section-tag">
+            <i class="bi bi-star-fill me-1"></i>
+            <span data-i18n="index.distinctive.services">Featured Services</span>
+          </span>
+          <h2 class="section-title fw-black" data-i18n="index.distinctive.services">Distinctive Services</h2>
+          <p class="section-sub mb-0" data-i18n="index.the.most.requested.services.on.the.platform">
+            The most requested services on the platform
+          </p>
+        </div>
+        <div class="row g-4" id="featured"></div>
+        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="200">
+          <a class="btn btn-brand px-4 py-2.5 fw-bold" href="services.html">
+            <span data-i18n="index.view.all.services">View all services</span>
+            <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ INTERACTIVE HOME WALLET SECTION ══════════════ -->
+    <section class="py-5" style="background:var(--bg-2)">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5" data-aos="fade-right">
+            <span class="section-tag mb-2">
+              <i class="bi bi-shield-lock-fill me-1"></i>
+              <span data-i18n="index.wallet.secure.title">محفظة آمنة</span>
+            </span>
+            <h2 class="fw-black mb-3" style="font-size:clamp(1.8rem, 4vw, 2.5rem)">
+              <span data-i18n="index.wallet.heading.part1">احتفظ بوراقك ومستنداتك</span>
+              <span class="gradient-text" data-i18n="index.wallet.heading.part2">آمنة بالكامل</span>
+            </h2>
+            <p class="text-muted lead mb-4" style="font-size:1.02rem" data-i18n="index.wallet.description">
+              ارفع صور بطاقة الرقم القومي، ورخصة القيادة، وجواز السفر، وشهادات الميلاد لتخزينها مشفرة على جهازك واستلام تنبيهات انتهاء الصلاحية.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mb-4" id="homeWalletAuthBadge">
+              <!-- Dynamically populated based on login status -->
+            </div>
+            <a href="wallet.html" class="btn btn-brand">
+              <i class="bi bi-wallet2 me-1"></i>
+              <span data-i18n="index.wallet.open">فتح المحفظة كاملة</span>
+            </a>
+          </div>
+
+          <div class="col-lg-7" data-aos="fade-left">
+            <div class="card-brand p-4 shadow-lg" style="border-radius:24px">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-cloud-arrow-up me-2 text-primary"></i><span data-i18n="index.wallet.upload.title">ارفع واستبقِ مستند جديد فورًا</span></h5>
+                <span class="badge bg-success-subtle text-success px-3 py-1 rounded-pill fw-bold" style="font-size:.78rem" data-i18n="index.wallet.badge">تشفير محلي 100%</span>
+              </div>
+
+              <!-- Quick Dropzone on Home -->
+              <div class="drop-zone p-4 text-center border-dashed rounded-4" id="homeDropZone" style="background:var(--surface-2);border:2px dashed var(--accent);cursor:pointer" onclick="document.getElementById('homeDocInput').click()">
+                <i class="bi bi-file-earmark-arrow-up display-4 text-primary mb-2 d-block"></i>
+                <h6 class="fw-bold mb-1" data-i18n="index.wallet.dropzone.title">اضغط هنا أو اسحب صورة مستند للرفع</h6>
+                <small class="text-muted d-block" data-i18n="index.wallet.dropzone.docs">بطاقة رقم قومي · جواز سفر · رخصة قيادة · شهادة ميلاد</small>
+              </div>
+              <input type="file" id="homeDocInput" accept="image/*" class="d-none" onchange="handleHomeDocUpload(this.files[0])">
+
+              <!-- User Docs List Preview on Home -->
+              <div class="mt-4" id="homeDocsListArea">
+                <div class="text-center text-muted py-3 small"><i class="bi bi-info-circle me-1"></i><span data-i18n="index.wallet.empty">لم تقم بتحميل أي مستندات بعد</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ WHY DOCUMIND ══════════════ -->
+    <section>
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-tag">
+            <i class="bi bi-stars"></i>
+            ليه دوكيومايند؟
+          </span>
+          <h2 class="section-title why-documind-title" data-i18n="index.why.your.paper">ليه دوكيومايند؟</h2>
+          <p class="section-sub why-documind-sub" data-i18n="index.features.that.make.you.not.need.any.other.si">
+            مميزات تخليك ما تحتاجش أي موقع تاني
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up">
+            <div class="feature-card h-100">
+              <div class="icon-box"><i class="bi bi-list-check"></i></div>
+              <h5 class="mt-3" data-i18n="index.feature.checklist.title">ابدأ خدمة تفاعلياً</h5>
+              <p class="text-muted" data-i18n="index.feature.checklist.text">قائمة متابعة لتتبع مستنداتك خطوة بخطوة.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="feature-card h-100">
+              <div class="icon-box"><i class="bi bi-shield-lock"></i></div>
+              <h5 class="mt-3" data-i18n="index.feature.vault.title">خزنة المستندات</h5>
+              <p class="text-muted" data-i18n="index.feature.vault.text">ارفع صور مستنداتك واحفظها بشكل آمن. مشفرة محلياً على جهازك.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-card h-100">
+              <div class="icon-box"><i class="bi bi-geo-alt-fill"></i></div>
+              <h5 class="mt-3" data-i18n="index.feature.nearest.title">أقرب مكتب</h5>
+              <p class="text-muted" data-i18n="index.feature.nearest.text">خريطة تفاعلية لأقرب مكتب بمواعيده وتليفوناته.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up">
+            <div class="feature-card h-100">
+              <div class="icon-box"><i class="bi bi-bell"></i></div>
+              <h5 class="mt-3" data-i18n="index.feature.alerts.title">تنبيهات انتهاء الوثائق</h5>
+              <p class="text-muted" data-i18n="index.feature.alerts.text">تنبيهات قبل انتهاء البطاقة أو الرخصة.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="feature-card h-100">
+              <div class="icon-box"><i class="bi bi-calculator"></i></div>
+              <h5 class="mt-3" data-i18n="index.feature.fee.title">حاسبة الرسوم</h5>
+              <p class="text-muted" data-i18n="index.feature.fee.text">احسب تكلفة أي خدمة قبل ما تخرج من البيت.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-card h-100">
+              <div class="icon-box"><i class="bi bi-chat-dots-fill"></i></div>
+              <h5 class="mt-3" data-i18n="index.feature.ai.title">المساعد الذكي</h5>
+              <p class="text-muted" data-i18n="index.feature.ai.text">شات بوت بيجاوب أسئلة الخدمات فوراً.</p>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <a href="features.html" class="btn btn-brand">
+            <i class="bi bi-stars me-1"></i>
+            See All Features
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ TESTIMONIALS ══════════════ -->
+    <section style="background: var(--surface)">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-tag">
+            <i class="bi bi-chat-quote-fill"></i>
+            <span data-i18n="index.user.opinions">User Opinions</span>
+          </span>
+          <h2 class="section-title" data-i18n="index.user.opinions">User Opinions</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up">
+            <div class="test-card">
+              <div class="stars mb-2">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <p class="mb-3" data-i18n="index.save.me.hours.of.wasting.time.asking..i.knew">
+                "Saved me hours of searching. I found my passport requirements in a minute."
+              </p>
+              <div class="d-flex align-items-center gap-2">
+                <div
+                  style="
+                    width: 38px;
+                    height: 38px;
+                    border-radius: 50%;
+                    background: var(--gradient);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #fff;
+                    font-weight: 700;
+                  "
+                >
+                  أ
+                </div>
+                <div>
+                  <div class="fw-bold" style="font-size: 0.9rem" data-i18n="index.ahmed.m..-.cairo">
+                    Ahmed M. — Cairo
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="test-card">
+              <div class="stars mb-2">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <p class="mb-3" data-i18n="index.the.electronic.wallet.is.a.terrible.idea..i.">
+                "The document vault is amazing. I store all my family's documents safely."
+              </p>
+              <div class="d-flex align-items-center gap-2">
+                <div
+                  style="
+                    width: 38px;
+                    height: 38px;
+                    border-radius: 50%;
+                    background: var(--gradient);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #fff;
+                    font-weight: 700;
+                  "
+                >
+                  م
+                </div>
+                <div>
+                  <div
+                    class="fw-bold"
+                    style="font-size: 0.9rem"
+                    data-i18n="index.mona.a...alexandria"
+                  >
+                    Mona A. — Alexandria
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="test-card">
+              <div class="stars mb-2">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <p class="mb-3" data-i18n="index.i.found.the.nearest.civil.registry.office.an">
+                "Found the nearest civil registry office with full appointment details."
+              </p>
+              <div class="d-flex align-items-center gap-2">
+                <div
+                  style="
+                    width: 38px;
+                    height: 38px;
+                    border-radius: 50%;
+                    background: var(--gradient);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #fff;
+                    font-weight: 700;
+                  "
+                >
+                  م
+                </div>
+                <div>
+                  <div
+                    class="fw-bold"
+                    style="font-size: 0.9rem"
+                    data-i18n="index.muhammad.s..-.tanta"
+                  >
+                    Muhammad S. — Tanta
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ CTA BANNER ══════════════ -->
+    <section class="hero" style="min-height: auto; padding: 5rem 0">
+      <canvas
+        id="heroCanvasCta"
+        style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"
+      ></canvas>
+      <div class="container text-center" data-aos="zoom-in" style="position: relative; z-index: 2">
+        <h2 class="text-white fw-black mb-3" data-i18n="index.ready.to.start.your.service">
+          Ready to start your service?
+        </h2>
+        <p
+          class="lead mb-4"
+          style="color: rgba(255, 255, 255, 0.7)"
+          data-i18n="index.register.a.free.account.and.enjoy.all.the.fe"
+        >
+          Register a free account and enjoy all the features
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a class="btn btn-brand btn-lg" href="register.html">
+            <i class="bi bi-rocket-takeoff"></i>
+            <span data-i18n="auth.register.title">Create Account</span>
+          </a>
+          <a
+            class="btn btn-lg"
+            href="features.html"
+            style="
+              background: rgba(255, 255, 255, 0.15);
+              color: #fff;
+              border: 1px solid rgba(255, 255, 255, 0.25);
+            "
+          >
+            <i class="bi bi-stars"></i>
+            Learn More
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script>
+      /* ── Particle Canvas ── */
+      function initParticles(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let W,
+          H,
+          particles = [];
+
+        function resize() {
+          W = canvas.width = canvas.offsetWidth;
+          H = canvas.height = canvas.offsetHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const PARTICLE_COUNT = Math.min(80, Math.floor((W * H) / 12000));
+        class Particle {
+          constructor() {
+            this.reset(true);
+          }
+          reset(init) {
+            this.x = Math.random() * W;
+            this.y = init ? Math.random() * H : H + 10;
+            this.r = Math.random() * 1.8 + 0.4;
+            this.vx = (Math.random() - 0.5) * 0.4;
+            this.vy = -(Math.random() * 0.6 + 0.2);
+            this.alpha = Math.random() * 0.5 + 0.15;
+            this.color = ['#7cc4ff', '#a78bfa', '#60a5fa', '#c084fc', '#38bdf8'][
+              Math.floor(Math.random() * 5)
+            ];
+          }
+          update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            if (this.y < -10 || this.x < -10 || this.x > W + 10) this.reset(false);
+          }
+          draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.globalAlpha = this.alpha;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+        // Draw connection lines
+        function drawLines() {
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+              const dx = particles[i].x - particles[j].x;
+              const dy = particles[i].y - particles[j].y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 120) {
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.strokeStyle = `rgba(124,196,255,${(1 - dist / 120) * 0.12})`;
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, W, H);
+          drawLines();
+          particles.forEach(p => {
+            p.update();
+            p.draw();
+          });
+          requestAnimationFrame(animate);
+        }
+        animate();
+      }
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        initParticles('heroCanvas');
+        initParticles('heroCanvasCta');
+      }
+
+      /* ── AOS ── */
+      AOS.init({ duration: 700, once: true, easing: 'ease-out-cubic', offset: 60 });
+
+      /* ── Featured Services & Stats ── */
+
+      // Format a plain number according to selected language (no currency/unit)
+      function fmtNumber(n) {
+        const num = Number(n) || 0;
+        const locale = getLang && getLang() === 'en' ? 'en-EG' : 'ar-EG';
+        return num.toLocaleString(locale);
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const feat = document.getElementById('featured');
+        const allSrv = await getAllServices();
+        const isEnglish = getLang() === 'en';
+
+        allSrv.slice(0, 6).forEach((s, idx) => {
+          const serviceName = isEnglish ? (s.name_en || s.name) : s.name;
+          const serviceCategory = isEnglish ? (s.category_en || s.category) : s.category;
+          const serviceDesc = isEnglish ? (s.desc_en || s.desc || '') : (s.desc || '');
+          const serviceDuration = isEnglish ? (s.duration_en || s.duration || '?') : (s.duration || '?');
+
+          feat.insertAdjacentHTML(
+            'beforeend',
+            `
+      <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="${(idx % 3) * 100}">
+        <a href="service-details.html?id=${s.id}" class="text-decoration-none text-reset">
+          <div class="featured-service-card p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="icon-box-lg"><i class="bi ${s.icon || 'bi-file-earmark-text'}"></i></div>
+              <div class="d-flex gap-1 flex-wrap justify-content-end">
+                <span class="badge-soft">${sanitizeHTML(serviceCategory)}</span>
+                ${s.online ? '<span class="badge-soft badge-success"><i class="bi bi-globe me-1"></i> Online</span>' : ''}
+              </div>
+            </div>
+            <h5 class="fw-bold mb-2 card-title-text">${sanitizeHTML(serviceName)}</h5>
+            <p class="card-desc-text small mb-4">${sanitizeHTML(serviceDesc)}</p>
+            <div class="d-flex justify-content-between align-items-center card-footer-meta pt-3 mt-auto border-top">
+              <span class="duration-text small"><i class="bi bi-clock me-1 text-info"></i>${sanitizeHTML(serviceDuration)}</span>
+              <span class="fee-text fw-bold"><i class="bi bi-tag-fill me-1"></i>${fmtEGP((s.fees && s.fees.default) || 0)}</span>
+            </div>
+          </div>
+        </a>
+      </div>`
+          );
+        });
+
+        // Animate counters (all)
+        const counterEls = [...document.querySelectorAll('[data-count]')];
+        const observer = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target;
+              const target = +el.dataset.count;
+              let current = 0;
+              const step = Math.max(1, Math.floor(target / 50));
+              const iv = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                  current = target;
+                  clearInterval(iv);
+                }
+                el.textContent = fmtNumber(current);
+              }, 28);
+              observer.unobserve(el);
+            });
+          },
+          { threshold: 0.2 }
+        );
+        counterEls.forEach(el => observer.observe(el));
+
+        // ── Home Wallet Documents Live Engine ──
+        initHomeWallet();
+      });
+
+      async function initHomeWallet() {
+        const user = typeof Auth !== 'undefined' ? Auth.current() : null;
+        const badgeArea = document.getElementById('homeWalletAuthBadge');
+        const listArea = document.getElementById('homeDocsListArea');
+        const isEnglish = getLang() === 'en';
+
+        if (badgeArea) {
+          if (user) {
+            badgeArea.innerHTML = `
+              <div class="badge bg-success-subtle text-success p-2 px-3 rounded-pill fw-bold">
+                <i class="bi bi-person-check-fill me-1"></i>${isEnglish ? `Hello ${user.name.split(' ')[0]} — account is active and protected` : `مرحباً ${user.name.split(' ')[0]} — الحساب نشط ومحفوظ`}
+              </div>`;
+          } else {
+            badgeArea.innerHTML = `
+              <div class="badge bg-warning-subtle text-warning p-2 px-3 rounded-pill fw-bold mb-2">
+                <i class="bi bi-shield-exclamation me-1"></i>${isEnglish ? 'Guest mode — documents are saved temporarily' : 'وضع الزائر — المستندات تُحفظ مؤقتاً'}
+              </div>
+              <a href="login.html" class="btn btn-ghost btn-sm me-2">${isEnglish ? 'Login' : 'تسجيل الدخول'}</a>
+              <a href="register.html" class="btn btn-brand btn-sm">${isEnglish ? 'Create account' : 'حساب جديد'}</a>`;
+          }
+        }
+
+        if (listArea && typeof DB !== 'undefined') {
+          const docs = user ? await DB.getDocuments(user.email) : (JSON.parse(localStorage.getItem('temp_guest_docs') || '[]'));
+          if (docs && docs.length > 0) {
+            listArea.innerHTML = `
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small fw-bold text-muted">${isEnglish ? `Saved documents (${docs.length})` : `المستندات المحفوظة عندك (${docs.length}):`}</span>
+                <a href="wallet.html" class="small fw-bold text-primary">${isEnglish ? 'Manage all →' : 'إدارة الكل ←'}</a>
+              </div>
+              <div class="row g-2">
+                ${docs.slice(0, 3).map(d => `
+                  <div class="col-6 col-md-4">
+                    <div class="p-2 border rounded-3 bg-surface d-flex align-items-center gap-2">
+                      <div class="icon-box" style="width:34px;height:34px;font-size:1rem;flex-shrink:0"><i class="bi bi-file-earmark-check"></i></div>
+                      <div class="text-truncate">
+                        <div class="fw-bold small text-truncate">${sanitizeHTML(d.name)}</div>
+                        <small class="text-muted d-block" style="font-size:.7rem">${d.expiryDate ? (isEnglish ? 'Expires: ' : 'تنتهي: ') + d.expiryDate : (isEnglish ? 'Saved' : 'محفوظ')}</small>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>`;
+          }
+        }
+      }
+
+      async function handleHomeDocUpload(file) {
+        if (!file) return;
+        const user = typeof Auth !== 'undefined' ? Auth.current() : null;
+        const isEnglish = getLang() === 'en';
+        const reader = new FileReader();
+        reader.onload = async function(e) {
+          const base64 = e.target.result;
+          const docObj = {
+            id: 'doc_' + Date.now(),
+            userEmail: user ? user.email : 'guest',
+            name: file.name.replace(/\.[^/.]+$/, ''),
+            type: isEnglish ? 'Other' : 'أخرى',
+            fileData: base64,
+            fileName: file.name,
+            uploadDate: new Date().toISOString().split('T')[0],
+          };
+
+          if (user && typeof DB !== 'undefined') {
+            await DB.saveDocument(docObj);
+            toast(isEnglish ? 'Document saved to your encrypted wallet successfully 🎉' : 'تم حفظ المستند بمحفظتك المشفرة بنجاح 🎉', 'success');
+          } else {
+            const guestDocs = JSON.parse(localStorage.getItem('temp_guest_docs') || '[]');
+            guestDocs.unshift(docObj);
+            localStorage.setItem('temp_guest_docs', JSON.stringify(guestDocs));
+            toast(isEnglish ? 'Document saved temporarily! Log in to keep it in your account 🔒' : 'تم حفظ المستند مؤقتاً! سجل دخولك لحفظه بحسابك 🔒', 'warning');
+          }
+
+          initHomeWallet();
+        };
+        reader.readAsDataURL(file);
+      }
+    </script>
+  
+    <script>
+      (function () {
+        if (location.protocol === 'file:') return;
+        const watched = ['index.html', 'assets/css/style.css', 'assets/js/main.js', 'assets/js/theme.js'];
+        const lastStates = new Map();
+        let lastCheck = 0;
+
+        const hash = (s) => {
+          let h = 0;
+          for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+          return h;
+        };
+
+        const checkForSourceChanges = async () => {
+          if (Date.now() - lastCheck < 2000) return;
+          lastCheck = Date.now();
+
+          for (const file of watched) {
+            try {
+              const res = await fetch(file + '?live=1&ts=' + Date.now(), { cache: 'no-store' });
+              const text = await res.text();
+              const current = hash(text);
+              const prev = lastStates.get(file);
+              if (prev === undefined) {
+                lastStates.set(file, current);
+                continue;
+              }
+              if (prev !== current) {
+                location.reload();
+                return;
+              }
+            } catch (e) {
+              // Ignore transient errors while editing files.
+            }
+          }
+        };
+
+        setInterval(checkForSourceChanges, 2000);
+      })();
+    </script>
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>

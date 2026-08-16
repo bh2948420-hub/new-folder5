@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n-ar="الاشتراكات والأسعار 💎 | DocuMind" data-i18n-en="Pricing & Plans 💎 | DocuMind">الاشتراكات والأسعار 💎 | DocuMind</title>
+  <meta name="description" content="DocuMind subscription plans — Free, Pro & Business.">
+  <script>
+    (function () {
+      var l = localStorage.getItem('lang') || 'ar';
+      var r = l === 'ar';
+      document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' + (r ? '.rtl' : '') + '.min.css">');
+      document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', l);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=6.0">
+    <link href="assets/css/perf-animations.css?v=1.0" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <style>
+    .pricing-card {
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      border-radius: 20px;
+      background: var(--surface);
+    }
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 1rem 3rem rgba(0,0,0,0.1);
+    }
+    .pricing-card.popular {
+      border-color: var(--primary);
+      position: relative;
+    }
+    .badge-popular {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: bold;
+    }
+    .feature-list li {
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .feature-list i {
+      color: var(--success, #16a34a);
+    }
+  </style>
+</head>
+<body>
+  <div id="nav"></div>
+
+  <main class="py-5" style="background: linear-gradient(180deg, var(--surface-2) 0%, var(--bg) 100%);">
+    <div class="container pb-5">
+      <div class="text-center mb-5 reveal">
+        <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2 rounded-pill"><i class="bi bi-star-fill me-1"></i> <span id="t_pricing_badge">الاشتراكات والباقات / Pricing & Plans</span></span>
+        <h1 class="display-4 fw-black mb-3"><span id="t_pricing_title">اختر الباقة المناسبة لك</span></h1>
+        <p class="lead text-muted mx-auto" style="max-width: 600px;" id="t_pricing_desc">اشترك الآن واستفد من كافة أدوات الذكاء الاصطناعي والمحفظة الرقمية لإنهاء معاملاتك الحكومية.</p>
+        
+        <div class="d-flex justify-content-center align-items-center gap-2 mt-4">
+          <span class="fw-bold" id="t_monthly">شهري</span>
+          <div class="form-check form-switch fs-4 mb-0">
+            <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="billingSwitch">
+          </div>
+          <span class="fw-bold" id="t_annual">سنوي <span class="badge bg-success ms-1" style="font-size: 0.75rem;">وفر 20%</span></span>
+        </div>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <!-- FREE -->
+        <div class="col-lg-4 col-md-6 reveal-d1">
+          <div class="pricing-card h-100 p-4">
+            <h3 class="fw-bold mb-1" id="t_free_title">مجاني / FREE</h3>
+            <p class="text-muted small mb-4" id="t_free_desc">للاستخدام الأساسي</p>
+            <div class="mb-4">
+              <span class="display-4 fw-black price-display" data-egp="0" data-usd="0">0</span>
+              <span class="text-muted currency-display">EGP</span><span class="text-muted" id="t_mo_1">/شهر</span>
+            </div>
+            <button class="btn btn-outline-primary w-100 rounded-pill py-2 mb-4 sub-btn" id="t_btn_free">البدء مجاناً</button>
+            <ul class="list-unstyled feature-list text-muted small">
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f1">3 استفسارات AI يومياً</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f2">بحث في الخدمات الأساسية</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f3">المحفظة الرقمية (حتى 3 مستندات)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- PRO -->
+        <div class="col-lg-4 col-md-6 reveal-d2">
+          <div class="pricing-card popular h-100 p-4 shadow-sm">
+            <div class="badge-popular" id="t_popular">الأكثر طلباً</div>
+            <h3 class="fw-bold mb-1 text-primary" id="t_pro_title">برو / PRO</h3>
+            <p class="text-muted small mb-4" id="t_pro_desc">أدوات ذكية متكاملة</p>
+            <div class="mb-4">
+              <span class="display-4 fw-black text-primary price-display" data-egp="250" data-usd="5">250</span>
+              <span class="text-muted currency-display">EGP</span><span class="text-muted" id="t_mo_2">/شهر</span>
+            </div>
+            <button class="btn btn-primary w-100 rounded-pill py-2 mb-4 sub-btn" id="t_btn_pro">اشترك الآن</button>
+            <ul class="list-unstyled feature-list small">
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f4">أسئلة غير محدودة للمساعد الذكي</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f5">مساحة غير محدودة للمحفظة الرقمية</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f6">قارئ المستندات (Vision OCR)</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f7">الأوامر الصوتية</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f8">أولوية الدعم الفني</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f9">صانع السيرة الذاتية</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f10">تذكيرات التقويم للوثائق</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- BUSINESS -->
+        <div class="col-lg-4 col-md-6 reveal-d3">
+          <div class="pricing-card h-100 p-4">
+            <h3 class="fw-bold mb-1" id="t_bus_title">أعمال / BUSINESS</h3>
+            <p class="text-muted small mb-4" id="t_bus_desc">للشركات وفرق العمل</p>
+            <div class="mb-4">
+              <span class="display-4 fw-black price-display" data-egp="750" data-usd="15">750</span>
+              <span class="text-muted currency-display">EGP</span><span class="text-muted" id="t_mo_3">/شهر</span>
+            </div>
+            <button class="btn btn-dark w-100 rounded-pill py-2 mb-4 sub-btn" id="t_btn_bus">تواصل للمبيعات</button>
+            <ul class="list-unstyled feature-list text-muted small">
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f11">جميع ميزات باقة البرو</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f12">حسابات فريق (حتى 5 مستخدمين)</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f13">استخدام بوت التليجرام الخاص</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f14">الوصول عبر API</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f15">لوحة تحكم إدارية (Admin Dashboard)</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span id="t_f16">مدير حساب مخصص</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="mt-5 pt-5 mx-auto" style="max-width: 800px;">
+        <h3 class="fw-black text-center mb-4" id="t_faq_title">الأسئلة الشائعة حول الاشتراكات</h3>
+        <div class="accordion accordion-flush" id="pricingFAQ">
+          <!-- Item 1 -->
+          <div class="accordion-item bg-transparent border-bottom">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed bg-transparent fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                <span id="t_q1">هل يمكنني إلغاء الاشتراك في أي وقت؟</span>
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+              <div class="accordion-body text-muted small" id="t_a1">نعم، يمكنك إلغاء اشتراكك في أي وقت من إعدادات حسابك دون أي رسوم خفية.</div>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="accordion-item bg-transparent border-bottom">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed bg-transparent fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                <span id="t_q2">هل بياناتي ومستنداتي آمنة؟</span>
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+              <div class="accordion-body text-muted small" id="t_a2">بالتأكيد، يتم تشفير جميع مستنداتك محلياً على جهازك ولا يمكن لأي شخص آخر الاطلاع عليها.</div>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="accordion-item bg-transparent border-bottom">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed bg-transparent fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                <span id="t_q3">ما هي طرق الدفع المتاحة؟</span>
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+              <div class="accordion-body text-muted small" id="t_a3">سنوفر قريباً الدفع عبر بطاقات الائتمان، فودافون كاش، وخدمات الدفع المحلية الأخرى.</div>
+            </div>
+          </div>
+          <!-- Item 4 -->
+          <div class="accordion-item bg-transparent border-bottom">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed bg-transparent fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                <span id="t_q4">هل يمكن ترقية الباقة لاحقاً؟</span>
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+              <div class="accordion-body text-muted small" id="t_a4">نعم، يمكنك الترقية من المجانية إلى البرو أو الأعمال في أي وقت.</div>
+            </div>
+          </div>
+          <!-- Item 5 -->
+          <div class="accordion-item bg-transparent border-bottom">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed bg-transparent fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                <span id="t_q5">ماذا يحدث لمستنداتي إذا انتهى الاشتراك؟</span>
+              </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+              <div class="accordion-body text-muted small" id="t_a5">لن يتم حذف أي بيانات، لكن سيتم تقييد بعض الخصائص المتقدمة حتى تقوم بالتجديد.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <!-- Subscription Modal -->
+  <div class="modal fade" id="subModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; background: var(--surface);">
+        <div class="modal-header border-0 pb-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center p-4">
+          <div class="mb-3">
+            <i class="bi bi-clock-history text-warning display-1"></i>
+          </div>
+          <h4 class="fw-bold mb-2" id="t_modal_title">نظام الدفع قريباً<br>Payment system coming soon</h4>
+          <p class="text-muted small mb-4" id="t_modal_desc">أدخل بريدك الإلكتروني ليتم إبلاغك فور إتاحة الدفع لتكون من أوائل المستفيدين.</p>
+          <form onsubmit="event.preventDefault(); this.innerHTML='<div class=\'alert alert-success mt-3\' id=\'t_modal_success\'>تم التسجيل بنجاح! / Registered Successfully!</div>';">
+            <input type="email" class="form-control text-center mb-3 rounded-pill" placeholder="email@example.com" required>
+            <button class="btn btn-primary w-100 rounded-pill py-2" id="t_modal_btn">تسجيل / Notify Me</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/lang-manager.js?v=1.0"></script>
+  
+  <script>
+    const pricingI18n = {
+      en: {
+        t_pricing_badge: "Pricing & Plans",
+        t_pricing_title: "Choose the Right Plan for You",
+        t_pricing_desc: "Subscribe now and leverage all AI tools and the digital vault to streamline your government transactions.",
+        t_monthly: "Monthly",
+        t_annual: "Annual <span class='badge bg-success ms-1' style='font-size: 0.75rem;'>Save 20%</span>",
+        t_free_title: "FREE",
+        t_free_desc: "For basic usage",
+        t_btn_free: "Start for Free",
+        t_f1: "3 AI inquiries per day",
+        t_f2: "Search basic services",
+        t_f3: "Digital Vault (up to 3 documents)",
+        t_popular: "Most Popular",
+        t_pro_title: "PRO",
+        t_pro_desc: "Complete smart tools",
+        t_btn_pro: "Subscribe Now",
+        t_f4: "Unlimited AI assistant inquiries",
+        t_f5: "Unlimited digital vault space",
+        t_f6: "Document Reader (Vision OCR)",
+        t_f7: "Voice Commands",
+        t_f8: "Priority Tech Support",
+        t_f9: "CV Builder",
+        t_f10: "Calendar Document Reminders",
+        t_bus_title: "BUSINESS",
+        t_bus_desc: "For companies and teams",
+        t_btn_bus: "Contact Sales",
+        t_f11: "All PRO features",
+        t_f12: "Team accounts (up to 5 users)",
+        t_f13: "Custom Telegram bot",
+        t_f14: "API Access",
+        t_f15: "Admin Dashboard",
+        t_f16: "Dedicated Account Manager",
+        t_faq_title: "Frequently Asked Questions",
+        t_q1: "Can I cancel my subscription anytime?",
+        t_a1: "Yes, you can cancel your subscription anytime from your account settings with no hidden fees.",
+        t_q2: "Are my documents and data safe?",
+        t_a2: "Absolutely, all your documents are encrypted locally on your device and cannot be accessed by anyone else.",
+        t_q3: "What payment methods are available?",
+        t_a3: "We will soon support Credit Cards, Vodafone Cash, and other local payment gateways.",
+        t_q4: "Can I upgrade my plan later?",
+        t_a4: "Yes, you can upgrade from Free to Pro or Business at any time.",
+        t_q5: "What happens to my documents if my subscription ends?",
+        t_a5: "No data will be deleted, but some advanced features will be restricted until you renew.",
+        t_modal_title: "Payment system coming soon",
+        t_modal_desc: "Enter your email to get notified when payments are live so you can be among the first to benefit.",
+        t_modal_btn: "Notify Me",
+        t_modal_success: "Registered Successfully!",
+        currency: "USD",
+        month: "/mo"
+      },
+      ar: {
+        t_pricing_badge: "الاشتراكات والباقات",
+        t_pricing_title: "اختر الباقة المناسبة لك",
+        t_pricing_desc: "اشترك الآن واستفد من كافة أدوات الذكاء الاصطناعي والمحفظة الرقمية لإنهاء معاملاتك الحكومية.",
+        t_monthly: "شهري",
+        t_annual: "سنوي <span class='badge bg-success ms-1' style='font-size: 0.75rem;'>وفر 20%</span>",
+        t_free_title: "مجاني / FREE",
+        t_free_desc: "للاستخدام الأساسي",
+        t_btn_free: "البدء مجاناً",
+        t_f1: "3 استفسارات AI يومياً",
+        t_f2: "بحث في الخدمات الأساسية",
+        t_f3: "المحفظة الرقمية (حتى 3 مستندات)",
+        t_popular: "الأكثر طلباً",
+        t_pro_title: "برو / PRO",
+        t_pro_desc: "أدوات ذكية متكاملة",
+        t_btn_pro: "اشترك الآن",
+        t_f4: "أسئلة غير محدودة للمساعد الذكي",
+        t_f5: "مساحة غير محدودة للمحفظة الرقمية",
+        t_f6: "قارئ المستندات (Vision OCR)",
+        t_f7: "الأوامر الصوتية",
+        t_f8: "أولوية الدعم الفني",
+        t_f9: "صانع السيرة الذاتية",
+        t_f10: "تذكيرات التقويم للوثائق",
+        t_bus_title: "أعمال / BUSINESS",
+        t_bus_desc: "للشركات وفرق العمل",
+        t_btn_bus: "تواصل للمبيعات",
+        t_f11: "جميع ميزات باقة البرو",
+        t_f12: "حسابات فريق (حتى 5 مستخدمين)",
+        t_f13: "استخدام بوت التليجرام الخاص",
+        t_f14: "الوصول عبر API",
+        t_f15: "لوحة تحكم إدارية (Admin Dashboard)",
+        t_f16: "مدير حساب مخصص",
+        t_faq_title: "الأسئلة الشائعة حول الاشتراكات",
+        t_q1: "هل يمكنني إلغاء الاشتراك في أي وقت؟",
+        t_a1: "نعم، يمكنك إلغاء اشتراكك في أي وقت من إعدادات حسابك دون أي رسوم خفية.",
+        t_q2: "هل بياناتي ومستنداتي آمنة؟",
+        t_a2: "بالتأكيد، يتم تشفير جميع مستنداتك محلياً على جهازك ولا يمكن لأي شخص آخر الاطلاع عليها.",
+        t_q3: "ما هي طرق الدفع المتاحة؟",
+        t_a3: "سنوفر قريباً الدفع عبر بطاقات الائتمان، فودافون كاش، وخدمات الدفع المحلية الأخرى.",
+        t_q4: "هل يمكن ترقية الباقة لاحقاً؟",
+        t_a4: "نعم، يمكنك الترقية من المجانية إلى البرو أو الأعمال في أي وقت.",
+        t_q5: "ماذا يحدث لمستنداتي إذا انتهى الاشتراك؟",
+        t_a5: "لن يتم حذف أي بيانات، لكن سيتم تقييد بعض الخصائص المتقدمة حتى تقوم بالتجديد.",
+        t_modal_title: "نظام الدفع قريباً",
+        t_modal_desc: "أدخل بريدك الإلكتروني ليتم إبلاغك فور إتاحة الدفع لتكون من أوائل المستفيدين.",
+        t_modal_btn: "تسجيل",
+        t_modal_success: "تم التسجيل بنجاح!",
+        currency: "EGP",
+        month: "/شهر"
+      }
+    };
+
+    function renderPricingLang() {
+      const lang = (typeof getLang === 'function') ? getLang() : 'ar';
+      const dict = pricingI18n[lang] || pricingI18n.ar;
+      
+      for (const [key, val] of Object.entries(dict)) {
+        if (key === 'currency' || key === 'month') continue;
+        const el = document.getElementById(key);
+        if (el) el.innerHTML = val;
+      }
+      
+      document.getElementById('t_mo_1').innerText = dict.month;
+      document.getElementById('t_mo_2').innerText = dict.month;
+      document.getElementById('t_mo_3').innerText = dict.month;
+
+      const isAnnual = document.getElementById('billingSwitch').checked;
+      const multiplier = isAnnual ? 0.8 : 1; 
+      
+      document.querySelectorAll('.price-display').forEach(el => {
+        let basePrice = parseFloat(lang === 'en' ? el.getAttribute('data-usd') : el.getAttribute('data-egp'));
+        let price = Math.round(basePrice * multiplier);
+        el.innerText = price;
+      });
+
+      document.querySelectorAll('.currency-display').forEach(el => {
+        el.innerText = dict.currency;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const origSetLang = window.setLang;
+      if (typeof origSetLang === 'function') {
+        window.setLang = function(l) {
+          origSetLang(l);
+          renderPricingLang();
+        };
+      }
+      
+      const sw = document.getElementById('billingSwitch');
+      if (sw) sw.addEventListener('change', renderPricingLang);
+
+      document.querySelectorAll('.sub-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const modal = new bootstrap.Modal(document.getElementById('subModal'));
+          modal.show();
+        });
+      });
+
+      renderPricingLang();
+    });
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const isEn = typeof getLang === 'function' && getLang() === 'en';
+      if (isEn && typeof applyI18n === 'function') applyI18n('en');
+      else if (typeof applyI18n === 'function') applyI18n('ar');
+      function applyPricingI18n() {
+        const lang = typeof getLang === 'function' ? getLang() : 'ar';
+        if (typeof applyI18n === 'function') applyI18n(lang);
+      }
+      window.addEventListener('langChanged', applyPricingI18n);
+    });
+  </script>
+</body>
+</html>

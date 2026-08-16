@@ -1,0 +1,321 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title data-i18n-ar="إنشاء حساب جديد ✨ | DocuMind" data-i18n-en="Create Account ✨ | DocuMind">إنشاء حساب جديد ✨ | DocuMind</title>
+    <meta
+      content="إنشاء حساب جديد مجاني في DocuMind للوصول للمحفظة والخدمات."
+      name="description"
+    />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+    <style>
+      .auth-page {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5rem 1rem 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+      /* Dark mode default */
+      [data-theme='dark'] .auth-page,
+      html:not([data-theme='light']) .auth-page {
+        background:
+          radial-gradient(ellipse 120% 80% at 60% 30%, rgba(10,26,92,0.95) 0%, rgba(6,14,36,0.98) 60%, rgba(9,2,20,1) 100%),
+          url('assets/img/bg-hero.jpg') center/cover no-repeat fixed;
+      }
+      /* Light mode */
+      [data-theme='light'] .auth-page {
+        background:
+          linear-gradient(rgba(255,255,255,0.06), rgba(220,238,255,0.10)),
+          url('assets/img/bg-light.jpg') center/cover no-repeat fixed !important;
+      }
+      .auth-card {
+        background: rgba(255,255,255,0.07);
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid rgba(255,255,255,0.13);
+        border-radius: 28px;
+        padding: 2.5rem 2.2rem;
+        width: 100%;
+        max-width: 460px;
+        box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+        position: relative;
+        z-index: 2;
+      }
+      .btn-social {
+        display: flex; align-items: center; justify-content: center;
+        gap: 0.6rem; width: 100%; padding: 0.72rem 1rem;
+        border-radius: 14px; font-weight: 700; font-size: 0.92rem;
+        border: 1.5px solid rgba(255,255,255,0.18);
+        background: rgba(255,255,255,0.08); color: #fff;
+        cursor: pointer; transition: all 0.2s; backdrop-filter: blur(8px);
+        text-decoration: none;
+      }
+      .btn-social:hover {
+        border-color: rgba(255,255,255,0.35);
+        background: rgba(255,255,255,0.15);
+        transform: translateY(-2px); color: #fff;
+      }
+      .btn-social-google { border-color: rgba(234,67,53,.4); }
+      .btn-social-facebook { border-color: rgba(24,119,242,.4); }
+      .social-icon-g {
+        width: 20px; height: 20px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23EA4335' d='M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z'/%3E%3Cpath fill='%234285F4' d='M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z'/%3E%3Cpath fill='%23FBBC05' d='M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z'/%3E%3Cpath fill='%2334A853' d='M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z'/%3E%3C/svg%3E") center/contain no-repeat;
+      }
+      .social-icon-fb {
+        width: 20px; height: 20px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231877f2' d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z'/%3E%3C/svg%3E") center/contain no-repeat;
+      }
+      .auth-divider {
+        display: flex; align-items: center; gap: 0.75rem;
+        color: rgba(255,255,255,0.35); font-size: 0.78rem;
+        font-weight: 600; margin: 1.2rem 0;
+      }
+      .auth-divider::before, .auth-divider::after {
+        content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.15);
+      }
+      .auth-input {
+        width: 100%; padding: 0.75rem 1rem; border-radius: 12px;
+        border: 1.5px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.07);
+        color: #fff; font-family: 'Cairo', sans-serif; font-size: 0.92rem;
+        outline: none; transition: all 0.2s; backdrop-filter: blur(4px);
+      }
+      .auth-input::placeholder { color: rgba(255,255,255,0.3); }
+      .auth-input:focus {
+        border-color: rgba(33,150,243,.7); background: rgba(33,150,243,.08);
+        box-shadow: 0 0 0 3px rgba(33,150,243,.18);
+      }
+      .btn-auth-submit {
+        width: 100%; padding: 0.82rem; border-radius: 14px; border: none;
+        background: linear-gradient(135deg, #1a3a8f 0%, #4b2e83 55%, #2196f3 100%);
+        color: #fff; font-family: 'Cairo', sans-serif; font-size: 1rem;
+        font-weight: 800; cursor: pointer; transition: all 0.25s;
+        box-shadow: 0 4px 20px rgba(33,150,243,.35); margin-top: 0.5rem;
+      }
+      .btn-auth-submit:hover {
+        background: linear-gradient(135deg, #2a5cbf 0%, #5c3eaa 55%, #42a5f5 100%);
+        transform: translateY(-2px);
+      }
+    </style>
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <main class="auth-page">
+      <div class="auth-card">
+        <img src="assets/img/logo.jpg" alt="DocuMind" style="width:60px;height:60px;border-radius:16px;margin:0 auto 1rem;display:block" />
+        <h2 class="fw-black text-center text-white mb-1" data-i18n="auth.register.title">إنشاء حساب جديد</h2>
+        <p class="text-center small text-white-50 mb-4" data-i18n-ar="سجل مجاناً للوصول للمحفظة والخدمات الذكية" data-i18n-en="سجل مجاناً للوصول للمحفظة والخدمات الذكية">سجل مجاناً للوصول للمحفظة والخدمات الذكية</p>
+
+        <!-- Social Logins -->
+        <div style="display:flex;flex-direction:column;gap:0.6rem">
+          <button class="btn-social btn-social-google" onclick="startGoogleOAuth()">
+            <span class="social-icon-g"></span> التسجيل بحساب Google
+          </button>
+          <button class="btn-social btn-social-facebook" onclick="startFacebookOAuth()">
+            <span class="social-icon-fb"></span> التسجيل بحساب Facebook
+          </button>
+        </div>
+
+        <div class="auth-divider" data-i18n-ar="أو بالبريد الإلكتروني" data-i18n-en="أو بالبريد الإلكتروني">أو بالبريد الإلكتروني</div>
+
+        <form onsubmit="event.preventDefault(); triggerOTPModal();">
+          <div class="mb-3">
+            <label class="form-label small text-white-75 fw-bold" data-i18n="auth.name">الاسم الكامل *</label>
+            <input type="text" class="auth-input" id="regName" placeholder="أحمد محمد" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small text-white-75 fw-bold" data-i18n="auth.email">البريد الإلكتروني *</label>
+            <input type="email" class="auth-input" id="regEmail" placeholder="name@example.com" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small text-white-75 fw-bold" data-i18n="auth.phone">رقم الهاتف *</label>
+            <input type="tel" class="auth-input" id="regPhone" placeholder="01xxxxxxxxx" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small text-white-75 fw-bold" data-i18n="auth.password">كلمة السر *</label>
+            <div style="position:relative;">
+              <input type="password" class="auth-input" id="regPass" placeholder="••••••••" required oninput="checkStrength(this.value)" style="padding-left: 2.5rem;" />
+              <button type="button" onclick="togglePassVis('regPass', this)" style="position:absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); background:none; border:none; color:rgba(255,255,255,0.4); cursor:pointer; font-size:1rem; padding:0;">
+                <i class="bi bi-eye-slash"></i>
+              </button>
+            </div>
+            <div class="progress mt-1" style="height:4px;background:rgba(255,255,255,0.1)">
+              <div class="progress-bar" id="passStrengthBar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="regTerms" required style="accent-color:#2196f3" />
+            <label class="form-check-label small text-white-50" for="regTerms" data-i18n="auth.register.terms">
+              أوافق على شروط الاستخدام وسياسة الخصوصية
+            </label>
+          </div>
+
+          <button type="submit" class="btn-auth-submit" id="regBtn" data-i18n-ar="إرسال رمز التحقق OTP 🔑" data-i18n-en="إرسال رمز التحقق OTP 🔑">إرسال رمز التحقق OTP 🔑</button>
+        </form>
+
+        <p class="text-center text-white-50 small mt-4 mb-0">
+          <span data-i18n="auth.register.have">عندك حساب بالفعل؟</span>
+          <a href="login.html" class="fw-bold text-info ms-1" data-i18n="auth.register.signin">تسجيل الدخول</a>
+        </p>
+      </div>
+    </main>
+
+    <!-- Modal: OTP Verification -->
+    <div class="modal fade" id="otpModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius:24px;overflow:hidden">
+          <div class="modal-header bg-gradient-brand text-white">
+            <h5 class="modal-title fw-bold">
+              <i class="bi bi-shield-check me-2"></i> إدخال رمز التحقق (OTP)
+            </h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <form onsubmit="event.preventDefault(); verifyAndRegister();">
+            <div class="modal-body text-center p-4">
+              <p class="text-muted small" id="otpModalInfo">
+                تم إرسال رمز تحقق مؤلف من 6 أرقام إلى هاتفك. (كود تجريبي: <strong class="text-primary">123456</strong>)
+              </p>
+              <input
+                type="text"
+                class="form-control form-control-lg text-center font-monospace fw-bold fs-3 tracking-wider mb-3"
+                id="otpCodeInp"
+                maxlength="6"
+                placeholder="000000"
+                required
+              />
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-brand w-100 py-2 fw-bold" data-i18n-ar="تأكيد رمز التحقق وإنشاء الحساب" data-i18n-en="تأكيد رمز التحقق وإنشاء الحساب">تأكيد رمز التحقق وإنشاء الحساب</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script>
+      function togglePassVis(inputId, btn) {
+        const inp = document.getElementById(inputId);
+        const icon = btn.querySelector('i');
+        if (inp.type === 'password') {
+          inp.type = 'text';
+          icon.className = 'bi bi-eye';
+        } else {
+          inp.type = 'password';
+          icon.className = 'bi bi-eye-slash';
+        }
+      }
+
+      function checkStrength(p) {
+        const bar = document.getElementById('passStrengthBar');
+        let s = 0;
+        if (p.length >= 6) s += 33;
+        if (/[A-Z]/.test(p) || /[0-9]/.test(p)) s += 33;
+        if (/[^a-zA-Z0-9]/.test(p)) s += 34;
+        bar.style.width = s + '%';
+        bar.className = 'progress-bar bg-' + (s > 66 ? 'success' : s > 33 ? 'warning' : 'danger');
+      }
+
+      function startGoogleOAuth() {
+        const clientId = window.GOOGLE_OAUTH_CONFIG?.clientId || '467115329921-mhbtcr4vu0tjrv415fr3rno05ouvvd71.apps.googleusercontent.com';
+        const redirectUri = encodeURIComponent(location.origin + location.pathname.replace('register.html', '') + 'oauth-callback.html');
+        const scope = encodeURIComponent('openid email profile');
+        const state = btoa(JSON.stringify({ provider: 'google', next: 'dashboard.html' }));
+        location.href = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(clientId)}&redirect_uri=${redirectUri}&response_type=token+id_token&scope=${scope}&state=${state}&nonce=${Math.random().toString(36).substring(2)}&prompt=select_account`;
+      }
+
+      function startFacebookOAuth() {
+        const appId = window.FACEBOOK_APP_ID;
+        if (appId && !String(appId).includes('YOUR_')) {
+          const redirectUri = encodeURIComponent(location.origin + location.pathname.replace('register.html', '') + 'oauth-callback.html');
+          const state = btoa(JSON.stringify({ provider: 'facebook', next: 'dashboard.html' }));
+          location.href = `https://www.facebook.com/v19.0/dialog/oauth?client_id=${encodeURIComponent(appId)}&redirect_uri=${redirectUri}&scope=email,public_profile&state=${state}`;
+        } else {
+          location.href = 'login.html';
+        }
+      }
+
+      function triggerOTPModal() {
+        const phone = document.getElementById('regPhone').value.trim();
+        let code = '123456';
+        if (Auth && Auth.sendOTP) {
+          code = Auth.sendOTP(phone);
+        }
+        const infoEl = document.getElementById('otpModalInfo');
+        if (infoEl) {
+          infoEl.innerHTML = `تم توليد وإرسال رمز التحقق (OTP) الفعلي إلى رقمك <strong data-i18n-ar="${phone}" data-i18n-en="${phone}">${phone}</strong>.<br><span class="badge bg-primary fs-6 mt-2" data-i18n-ar="أدخل الرمز الحقيقي: ${code}" data-i18n-en="أدخل الرمز الحقيقي: ${code}">أدخل الرمز الحقيقي: ${code}</span>`;
+        }
+        const modal = new bootstrap.Modal(document.getElementById('otpModal'));
+        modal.show();
+      }
+
+      async function verifyAndRegister() {
+        const code = document.getElementById('otpCodeInp').value.trim();
+        if (Auth && Auth.verifyOTP && !Auth.verifyOTP(code)) {
+          toast('رمز التحقق OTP غير صحيح', 'danger');
+          return;
+        }
+
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const phone = document.getElementById('regPhone').value.trim();
+        const pass = document.getElementById('regPass').value.trim();
+
+        try {
+          await Auth.register({ name, email, phone, pass });
+          toast('تم توثيق الحساب وإنشاؤه بنجاح 🎉', 'success');
+          const modal = bootstrap.Modal.getInstance(document.getElementById('otpModal'));
+          if (modal) modal.hide();
+          setTimeout(() => (location.href = 'dashboard.html'), 800);
+        } catch (err) {
+          toast('هذا البريد الإلكتروني مسجل بالفعل', 'danger');
+        }
+      }
+    </script>
+  
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>
+

@@ -1,0 +1,187 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    <title data-i18n-ar="أقرب مكتب سجل ومدني 📍 | DocuMind" data-i18n-en="Nearest Office Finder 📍 | DocuMind">أقرب مكتب سجل ومدني 📍 | DocuMind</title>
+    <meta content="خريطة لأقرب مكتب حكومي لك." name="description" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+
+    <meta property="og:site_name" content="DocuMind" />
+
+    <meta property="og:type" content="website" />
+
+    <meta property="og:locale" content="ar_EG" />
+
+    <meta property="og:locale:alternate" content="en_US" />
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body>
+    <div id="nav"></div>
+    <div class="container py-4">
+      <h2 class="section-title">
+        <span data-i18n="nearest.your.nearest.office">أقرب مكتب لك</span>
+      </h2>
+      <p class="text-muted">
+        <span data-i18n="nearest.let.the.site.know.where.you.are.to.show.th">
+          اسمح للموقع بمعرفة مكانك لعرض أقرب المكاتب.
+        </span>
+      </p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <select class="form-select" id="typeF">
+            <option data-i18n="nearest.all.types" value="">كل الأنواع</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <select class="form-select" id="cityF">
+            <option data-i18n="nearest.all.governorates" value="">كل المحافظات</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <button class="btn btn-brand w-100" onclick="locate()">
+            <i class="bi bi-crosshair"></i>
+            <span data-i18n="nearest.locate.me">حدد موقعي</span>
+          </button>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div
+            id="map"
+            style="
+              height: 480px;
+              border-radius: 16px;
+              border: 1px solid var(--border);
+              box-shadow: var(--shadow-sm);
+            "
+          ></div>
+        </div>
+        <div class="col-lg-4">
+          <div id="list" style="max-height: 450px; overflow-y: auto"></div>
+        </div>
+      </div>
+    </div>
+    <div id="footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+      const map = L.map('map').setView([30.05, 31.24], 6);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OSM',
+      }).addTo(map);
+      const tF = document.getElementById('typeF'),
+        cF = document.getElementById('cityF');
+      [...new Set(OFFICES.map(o => o.type))].forEach(t =>
+        tF.insertAdjacentHTML('beforeend', `<option>${t}</option>`)
+      );
+      [...new Set(OFFICES.map(o => o.city))].forEach(c =>
+        cF.insertAdjacentHTML('beforeend', `<option>${c}</option>`)
+      );
+      let markers = [],
+        userLoc = null;
+      function dist(a, b) {
+        const R = 6371,
+          r = x => (x * Math.PI) / 180;
+        const dLat = r(b.lat - a.lat),
+          dLng = r(b.lng - a.lng);
+        const x =
+          Math.sin(dLat / 2) ** 2 +
+          Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLng / 2) ** 2;
+        return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+      }
+      function render() {
+        markers.forEach(m => map.removeLayer(m));
+        markers = [];
+        let list = OFFICES.filter(
+          o => (!tF.value || o.type === tF.value) && (!cF.value || o.city === cF.value)
+        );
+        if (userLoc) list.forEach(o => (o._d = dist(userLoc, o).toFixed(1)));
+        if (userLoc) list.sort((a, b) => a._d - b._d);
+        list.forEach(o => {
+          const m = L.marker([o.lat, o.lng])
+            .addTo(map)
+            .bindPopup(
+              `<b>${o.name}</b><br>${o.city} — ${o.type}<br>📞 ${o.phone}<br>🕐 ${o.hours}`
+            );
+          markers.push(m);
+        });
+        document.getElementById('list').innerHTML =
+          list
+            .map(
+              o => `
+    <div class="card-brand mb-2 p-3">
+      <div class="d-flex justify-content-between"><h6 class="mb-1">${o.name}</h6>${o._d ? `<span class="badge-soft">${o._d} كم</span>` : ''}</div>
+      <small class="text-muted d-block"><i class="bi bi-geo-alt"></i> ${o.city} • ${o.type}</small>
+      <small class="d-block mt-1"><i class="bi bi-telephone"></i> <a href="tel:${o.phone}">${o.phone}</a></small>
+      <small class="d-block"><i class="bi bi-clock"></i> ${o.hours}</small>
+      <div class="mt-2 d-flex gap-1"><a class="btn btn-sm btn-outline-brand" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}"><i class="bi bi-signpost-split"></i> المسار</a><button class="btn btn-sm btn-outline-brand" onclick="map.setView([${o.lat},${o.lng}],14)"><i class="bi bi-eye"></i> عرض</button></div>
+    </div>`
+            )
+            .join('') || '<p class="text-muted text-center py-4">لا توجد نتائج.</p>';
+      }
+      function locate() {
+        if (!navigator.geolocation) {
+          toast('المتصفح لا يدعم تحديد الموقع', 'danger');
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          p => {
+            userLoc = { lat: p.coords.latitude, lng: p.coords.longitude };
+            L.marker([userLoc.lat, userLoc.lng], {
+              icon: L.divIcon({
+                html: '<div style="background:#dc2626;width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px #dc2626"></div>',
+              }),
+            }).addTo(map);
+            map.setView([userLoc.lat, userLoc.lng], 12);
+            toast('تم تحديد موقعك ✓', 'success');
+            render();
+          },
+          () => toast('تعذّر تحديد موقعك', 'danger')
+        );
+      }
+      tF.onchange = cF.onchange = render;
+      render();
+    </script>
+  
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    <title data-i18n-ar="تواصل معنا ✉️ | DocuMind" data-i18n-en="Contact Us ✉️ | DocuMind">تواصل معنا ✉️ | DocuMind</title>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+
+    <meta property="og:site_name" content="DocuMind" />
+
+    <meta property="og:type" content="website" />
+
+    <meta property="og:locale" content="ar_EG" />
+
+    <meta property="og:locale:alternate" content="en_US" />
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body>
+    <div id="nav"></div>
+    <div class="container py-4">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <h2 class="section-title"><span data-i18n="contact.contact.us">تواصل معنا</span></h2>
+          <p class="text-muted">
+            <span data-i18n="contact.for.any.inquiry.or.suggestion.we.receive.y">
+              لأي استفسار أو اقتراح، بنستقبل رسائلك.
+            </span>
+          </p>
+          <div class="card-brand mb-2">
+            <i class="bi bi-envelope text-primary-brand fs-4"></i>
+            <a href="mailto:info@war2tak.eg">info@war2tak.eg</a>
+          </div>
+          <div class="card-brand mb-2">
+            <i class="bi bi-telephone text-primary-brand fs-4"></i>
+            <a href="tel:16000">16000</a>
+          </div>
+          <div class="card-brand mb-2">
+            <i class="bi bi-geo-alt text-primary-brand fs-4"></i>
+            <span data-i18n="contact.cairo.egypt">القاهرة، مصر</span>
+          </div>
+          <div class="mt-4">
+            <h6 class="fw-bold mb-2">قنوات التواصل المباشر 💬:</h6>
+            <div class="d-flex gap-2 flex-wrap">
+              <button class="btn btn-sm btn-outline-info fw-bold" onclick="openTelegramModal()"><i class="bi bi-telegram me-1"></i> Telegram</button>
+              <button class="btn btn-sm btn-outline-success fw-bold" onclick="openSocialModal('whatsapp')"><i class="bi bi-whatsapp me-1"></i> WhatsApp</button>
+              <button class="btn btn-sm btn-outline-primary fw-bold" onclick="openSocialModal('facebook')"><i class="bi bi-facebook me-1"></i> Facebook</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="card-brand">
+            <form id="cf" novalidate="">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label"><span data-i18n="auth.name">الاسم</span></label>
+                  <input class="form-control" name="name" required="" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label"><span data-i18n="contact.mail">البريد</span></label>
+                  <input class="form-control" name="email" required="" type="email" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">
+                    <span data-i18n="contact.the.topic">الموضوع</span>
+                  </label>
+                  <input class="form-control" name="subject" required="" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label"><span data-i18n="contact.message">الرسالة</span></label>
+                  <textarea class="form-control" name="msg" required="" rows="5"></textarea>
+                </div>
+              </div>
+              <button class="btn btn-brand mt-3">
+                <i class="bi bi-send"></i>
+                <span data-i18n="contact.send">إرسال</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script>
+      document.getElementById('cf').onsubmit = async e => {
+        e.preventDefault();
+        if (!e.target.checkValidity()) {
+          toast('املأ كل الحقول', 'warning');
+          return;
+        }
+        const d = new FormData(e.target);
+        const msgObj = {
+          id: 'msg_' + Date.now(),
+          name: d.get('name'),
+          email: d.get('email'),
+          subject: d.get('subject'),
+          msg: d.get('msg'),
+          date: Date.now(),
+        };
+
+        // Save to IndexedDB
+        if (typeof DB !== 'undefined' && DB.saveContactMessage) {
+          await DB.saveContactMessage(msgObj);
+        }
+        // Save to localStorage as backup
+        const msgs = JSON.parse(localStorage.getItem('msgs') || '[]');
+        msgs.push(msgObj);
+        localStorage.setItem('msgs', JSON.stringify(msgs));
+
+        // Send real Telegram notification to admin via server proxy (safer)
+        const chatId = window.TELEGRAM_CONFIG && window.TELEGRAM_CONFIG.chatId;
+        const apiBase = typeof DOCUMIND_CONFIG !== 'undefined' ? (DOCUMIND_CONFIG.apiBase || '') : '';
+        const serverApiKey = typeof DOCUMIND_CONFIG !== 'undefined' ? (DOCUMIND_CONFIG.serverApiKey || '') : '';
+        if (chatId) {
+          try {
+            const text = `📩 <b>رسالة جديدة من موقع DocuMind</b>\n\n👤 الاسم: ${msgObj.name}\n📧 البريد: ${msgObj.email}\n📋 الموضوع: ${msgObj.subject}\n\n💬 الرسالة:\n${msgObj.msg}`;
+            const base = apiBase.replace(/\/$/, '');
+            const endpoint = (base ? base : '') + '/api/telegram/send';
+            const headers = { 'Content-Type': 'application/json' };
+            if (serverApiKey) headers['x-api-key'] = serverApiKey;
+            // If server proxy is configured, call it. Otherwise fallback to console logging only.
+            if (apiBase && serverApiKey) {
+              await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify({ chatId, message: text }) });
+            } else {
+              console.log('[Contact] Telegram proxy not configured — would send:', { chatId, text });
+            }
+          } catch (err) {
+            console.warn('[Contact] Telegram proxy send failed:', err);
+          }
+        }
+
+        e.target.reset();
+        toast('تم إرسال رسالتك بنجاح وسنقوم بالرد عليك في أقرب وقت ✓', 'success');
+      };
+    </script>
+
+  
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>

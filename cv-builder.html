@@ -1,0 +1,566 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title data-i18n-ar="صانع السيرة الذاتية 📄 | DocuMind" data-i18n-en="CV Builder 📄 | DocuMind">صانع السيرة الذاتية 📄 | DocuMind</title>
+    <meta
+      content="أنشئ سيرة ذاتية احترافية متوافقة 100% مع أنظمة ATS والجهات الرسمية والحكومية في مصر مع التصدير المباشر PDF."
+      name="description"
+    />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+    <style>
+      .color-dot {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: inline-block;
+        border: 2px solid transparent;
+        transition: transform 0.15s;
+      }
+      .color-dot:hover,
+      .color-dot.active {
+        transform: scale(1.15);
+        border-color: #fff;
+        box-shadow: 0 0 0 2px var(--accent);
+      }
+      @media print {
+        #nav,
+        #footer,
+        .no-print,
+        .col-lg-5,
+        .d-flex.justify-content-between {
+          display: none !important;
+        }
+        .col-lg-7 {
+          width: 100% !important;
+          max-width: 100% !important;
+        }
+        .cv-preview-paper {
+          box-shadow: none !important;
+          border: none !important;
+          padding: 0 !important;
+        }
+      }
+    </style>
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <div class="container py-4">
+      <!-- Title Bar -->
+      <div class="row align-items-center mb-4 no-print">
+        <div class="col-md-6">
+          <h2 class="section-title mb-1">
+            <i class="bi bi-file-earmark-person-fill text-primary me-2"></i>
+            <span data-i18n="nav.cv">صانع السيرة الذاتية</span>
+          </h2>
+          <p class="text-muted mb-0">
+            صمم سيرة ذاتية احترافية جاهزة للتقديم في الشركات والمصالح الرسمية مع تنسيق أنيق وسهل القراءة.
+          </p>
+        </div>
+        <div
+          class="col-md-6 text-md-end mt-3 mt-md-0 d-flex gap-2 justify-content-md-end flex-wrap"
+        >
+          <div class="dropdown">
+            <button class="btn btn-outline-brand btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+              <i class="bi bi-magic me-1"></i>
+              نماذج جاهزة
+            </button>
+            <ul class="dropdown-menu shadow">
+              <li>
+                <a class="dropdown-item small" href="#" onclick="prefillSample('legal')">
+                  ⚖️ باحث قانوني وشؤون إدارية
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item small" href="#" onclick="prefillSample('tech')">
+                  💻 مهندس برمجيات وتقنيات
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item small" href="#" onclick="prefillSample('service')">
+                  📞 خدمة عملاء وإدخال بيانات
+                </a>
+              </li>
+            </ul>
+          </div>
+          <button class="btn btn-brand btn-sm" onclick="enhanceWithAI()">
+            <i class="bi bi-stars me-1"></i>
+            تحسين تلقائي
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls & ATS Indicator -->
+      <div
+        class="card-brand p-3 mb-4 bg-surface shadow-sm d-flex align-items-center justify-content-between flex-wrap gap-3 no-print"
+      >
+        <div class="d-flex align-items-center gap-3">
+          <div class="badge bg-success rounded-pill px-3 py-2 fs-6">
+            <i class="bi bi-shield-check me-1"></i>
+            ATS Compatibility:
+            <span id="atsScoreVal">96%</span>
+          </div>
+          <div class="small text-muted d-none d-md-block">
+            قالبك محتوى 100% باعتراف المعايير الدولية والشركات.
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <!-- Template selector -->
+          <div class="d-flex align-items-center gap-1">
+            <span class="small fw-bold">القالب:</span>
+            <select
+              class="form-select form-select-sm w-auto"
+              id="templateSelect"
+              onchange="changeTemplate(this.value)"
+            >
+              <option value="modern">Modern Classic (حديث)</option>
+              <option value="executive">Executive Corporate (تنفيذي)</option>
+              <option value="minimal">Minimalist Clean (بسيط)</option>
+              <option value="gov">Government Formal (رسمي حكومي)</option>
+            </select>
+          </div>
+
+          <!-- Color palette picker -->
+          <div class="d-flex align-items-center gap-2">
+            <span class="small fw-bold">اللون:</span>
+            <div class="d-flex gap-1">
+              <span
+                class="color-dot active"
+                style="background: #1a3a8f"
+                onclick="changeColor('#1a3a8f', this)"
+                title="Navy Blue"
+              ></span>
+              <span
+                class="color-dot"
+                style="background: #047857"
+                onclick="changeColor('#047857', this)"
+                title="Emerald"
+              ></span>
+              <span
+                class="color-dot"
+                style="background: #7c2d12"
+                onclick="changeColor('#7c2d12', this)"
+                title="Burgundy"
+              ></span>
+              <span
+                class="color-dot"
+                style="background: #4b2e83"
+                onclick="changeColor('#4b2e83', this)"
+                title="Purple"
+              ></span>
+              <span
+                class="color-dot"
+                style="background: #0f172a"
+                onclick="changeColor('#0f172a', this)"
+                title="Charcoal"
+              ></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Form Side -->
+        <div class="col-lg-5 no-print">
+          <div class="card-brand p-4">
+            <h5 class="fw-bold mb-3">
+              <i class="bi bi-pencil-square me-2 text-primary"></i>
+              البيانات الشخصية والمهنية
+            </h5>
+            <form
+              id="cvForm"
+              onsubmit="
+                event.preventDefault();
+                generateCVHandler();
+              "
+            >
+              <div class="mb-3">
+                <label class="form-label small fw-bold">
+                  الاسم الثلاثي / الرباعي
+                  <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="cvName"
+                  required
+                  placeholder="مثال: أحمد محمد عبد الرحمن"
+                  oninput="updateLivePreview()"
+                />
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label class="form-label small fw-bold">
+                    البريد الإلكتروني
+                    <span class="text-danger">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="cvEmail"
+                    required
+                    placeholder="name@example.com"
+                    oninput="updateLivePreview()"
+                  />
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-bold">
+                    رقم الهاتف
+                    <span class="text-danger">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="cvPhone"
+                    required
+                    placeholder="01012345678"
+                    oninput="updateLivePreview()"
+                  />
+                </div>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label class="form-label small fw-bold">المحافظة / المدينة</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="cvGov"
+                    value="القاهرة، مصر"
+                    oninput="updateLivePreview()"
+                  />
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-bold">الموقف التجنيدي</label>
+                  <select class="form-select" id="cvMilitary" onchange="updateLivePreview()">
+                    <option value="معفي نهائياً">معفي نهائياً</option>
+                    <option value="أدى الخدمة العسكرية">أدى الخدمة العسكرية</option>
+                    <option value="تأجيل دراسي">تأجيل دراسي</option>
+                    <option value="غير مطلوب">غير مطلوب (إناث)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-bold">
+                  الوظيفة المستهدفة / المسمى الوظيفي
+                  <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="cvRole"
+                  required
+                  placeholder="مثال: باحث قانوني / محاسب / إدخال بيانات"
+                  oninput="updateLivePreview()"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-bold">الملخص المهني (Professional Summary)</label>
+                <textarea
+                  class="form-control"
+                  id="cvSummary"
+                  rows="2"
+                  placeholder="نبذة مختصرة عن مهاراتك وأهدافك..."
+                  oninput="updateLivePreview()"
+                ></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-bold">
+                  المؤهل الدراسي والشهادات
+                  <span class="text-danger">*</span>
+                </label>
+                <textarea
+                  class="form-control"
+                  id="cvEdu"
+                  rows="2"
+                  required
+                  placeholder="مثال: بكالوريوس حقوق - جامعة عين شمس (تقدير جيد جداً) - 2021"
+                  oninput="updateLivePreview()"
+                ></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-bold">الخبرات العملية والسابقة</label>
+                <textarea
+                  class="form-control"
+                  id="cvExp"
+                  rows="4"
+                  placeholder="اكتب الوظائف السابقة والمهام بالتفصيل..."
+                  oninput="updateLivePreview()"
+                ></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-bold">المهارات الرئيسية واللغات</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="cvSkills"
+                  placeholder="إعداد المذكرات، إكسيل، لغة إنجليزية، تفاوض"
+                  oninput="updateLivePreview()"
+                />
+              </div>
+
+              <button type="submit" class="btn btn-brand w-100 py-2 fw-bold" id="generateBtn">
+                <i class="bi bi-check-circle me-1"></i>
+                اعتماد وحفظ السيرة الذاتية
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Preview Side -->
+        <div class="col-lg-7">
+          <div class="card-brand p-4 h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+              <h5 class="fw-bold mb-0">
+                <i class="bi bi-eye-fill me-2 text-primary"></i>
+                المعاينة المباشرة (Live Resume Paper)
+              </h5>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-brand" onclick="copyCV()">
+                  <i class="bi bi-clipboard me-1"></i>
+                  نسخ النص
+                </button>
+                <button class="btn btn-sm btn-brand" onclick="downloadPDF()">
+                  <i class="bi bi-printer me-1"></i>
+                  طباعة / تحميل PDF
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="cvPreviewPaper"
+              class="cv-preview-paper cv-template-modern flex-fill overflow-auto shadow-sm p-4"
+              style="background: #fff; border-radius: 8px"
+            >
+              <!-- Rendered Live Paper -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer" class="no-print"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script src="assets/js/ai.js?v=3.7"></script>
+    <script>
+      let currentTemplate = 'modern';
+      let currentThemeColor = '#1a3a8f';
+
+      function changeTemplate(tpl) {
+        currentTemplate = tpl;
+        updateLivePreview();
+      }
+
+      function changeColor(color, el) {
+        currentThemeColor = color;
+        document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+        if (el) el.classList.add('active');
+        updateLivePreview();
+      }
+
+      function updateLivePreview() {
+        const name = document.getElementById('cvName').value.trim() || 'محمد عبد الرحمن محمود';
+        const email =
+          document.getElementById('cvEmail').value.trim() || 'm.abdelrahman@example.com';
+        const phone = document.getElementById('cvPhone').value.trim() || '01012345678';
+        const gov = document.getElementById('cvGov').value.trim() || 'القاهرة، مصر';
+        const military = document.getElementById('cvMilitary').value;
+        const role =
+          document.getElementById('cvRole').value.trim() || 'باحث قانوني ومسؤول شؤون إدارية';
+        const summary =
+          document.getElementById('cvSummary').value.trim() ||
+          'باحث قانوني ذو خبرة سنتين في إعداد المذكرات والعقود الرسمية والتعامل مع الهيئات والجهات الحكومية في مصر بكفاءة عالية.';
+        const edu =
+          document.getElementById('cvEdu').value.trim() ||
+          '• بكالوريوس حقوق - جامعة عين شمس (تقدير جيد جداً) - 2021\n• دبلوم دراسات عليا في القانون العام - 2022';
+        const exp =
+          document.getElementById('cvExp').value.trim() ||
+          '• مساعدة المستشار القانوني في صياغة عقود تأسيس الشركات.\n• إعداد الصحف والمذكرات القضائية ومتابعة الجلسات.\n• استخراج التراخيص والمستندات الرسمية من المصالح الحكومية.';
+        const skills =
+          document.getElementById('cvSkills').value.trim() ||
+          'إعداد المذكرات الرسمية، مهارات التفاوض، استخدام الحاسب الآلي وبرامج أوفيس، اللغة الإنجليزية (جيد جداً)';
+
+        const paper = document.getElementById('cvPreviewPaper');
+
+        paper.innerHTML = `
+    <div style="border-bottom: 3px solid ${currentThemeColor}; padding-bottom: 1rem; margin-bottom: 1.5rem">
+      <h2 class="fw-black mb-1" style="color:${currentThemeColor};font-size:2rem">${sanitizeHTML(name)}</h2>
+      <div class="fw-bold fs-6 mb-2" style="color:var(--text-2)">${sanitizeHTML(role)}</div>
+      <div class="small d-flex flex-wrap gap-3 text-muted fw-semibold">
+        <span><i class="bi bi-envelope me-1" style="color:${currentThemeColor}"></i>${sanitizeHTML(email)}</span>
+        <span><i class="bi bi-telephone me-1" style="color:${currentThemeColor}"></i>${sanitizeHTML(phone)}</span>
+        <span><i class="bi bi-geo-alt me-1" style="color:${currentThemeColor}"></i>${sanitizeHTML(gov)}</span>
+        <span><i class="bi bi-shield me-1" style="color:${currentThemeColor}"></i>${sanitizeHTML(military)}</span>
+      </div>
+    </div>
+
+    ${
+      summary
+        ? `
+    <div class="mb-4">
+      <h6 class="fw-bold text-uppercase border-bottom pb-1 mb-2" style="color:${currentThemeColor};letter-spacing:.05em">الملخص المهني / Professional Summary</h6>
+      <p class="small text-secondary mb-0" style="line-height:1.6">${sanitizeHTML(summary)}</p>
+    </div>`
+        : ''
+    }
+
+    <div class="mb-4">
+      <h6 class="fw-bold text-uppercase border-bottom pb-1 mb-2" style="color:${currentThemeColor};letter-spacing:.05em">المؤهل العلمي / Education</h6>
+      <p class="small text-secondary mb-0" style="white-space:pre-line;line-height:1.6">${sanitizeHTML(edu)}</p>
+    </div>
+
+    <div class="mb-4">
+      <h6 class="fw-bold text-uppercase border-bottom pb-1 mb-2" style="color:${currentThemeColor};letter-spacing:.05em">الخبرات العملية / Work Experience</h6>
+      <p class="small text-secondary mb-0" style="white-space:pre-line;line-height:1.6">${sanitizeHTML(exp)}</p>
+    </div>
+
+    <div class="mb-3">
+      <h6 class="fw-bold text-uppercase border-bottom pb-1 mb-2" style="color:${currentThemeColor};letter-spacing:.05em">المهارات واللغات / Core Skills & Languages</h6>
+      <p class="small text-secondary mb-0" style="line-height:1.6">${sanitizeHTML(skills)}</p>
+    </div>
+  `;
+      }
+
+      function prefillSample(type = 'legal') {
+        const samples = {
+          legal: {
+            name: 'أحمد محمد عبد الرحمن',
+            email: 'ahmed.legal@example.com',
+            phone: '01012345678',
+            gov: 'القاهرة، مصر',
+            military: 'أدى الخدمة العسكرية',
+            role: 'باحث قانوني ومسؤول شؤون إدارية',
+            summary:
+              'باحث قانوني متميز متخصص في صياغة العقود التجارية والإدارية، متابعة الدعاوى والقضايا، والتعامل مع الهيئات والمصالح الحكومية والشهر العقاري بكفاءة عالية.',
+            edu: '• بكالوريوس حقوق - جامعة عين شمس (تقدير عام جيد جداً) - 2021\n• دبلوم القانون العام والعلوم الإدارية - 2023',
+            exp: '• باحث قانوني بشركة مصر للاستشارات: صياغة العقود التجارية ومراجعة اللوائح الداخلية.\n• متابعة إجراءات استخراج التراخيص والتسجيل بالشهر العقاري وبوابة السجل التجاري.\n• إعداد المذكرات القضائية والتنسيق مع المحاكم والجهات القضائية.',
+            skills:
+              'الصياغة القانونية، إعداد المذكرات الرسمية، مهارات التفاوض، إكسيل وأوفيس، اللغة الإنجليزية (ممتاز)',
+          },
+          tech: {
+            name: 'مهندس / محمود علي مصطفى',
+            email: 'm.ali.tech@example.com',
+            phone: '01198765432',
+            gov: 'الجيزة، مصر',
+            military: 'معفي نهائياً',
+            role: 'مهندس برمجيات وتطوير مواقع (Full-Stack Engineer)',
+            summary:
+              'مهندس برمجيات بخبرة 3 سنوات في بناء وتطوير منصات الويب والتطبيقات باستخدام الحديث من التقنيات وتطوير الأنظمة الذكية والسريعة.',
+            edu: '• بكالوريوس حاسبات ومعلومات - جامعة القاهرة (قسم علوم الحاسب) - 2022',
+            exp: '• مطور مواقع بشركة برمجيات: تطوير واجهات المستخدم وتكامل الـ APIs ونظم قواعد البيانات.\n• بناء وتطوير منصات الخدمة الذاتية وتسهيل تجربة المستخدم UI/UX.',
+            skills:
+              'JavaScript, Node.js, HTML5/CSS3, Python, Git, SQL Databases, Problem Solving, English',
+          },
+          service: {
+            name: 'سارة خالد السيد',
+            email: 'sara.khalid@example.com',
+            phone: '01234567890',
+            gov: 'الإسكندرية، مصر',
+            military: 'غير مطلوب',
+            role: 'مسؤولة خدمة مواطنين وإدخال بيانات',
+            summary:
+              'مسؤولة خدمة عملاء ومواطنين تمتلك سرعة ممتازة في إدخال البيانات ودقة العمل الإداري والتواصل الفعال لحل مشكلات المراجعين.',
+            edu: '• بكالوريوس تجارة - جامعة الإسكندرية (قسم إدارة الأعمال) - 2022',
+            exp: '• أخصائية خدمة مواطنين بمركز الخدمات الرقمية: استقبال الطلبات ومتابعة ملفات المعاملات.\n• إدخال البيانات ومراجعة المستندات الرسمية بدقة وحفظها في الأرشيف الإلكتروني.',
+            skills:
+              'إدخال البيانات السريع، سرعة الكتابة، التواصل الفعال، حل المشكلات، العمل تحت الضغط، برامج MS Office',
+          },
+        };
+
+        const s = samples[type] || samples.legal;
+        document.getElementById('cvName').value = s.name;
+        document.getElementById('cvEmail').value = s.email;
+        document.getElementById('cvPhone').value = s.phone;
+        document.getElementById('cvGov').value = s.gov;
+        document.getElementById('cvMilitary').value = s.military;
+        document.getElementById('cvRole').value = s.role;
+        document.getElementById('cvSummary').value = s.summary;
+        document.getElementById('cvEdu').value = s.edu;
+        document.getElementById('cvExp').value = s.exp;
+        document.getElementById('cvSkills').value = s.skills;
+        updateLivePreview();
+        toast('تم تحميل البيانات النموذجية بنجاح ✨', 'success');
+      }
+
+      async function enhanceWithAI() {
+        toast('جاري إعادة التدقيق والصياغة التنفيذية بواسطة AI… ✨', 'info');
+        const expEl = document.getElementById('cvExp');
+        const summaryEl = document.getElementById('cvSummary');
+        if (expEl.value) {
+          const res = await askAI([
+            {
+              role: 'user',
+              content: `قم بتحسين السطور التالية لتكون سيرة ذاتية تنفيذية ممتازة:\n${expEl.value}`,
+            },
+          ]);
+          if (res && res.text) {
+            expEl.value = res.text.replace(/[*#]/g, '');
+            updateLivePreview();
+            toast('تم تحسين الصياغة وإعادة التنسيق بنجاح! 🎉', 'success');
+          }
+        }
+      }
+
+      function generateCVHandler() {
+        toast('تم حفظ السيرة الذاتية بنجاح 🎉', 'success');
+        updateLivePreview();
+      }
+
+      function copyCV() {
+        const paper = document.getElementById('cvPreviewPaper');
+        copyText(paper.innerText);
+      }
+
+      function downloadPDF() {
+        window.print();
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        prefillSample('legal');
+      });
+    </script>
+  
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>

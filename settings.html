@@ -1,0 +1,638 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title data-i18n-ar="الإعدادات ⚙️ | DocuMind" data-i18n-en="Settings ⚙️ | DocuMind">الإعدادات ⚙️ | DocuMind</title>
+    <meta
+      content="إعدادات المنصة الشاملة: المظهر، الأمان، الذكاء الاصطناعي، التنبيهات، الأداء، والنسخ الاحتياطي."
+      name="description"
+    />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+    <style>
+      .settings-header-shell {
+        background: linear-gradient(135deg, #091a48 0%, #0d244d 35%, #163a83 100%);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 24px;
+        padding: 1.4rem 1.5rem;
+        box-shadow: 0 18px 40px rgba(9, 26, 72, 0.22);
+        margin-bottom: 1.5rem;
+      }
+      .settings-header-shell .text-white-75,
+      .settings-header-shell .text-muted,
+      .settings-header-shell p {
+        color: rgba(255,255,255,0.8) !important;
+      }
+      .settings-header-shell .btn {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.18);
+        color: #fff;
+      }
+      .settings-header-shell .btn:hover { background: rgba(255,255,255,0.18); }
+    </style>
+
+    <meta property="og:site_name" content="DocuMind" />
+
+    <meta property="og:type" content="website" />
+
+    <meta property="og:locale" content="ar_EG" />
+
+    <meta property="og:locale:alternate" content="en_US" />
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <div class="container py-4">
+      <div class="settings-header-shell">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h2 class="section-title mb-0 always-white" data-i18n-ar="مركز الإعدادات والتحكم" data-i18n-en="Settings center & controls">
+              <i class="bi bi-gear-wide-connected text-white me-2"></i>
+              مركز الإعدادات والتحكم
+            </h2>
+            <p class="mb-0 text-white-75" data-i18n-ar="تخصيص المظهر، مفاتيح الخدمات المتقدمة، الأمان، الأداء، والنسخ الاحتياطي." data-i18n-en="Customize the appearance, advanced service keys, security, performance, and backup settings.">
+              تخصيص المظهر، مفاتيح الخدمات المتقدمة، الأمان، الأداء، والنسخ الاحتياطي.
+            </p>
+          </div>
+          <button
+            class="btn btn-sm"
+            onclick="
+              ThemeEngine.reset();
+              location.reload();
+            "
+            data-i18n-ar="استعادة الإعدادات الافتراضية"
+            data-i18n-en="Restore default settings"
+          >
+            <i class="bi bi-arrow-counterclockwise me-1"></i>
+            استعادة الإعدادات الافتراضية
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Sidebar Tabs -->
+        <div class="col-lg-3">
+          <div class="card-brand p-2">
+            <div class="nav flex-column settings-nav" role="tablist">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#secAppearance" data-i18n-ar="المظهر والألوان" data-i18n-en="Appearance & colors">
+                <i class="bi bi-palette me-2"></i>
+                المظهر والألوان
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#secLanguage" data-i18n-ar="اللغة والمنطقة" data-i18n-en="Language & region">
+                <i class="bi bi-globe me-2"></i>
+                اللغة والمنطقة
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#secAccessibility" data-i18n-ar="إمكانية الوصول" data-i18n-en="Accessibility">
+                <i class="bi bi-universal-access me-2"></i>
+                إمكانية الوصول
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#secAI" data-i18n-ar="خدمات متقدمة" data-i18n-en="Advanced services">
+                <i class="bi bi-gear me-2"></i>
+                خدمات متقدمة
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#secNotifications" data-i18n-ar="التنبيهات والإشعارات" data-i18n-en="Alerts & notifications">
+                <i class="bi bi-bell me-2"></i>
+                التنبيهات والإشعارات
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#secSecurity" data-i18n-ar="الأمان والخصوصية" data-i18n-en="Security & privacy">
+                <i class="bi bi-shield-lock me-2"></i>
+                الأمان والخصوصية
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#secAccounts" data-i18n-ar="الحسابات المرتبطة" data-i18n-en="Linked accounts">
+                <i class="bi bi-person-badge me-2"></i>
+                الحسابات المرتبطة
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#secPerformance" data-i18n-ar="الأداء والذاكرة" data-i18n-en="Performance & memory">
+                <i class="bi bi-speedometer2 me-2"></i>
+                الأداء والذاكرة
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#secStorage" data-i18n-ar="التخزين والنسخ الاحتياطي" data-i18n-en="Storage & backup">
+                <i class="bi bi-database me-2"></i>
+                التخزين والنسخ الاحتياطي
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#secIntegrations" data-i18n-ar="الربط البرمجي (API)" data-i18n-en="API integrations">
+                <i class="bi bi-plug me-2"></i>
+                الربط البرمجي (API)
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#secDev" data-i18n-ar="خيارات المطورين" data-i18n-en="Developer options">
+                <i class="bi bi-code-slash me-2"></i>
+                خيارات المطورين
+              </button>
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#secAbout" data-i18n-ar="عن النظام والإصدار" data-i18n-en="About system & version">
+                <i class="bi bi-info-circle me-2"></i>
+                عن النظام والإصدار
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="col-lg-9">
+          <div class="card-brand p-4">
+            <div class="tab-content">
+              <!-- 1. Appearance -->
+              <div class="tab-pane fade show active" id="secAppearance">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-palette text-primary me-2"></i>
+                  تخصيص المظهر والتصميم
+                </h5>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold">اللون الرئيسي (Primary)</label>
+                    <input
+                      type="color"
+                      class="form-control form-control-color w-100"
+                      id="clrPrimary"
+                      value="#1a3a8f"
+                      onchange="updateTheme()"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold">اللون الثانوي (Secondary)</label>
+                    <input
+                      type="color"
+                      class="form-control form-control-color w-100"
+                      id="clrSecondary"
+                      value="#4b2e83"
+                      onchange="updateTheme()"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold">لون التمييز (Accent)</label>
+                    <input
+                      type="color"
+                      class="form-control form-control-color w-100"
+                      id="clrAccent"
+                      value="#2196f3"
+                      onchange="updateTheme()"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold">حجم الخط الأساسي</label>
+                    <select class="form-select" id="setFontSize" onchange="updateTheme()">
+                      <option value="15px">صغير (15px)</option>
+                      <option value="16px" selected>قياسي (16px)</option>
+                      <option value="18px">كبير (18px)</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold">تدوير الحواف (Border Radius)</label>
+                    <select class="form-select" id="setRadius" onchange="updateTheme()">
+                      <option value="4px">حاد (4px)</option>
+                      <option value="10px">متوسط (10px)</option>
+                      <option value="14px" selected>دائري مريح (14px)</option>
+                      <option value="20px">كبير جداً (20px)</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-check form-switch mt-4">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="chkCompact"
+                        onchange="updateTheme()"
+                      />
+                      <label class="form-check-label fw-bold small" for="chkCompact">
+                        وضع التباعد الضيق (Compact Mode)
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-check form-switch">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="chkGlass"
+                        checked
+                        onchange="updateTheme()"
+                      />
+                      <label class="form-check-label fw-bold small" for="chkGlass">
+                        تفعيل تأثير الزجاج (Glassmorphism Blur)
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Language -->
+              <div class="tab-pane fade" id="secLanguage">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-globe text-primary me-2"></i>
+                  إعدادات اللغة والمنطقة
+                </h5>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold">لغة الواجهة الرئيسية</label>
+                    <select class="form-select" id="setLangSelect" onchange="setLang(this.value)">
+                      <option value="ar">العربية (الأصلية)</option>
+                      <option value="en">English (US)</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold">تنسيق الأرقام والعملة</label>
+                    <select class="form-select" id="setCurrFormat">
+                      <option value="egp">الجنيه المصري (EGP - 🇪🇬)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Accessibility -->
+              <div class="tab-pane fade" id="secAccessibility">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-universal-access text-primary me-2"></i>
+                  إمكانية الوصول والتسهيلات
+                </h5>
+                <div class="form-check form-switch mb-3">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="chkHighContrast"
+                    onchange="updateTheme()"
+                  />
+                  <label class="form-check-label fw-bold small" for="chkHighContrast">
+                    وضع التباين العالي (High Contrast Mode)
+                  </label>
+                </div>
+                <div class="form-check form-switch mb-3">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="chkReducedMotion"
+                    onchange="updateTheme()"
+                  />
+                  <label class="form-check-label fw-bold small" for="chkReducedMotion">
+                    تقليل الحركة والحركات الانتقالية (Reduced Motion)
+                  </label>
+                </div>
+              </div>
+
+              <!-- 4. AI Settings -->
+              <div class="tab-pane fade" id="secAI">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-gear text-primary me-2"></i>
+                  إعدادات الخدمات المتقدمة
+                </h5>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">
+                    مزود الخدمة
+                  </label>
+                  <select class="form-select" id="aiProviderSelect">
+                    <option value="auto">تلقائي (أفضل متاح تلقائياً)</option>
+                    <option value="gemini">Google (إن وُجد)</option>
+                    <option value="openai">OpenAI (إن وُجد)</option>
+                    <option value="puter">وحدة محلية مجانية</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">مفتاح خدمة Google (اختياري)</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="geminiKeyInp"
+                    placeholder="(اختياري)" 
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">مفتاح خدمة OpenAI (اختياري)</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="openaiKeyInp"
+                    placeholder="(اختياري)"
+                  />
+                </div>
+                <button class="btn btn-brand btn-sm" onclick="saveAISettingsHandler()">
+                  <i class="bi bi-check2 me-1"></i>
+                  حفظ إعدادات الخدمات
+                </button>
+              </div>
+
+              <!-- 5. Notifications -->
+              <div class="tab-pane fade" id="secNotifications">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-bell text-primary me-2"></i>
+                  إعدادات التنبيهات
+                </h5>
+                <div class="form-check form-switch mb-3">
+                  <input class="form-check-input" type="checkbox" id="nDocExp" checked />
+                  <label class="form-check-label small fw-bold" for="nDocExp">
+                    تنبيهات قرب انتهاء صلاحية البطاقات والمستندات
+                  </label>
+                </div>
+                <div class="form-check form-switch mb-3">
+                  <input class="form-check-input" type="checkbox" id="nPlatformNotif" checked />
+                  <label class="form-check-label small fw-bold" for="nPlatformNotif">
+                    تحديثات دليل الخدمات الحكومية والرسوم الرسمية
+                  </label>
+                </div>
+              </div>
+
+              <!-- 6. Security -->
+              <div class="tab-pane fade" id="secSecurity">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-shield-lock text-primary me-2"></i>
+                  الأمان وتشفير البيانات
+                </h5>
+                <div class="p-3 bg-light rounded mb-3">
+                  <i class="bi bi-shield-check text-success me-1"></i>
+                  <strong>حالة التشفير:</strong>
+                  كلمات السر تشفر باستخدام Salted PBKDF2/SHA-256 محلياً.
+                </div>
+                <button
+                  class="btn btn-outline-brand btn-sm"
+                  onclick="location.href = 'forgot-password.html'"
+                >
+                  <i class="bi bi-key me-1"></i>
+                  تغيير كلمة السر
+                </button>
+              </div>
+
+              <!-- 7. Connected Accounts (NEW Phase 4) -->
+              <div class="tab-pane fade" id="secAccounts">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-person-badge text-primary me-2"></i>
+                  الحسابات المرتبطة
+                </h5>
+                <div
+                  class="d-flex justify-content-between align-items-center p-3 border rounded mb-2"
+                >
+                  <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-google fs-3 text-danger"></i>
+                    <div>
+                      <div class="fw-bold">حساب Google</div>
+                      <div class="text-muted small" id="googleAccountStatus">غير مرتبط</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-outline-brand btn-sm" onclick="toggleGoogleLink()">
+                    <i class="bi bi-link-45deg me-1"></i>
+                    ربط الحساب
+                  </button>
+                </div>
+              </div>
+
+              <!-- 8. Performance (NEW Phase 4) -->
+              <div class="tab-pane fade" id="secPerformance">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-speedometer2 text-primary me-2"></i>
+                  الأداء وإدارة الذاكرة المؤقتة
+                </h5>
+                <div class="p-3 border rounded mb-3">
+                  <div class="d-flex justify-content-between mb-2">
+                    <span class="fw-bold small">استهلاك ذاكرة المتصفح (IndexedDB & Cache):</span>
+                    <span class="badge bg-success small">ممتاز ~1.2 MB</span>
+                  </div>
+                  <div class="progress" style="height: 8px">
+                    <div class="progress-bar bg-success" style="width: 5%"></div>
+                  </div>
+                </div>
+                <button class="btn btn-outline-danger btn-sm" onclick="clearCacheHandler()">
+                  <i class="bi bi-trash me-1"></i>
+                  تفريغ الذاكرة المؤقتة (Clear Cache)
+                </button>
+              </div>
+
+              <!-- 9. Storage & Backup -->
+              <div class="tab-pane fade" id="secStorage">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-database text-primary me-2"></i>
+                  إدارة التخزين والنسخ الاحتياطي
+                </h5>
+                <p class="text-muted small">
+                  يمكنك تصدير قاعدة بيانات مستنداتك وحسابك كملف JSON آمن للنسخ الاحتياطي.
+                </p>
+                <div class="d-flex gap-2 mb-3">
+                  <button class="btn btn-brand btn-sm" onclick="exportDataBackup()">
+                    <i class="bi bi-download me-1"></i>
+                    تصدير النسخة الاحتياطية (.JSON)
+                  </button>
+                  <label class="btn btn-outline-brand btn-sm mb-0">
+                    <i class="bi bi-upload me-1"></i>
+                    استرجاع نسخة احتياطية
+                    <input type="file" accept=".json" hidden onchange="importDataBackup(event)" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- 10. Integrations -->
+              <div class="tab-pane fade" id="secIntegrations">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-plug text-primary me-2"></i>
+                  الربط البرمجي والتكامل الخارجي
+                </h5>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">
+                    Telegram Bot Token (لمرآة المحادثات)
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="tgTokenInp"
+                    placeholder="8648064251:AAE1..."
+                  />
+                </div>
+              </div>
+
+              <!-- 11. Developer Options -->
+              <div class="tab-pane fade" id="secDev">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-code-slash text-primary me-2"></i>
+                  خيارات المطورين والتشخيص
+                </h5>
+                <div class="p-3 bg-dark text-success rounded font-monospace small mb-3">
+                  > DocuMind DB: IndexedDB v2 [Active]
+                  <br />
+                  > AI Providers: Gemini / OpenAI / Puter [Connected]
+                  <br />
+                  > Environment: Vanilla ES2020 MPA + npm dev scripts
+                  <br />
+                  > Build Mode: Production Startup Grade
+                </div>
+                <button
+                  class="btn btn-outline-secondary btn-sm"
+                  onclick="
+                    console.clear();
+                    toast('تم مسح سجلات المطورين', 'info');
+                  "
+                >
+                  مسح السجلات Console
+                </button>
+              </div>
+
+              <!-- 12. About -->
+              <div class="tab-pane fade" id="secAbout">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                  <i class="bi bi-info-circle text-primary me-2"></i>
+                  عن النظام والإصدار
+                </h5>
+                <p class="mb-1 fw-bold">منصة دوكيومايند (DocuMind v3.0 Startup Edition)</p>
+                <p class="text-muted small">
+                  دليل الخدمات الحكومية المصرية الذكي المعتمد على الذكاء الاصطناعي وقواعد البيانات
+                  المحلية آمنة 100%.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script src="assets/js/ai.js?v=3.7"></script>
+    <script>
+      function loadSettingsUI() {
+        const cfg = ThemeEngine.config;
+        if (cfg.primaryColor) document.getElementById('clrPrimary').value = cfg.primaryColor;
+        if (cfg.secondaryColor) document.getElementById('clrSecondary').value = cfg.secondaryColor;
+        if (cfg.accentColor) document.getElementById('clrAccent').value = cfg.accentColor;
+        if (cfg.fontSize) document.getElementById('setFontSize').value = cfg.fontSize;
+        if (cfg.borderRadius) document.getElementById('setRadius').value = cfg.borderRadius;
+        document.getElementById('chkCompact').checked = !!cfg.compactMode;
+        document.getElementById('chkGlass').checked = cfg.glassmorphism !== false;
+        document.getElementById('chkHighContrast').checked = !!cfg.highContrast;
+        document.getElementById('chkReducedMotion').checked = !!cfg.reducedMotion;
+        document.getElementById('setLangSelect').value = getLang();
+
+        // AI keys
+        document.getElementById('aiProviderSelect').value = AI_CONFIG.provider || 'auto';
+        document.getElementById('geminiKeyInp').value = AI_CONFIG.geminiKey || '';
+        document.getElementById('openaiKeyInp').value = AI_CONFIG.openaiKey || '';
+      }
+
+      function updateTheme() {
+        ThemeEngine.update({
+          primaryColor: document.getElementById('clrPrimary').value,
+          secondaryColor: document.getElementById('clrSecondary').value,
+          accentColor: document.getElementById('clrAccent').value,
+          fontSize: document.getElementById('setFontSize').value,
+          borderRadius: document.getElementById('setRadius').value,
+          compactMode: document.getElementById('chkCompact').checked,
+          glassmorphism: document.getElementById('chkGlass').checked,
+          highContrast: document.getElementById('chkHighContrast').checked,
+          reducedMotion: document.getElementById('chkReducedMotion').checked,
+        });
+        toast('تم تطبيق التعديل بنجاح ✨', 'success');
+      }
+
+      function saveAISettingsHandler() {
+        const gemVal = document.getElementById('geminiKeyInp').value.trim();
+        const openVal = document.getElementById('openaiKeyInp').value.trim();
+        if (gemVal || openVal) {
+          toast('For security, client-side API keys are disabled. Configure AI on the server and use the server proxy (recommended).', 'warning');
+        }
+        // Do NOT persist client-side provider keys. Clear fields and save empty values.
+        saveAISettings({
+          provider: document.getElementById('aiProviderSelect').value,
+          geminiKey: '',
+          openaiKey: '',
+        });
+        document.getElementById('geminiKeyInp').value = '';
+        document.getElementById('openaiKeyInp').value = '';
+        // Prevent saving Telegram token client-side if present
+        const tgToken = (document.getElementById('tgTokenInp') || {}).value || '';
+        if (tgToken && tgToken.length > 10) {
+          toast('Telegram bot token must not be stored in the client. Use the server-side proxy and store the token in server env (hidden).', 'warning');
+          if (document.getElementById('tgTokenInp')) document.getElementById('tgTokenInp').value = '';
+        }
+        toast('تم حفظ إعدادات الأمان والـ AI (المفتاح محفوظ على الخادم) ✓', 'success');
+      }
+
+      async function exportDataBackup() {
+        const docs = await DB.getDocuments();
+        const notifs = await DB.getNotifications();
+        const backup = {
+          exportedAt: new Date().toISOString(),
+          theme: ThemeEngine.config,
+          documents: docs,
+          notifications: notifs,
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `documind_backup_${Date.now()}.json`;
+        a.click();
+        toast('تم تصدير النسخة الاحتياطية بنجاح ✓', 'success');
+      }
+
+      function importDataBackup(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const rd = new FileReader();
+        rd.onload = async () => {
+          try {
+            const data = JSON.parse(rd.result);
+            if (data.documents && Array.isArray(data.documents)) {
+              for (const doc of data.documents) await DB.saveDocument(doc);
+            }
+            toast('تم استرجاع النسخة الاحتياطية بنجاح 🎉', 'success');
+          } catch (err) {
+            toast('ملف نسخة احتياطية غير صالح', 'danger');
+          }
+        };
+        rd.readAsText(file);
+      }
+
+      function toggleGoogleLink() {
+        const status = document.getElementById('googleAccountStatus');
+        if (status.textContent.includes('غير مرتبط')) {
+          status.textContent = 'مرتبط بحساب: user@gmail.com';
+          status.className = 'text-success small fw-bold';
+          toast('تم ربط حساب Google بنجاح ✓', 'success');
+        } else {
+          status.textContent = 'غير مرتبط';
+          status.className = 'text-muted small';
+          toast('تم إلغاء ربط الحساب', 'info');
+        }
+      }
+
+      function clearCacheHandler() {
+        localStorage.removeItem('recent');
+        localStorage.removeItem('favs');
+        toast('تم تفريغ الذاكرة المؤقتة بنجاح ✓', 'success');
+      }
+
+      window.addEventListener('documind:lang-changed', loadSettingsUI);
+      document.addEventListener('DOMContentLoaded', loadSettingsUI);
+    </script>
+  
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>

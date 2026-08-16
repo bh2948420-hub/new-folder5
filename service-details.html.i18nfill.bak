@@ -1,0 +1,1100 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title data-i18n-ar="تفاصيل الخدمة 📄 | DocuMind" data-i18n-en="Service Details 📄 | DocuMind">تفاصيل الخدمة 📄 | DocuMind</title>
+    <meta content="تفاصيل الخدمة الحكومية: مستندات، رسوم، خطوات، أماكن." name="description" />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+    <meta property="og:site_name" content="DocuMind" />
+    <meta property="og:type" content="website" />
+
+    <style>
+      /* ── Service Details Premium Styles ── */
+      .sd-hero {
+        background: var(--gradient);
+        color: #fff;
+        padding: 2.5rem 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .sd-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 70% 50%, rgba(33,150,243,.3) 0%, transparent 60%);
+        pointer-events: none;
+      }
+      .sd-hero-inner {
+        position: relative;
+        z-index: 2;
+      }
+      .sd-icon-wrap {
+        width: 80px;
+        height: 80px;
+        background: rgba(255,255,255,.15);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.2rem;
+        color: #fff;
+        flex-shrink: 0;
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,.25);
+      }
+      .sd-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        padding: .3rem .75rem;
+        border-radius: 50px;
+        font-size: .78rem;
+        font-weight: 700;
+        backdrop-filter: blur(6px);
+      }
+      .sd-badge.online { background: rgba(22,163,74,.25); border: 1px solid rgba(22,163,74,.4); color: #a7f3d0; }
+      .sd-badge.offline { background: rgba(245,158,11,.2); border: 1px solid rgba(245,158,11,.35); color: #fde68a; }
+      .sd-badge.cat { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: rgba(255,255,255,.9); }
+      .sd-badge.diff-easy { background: rgba(22,163,74,.25); border: 1px solid rgba(22,163,74,.4); color: #a7f3d0; }
+      .sd-badge.diff-medium { background: rgba(245,158,11,.2); border: 1px solid rgba(245,158,11,.35); color: #fde68a; }
+      .sd-badge.diff-hard { background: rgba(220,38,38,.25); border: 1px solid rgba(220,38,38,.4); color: #fca5a5; }
+
+      /* Info Cards Row */
+      .sd-info-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      .sd-info-card {
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 14px;
+        padding: 1rem;
+        text-align: center;
+        backdrop-filter: blur(6px);
+      }
+      .sd-info-card .sd-info-val {
+        font-size: 1.35rem;
+        font-weight: 900;
+        color: #fff;
+        display: block;
+      }
+      .sd-info-card .sd-info-lbl {
+        font-size: .72rem;
+        color: rgba(255,255,255,.7);
+        margin-top: .2rem;
+      }
+
+      /* Start Service CTA */
+      .btn-start-service {
+        background: linear-gradient(135deg, #16a34a, #15803d);
+        color: #fff;
+        border: none;
+        border-radius: 14px;
+        padding: .75rem 2rem;
+        font-size: 1rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        transition: all .25s var(--ease);
+        box-shadow: 0 4px 20px rgba(22,163,74,.45);
+        text-decoration: none;
+      }
+      .btn-start-service:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(22,163,74,.55);
+        color: #fff;
+      }
+      .btn-start-service i { font-size: 1.2rem; }
+
+      /* Main Content Area */
+      .sd-content { padding: 2rem 0 3rem; }
+
+      /* Tabs */
+      .sd-tabs .nav-link {
+        color: var(--muted);
+        font-weight: 600;
+        padding: .6rem 1.1rem;
+        border-radius: 10px;
+        border: none;
+        transition: all .2s;
+        display: flex;
+        align-items: center;
+        gap: .4rem;
+        font-size: .9rem;
+      }
+      .sd-tabs .nav-link.active {
+        background: var(--primary-light);
+        color: var(--primary);
+      }
+      .sd-tabs .nav-link:hover:not(.active) {
+        background: var(--surface-2);
+        color: var(--text);
+      }
+
+      /* Step Timeline */
+      .step-timeline { position: relative; padding-right: 1rem; }
+      [dir="ltr"] .step-timeline { padding-right: 0; padding-left: 1rem; }
+      .step-item {
+        display: flex;
+        gap: 1rem;
+        position: relative;
+        padding-bottom: 1.5rem;
+      }
+      .step-item:not(:last-child)::before {
+        content: '';
+        position: absolute;
+        right: 19px;
+        top: 38px;
+        bottom: 0;
+        width: 2px;
+        background: var(--border);
+      }
+      [dir="ltr"] .step-item:not(:last-child)::before {
+        right: auto;
+        left: 19px;
+      }
+      .step-num {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        background: var(--gradient);
+        border-radius: 50%;
+        color: #fff;
+        font-weight: 900;
+        font-size: .9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(26,58,143,.3);
+        position: relative;
+        z-index: 1;
+      }
+      .step-content { padding-top: .4rem; }
+      .step-content h6 { font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+      .step-content p { color: var(--muted); margin: 0; font-size: .88rem; line-height: 1.6; }
+
+      /* Checklist Items */
+      .doc-check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: .75rem;
+        padding: .85rem 1rem;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        margin-bottom: .5rem;
+        transition: all .2s;
+        cursor: pointer;
+      }
+      .doc-check-item:hover { border-color: var(--accent); background: var(--accent-light); }
+      .doc-check-item input[type="checkbox"] { display: none; }
+      .doc-check-item .check-icon {
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+        border-radius: 6px;
+        border: 2px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all .2s;
+        margin-top: 1px;
+        font-size: .7rem;
+        color: transparent;
+      }
+      .doc-check-item.checked .check-icon {
+        background: var(--success);
+        border-color: var(--success);
+        color: #fff;
+      }
+      .doc-check-item.checked { border-color: var(--success); background: var(--success-light); }
+      .doc-check-item.checked .doc-label { text-decoration: line-through; color: var(--muted); }
+      .doc-label { font-weight: 600; font-size: .9rem; color: var(--text-2); line-height: 1.5; }
+
+      /* Progress Bar Custom */
+      .progress-custom { height: 10px; border-radius: 10px; background: var(--surface-2); overflow: hidden; }
+      .progress-fill {
+        height: 100%;
+        background: var(--gradient);
+        border-radius: 10px;
+        transition: width .5s var(--ease);
+      }
+
+      /* Tips */
+      .tip-item {
+        display: flex;
+        gap: .75rem;
+        align-items: flex-start;
+        padding: .7rem .9rem;
+        border-radius: 10px;
+        background: rgba(245,158,11,.06);
+        border: 1px solid rgba(245,158,11,.2);
+        margin-bottom: .5rem;
+      }
+      .tip-item i { color: var(--warning); font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+      .tip-item p { margin: 0; font-size: .87rem; color: var(--text-2); line-height: 1.5; }
+
+      /* FAQ Accordion */
+      .faq-item {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: .5rem;
+      }
+      .faq-q {
+        padding: .9rem 1.1rem;
+        font-weight: 700;
+        font-size: .9rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--surface);
+        transition: background .2s;
+        color: var(--text);
+      }
+      .faq-q:hover { background: var(--surface-2); }
+      .faq-q i { transition: transform .25s; color: var(--accent); flex-shrink: 0; }
+      .faq-item.open .faq-q i { transform: rotate(45deg); }
+      .faq-a {
+        display: none;
+        padding: .8rem 1.1rem;
+        font-size: .88rem;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+        background: var(--surface-2);
+        line-height: 1.6;
+      }
+      .faq-item.open .faq-a { display: block; }
+
+      /* Place chips */
+      .place-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        padding: .45rem 1rem;
+        background: var(--primary-light);
+        color: var(--primary);
+        border-radius: 50px;
+        font-size: .82rem;
+        font-weight: 600;
+        margin: .25rem;
+        border: 1px solid rgba(26,58,143,.15);
+      }
+
+      /* Sidebar Cards */
+      .sd-sidebar-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 1.4rem;
+        margin-bottom: 1rem;
+        transition: box-shadow .2s;
+      }
+      .sd-sidebar-card:hover { box-shadow: var(--shadow-md); }
+      .sd-sidebar-card h6 { font-weight: 800; color: var(--text); margin-bottom: 1rem; font-size: .95rem; }
+
+      /* Share buttons */
+      .share-btn {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        padding: .55rem .9rem;
+        border-radius: 10px;
+        font-size: .82rem;
+        font-weight: 600;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text-2);
+        transition: all .2s;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .share-btn:hover { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+
+      /* Loading */
+      .sd-loading {
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+      }
+      .sd-loading .spin-ring {
+        width: 50px; height: 50px;
+        border: 4px solid var(--border);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin .8s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      /* Online badge pulse */
+      .online-pulse {
+        display: inline-block;
+        width: 8px; height: 8px;
+        background: #4ade80;
+        border-radius: 50%;
+        margin-left: 4px;
+        animation: pulse-dot 1.5s infinite;
+      }
+      @keyframes pulse-dot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: .6; transform: scale(1.3); }
+      }
+
+      /* Related services */
+      .related-card {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        padding: .75rem;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        text-decoration: none;
+        color: var(--text);
+        transition: all .2s;
+        margin-bottom: .5rem;
+      }
+      .related-card:hover { border-color: var(--accent); background: var(--accent-light); color: var(--text); transform: translateX(-3px); }
+      [dir="ltr"] .related-card:hover { transform: translateX(3px); }
+      .related-icon { width: 36px; height: 36px; min-width: 36px; background: var(--primary-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1rem; }
+      .related-name { font-weight: 600; font-size: .85rem; }
+      .related-cat { font-size: .75rem; color: var(--muted); }
+
+      /* Print styles */
+      @media print {
+        .no-print, #nav, #footer, .sd-hero .btn-start-service, .share-btn { display: none !important; }
+        .sd-hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <!-- LOADING STATE -->
+    <div id="sdLoading">
+      <div class="sd-loading">
+        <div class="spin-ring"></div>
+        <p class="text-muted fw-600" data-i18n="service-details.loading">Loading service details…</p>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT (hidden until loaded) -->
+    <div id="sdMain" style="display:none">
+
+      <!-- HERO SECTION -->
+      <section class="sd-hero no-print" id="sdHero">
+        <div class="container sd-hero-inner">
+          <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb mb-0" style="font-size:.83rem; opacity:.8">
+              <li class="breadcrumb-item"><a href="index.html" class="text-white-50 text-decoration-none" data-i18n="nav.home">Home</a></li>
+                            <li class="breadcrumb-item"><a href="services.html" class="text-white-50 text-decoration-none" data-i18n="nav.services">Services</a></li>
+              <li class="breadcrumb-item active text-white" id="sdCrumb" data-i18n-ar="…" data-i18n-en="…">…</li>
+            </ol>
+          </nav>
+
+          <div class="d-flex align-items-start gap-4 flex-wrap">
+            <div class="sd-icon-wrap" id="sdIconWrap">
+              <i class="bi bi-file-earmark-text" id="sdIcon"></i>
+            </div>
+            <div class="flex-grow-1">
+              <div class="d-flex flex-wrap gap-2 mb-2" id="sdBadges"></div>
+              <h1 class="text-white fw-black mb-2" id="sdTitle" style="font-size:clamp(1.5rem,4vw,2.2rem)" data-i18n-ar="…" data-i18n-en="…">…</h1>
+              <p class="mb-3" style="color:rgba(255,255,255,.75); max-width:620px; font-size:.97rem;" id="sdDesc" data-i18n-ar="…" data-i18n-en="…">…</p>
+              <div class="d-flex flex-wrap gap-3 align-items-center">
+                <a id="sdStartBtn" href="#" target="_blank" class="btn-start-service">
+                  <i class="bi bi-rocket-takeoff-fill"></i>
+                  <span data-i18n="service-details.start_now">Start service now</span>
+                </a>
+                <button class="btn btn-sm no-print" onclick="window.print()"
+                  style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:.45rem 1rem;font-weight:600;font-size:.83rem">
+                  <i class="bi bi-printer me-1"></i> <span data-i18n="service-details.print">Print</span>
+                </button>
+                <button class="btn btn-sm no-print" onclick="copyServiceLink()"
+                  style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:.45rem 1rem;font-weight:600;font-size:.83rem">
+                  <i class="bi bi-link-45deg me-1"></i> <span data-i18n="service-details.copy_link">Copy link</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info Strip -->
+          <div class="sd-info-strip" id="sdInfoStrip"></div>
+        </div>
+      </section>
+
+      <!-- MAIN CONTENT -->
+      <div class="container sd-content">
+        <div class="row g-4">
+
+          <!-- LEFT: Main Details -->
+          <div class="col-lg-8">
+
+            <!-- Progress Checklist Header -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h5 class="fw-black mb-0 text-text" data-i18n="service-details.checklist">Checklist — Documents</h5>
+                  <small class="text-muted" data-i18n="service-details.checklist_sub">Mark what you have prepared</small>
+              </div>
+              <div class="text-end">
+                <span class="fw-black" id="sdProgText" style="font-size:1.4rem;color:var(--accent)">0%</span>
+              <div class="small text-muted" data-i18n="service-details.completed">Completed</div>
+              </div>
+            </div>
+            <div class="progress-custom mb-3">
+              <div class="progress-fill" id="sdProgBar" style="width:0%"></div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <ul class="nav sd-tabs mb-3 flex-wrap gap-1" id="sdTabs">
+              <li class="nav-item">
+                <a class="nav-link active" href="#" data-tab="docs" onclick="switchTab('docs',this);return false">
+                  <i class="bi bi-file-text"></i> <span data-i18n="tab.docs">Documents</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#" data-tab="steps" onclick="switchTab('steps',this);return false">
+                  <i class="bi bi-list-ol"></i> <span data-i18n="tab.steps">Steps</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#" data-tab="places" onclick="switchTab('places',this);return false">
+                  <i class="bi bi-geo-alt"></i> <span data-i18n="tab.places">Places</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#" data-tab="tips" onclick="switchTab('tips',this);return false">
+                  <i class="bi bi-lightbulb"></i> <span data-i18n="tab.tips">Tips</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#" data-tab="faq" onclick="switchTab('faq',this);return false">
+                  <i class="bi bi-patch-question"></i> <span data-i18n="tab.faq">FAQ</span>
+                </a>
+              </li>
+            </ul>
+
+            <!-- Tab Panels -->
+            <div class="card-brand p-4" style="min-height:300px">
+
+              <!-- Docs Tab -->
+              <div id="tab-docs">
+                <p class="text-muted small mb-3" id="sdLongDesc"></p>
+                <div id="sdDocsList"></div>
+                <div class="mt-3 d-flex gap-2">
+                  <button class="btn btn-sm" onclick="resetChecklist()"
+                    style="background:var(--surface-2);border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:.8rem;">
+                                      <i class="bi bi-arrow-counterclockwise me-1"></i> <span data-i18n="button.reset">Reset</span>
+                  </button>
+                  <button class="btn btn-sm" onclick="checkAll()"
+                    style="background:var(--success-light);border:1px solid var(--success);border-radius:8px;color:var(--success);font-size:.8rem;font-weight:700">
+                                      <i class="bi bi-check2-all me-1"></i> <span data-i18n="button.select_all">Select all</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Steps Tab -->
+              <div id="tab-steps" style="display:none">
+                <div class="step-timeline" id="sdStepsList"></div>
+              </div>
+
+              <!-- Places Tab -->
+              <div id="tab-places" style="display:none">
+                <div id="sdPlacesList" class="mb-3"></div>
+                <a href="nearest.html" class="btn btn-brand mt-2">
+                                  <i class="bi bi-map me-1"></i> <span data-i18n="places.map">View interactive map</span>
+                </a>
+              </div>
+
+              <!-- Tips Tab -->
+              <div id="tab-tips" style="display:none">
+                <div id="sdTipsList"></div>
+                <div class="mt-3 p-3 rounded-3" style="background:var(--info-light);border:1px solid rgba(14,165,233,.2)">
+                  <small class="text-info fw-bold"><i class="bi bi-info-circle me-1"></i>
+                  <span data-i18n="tips.notice">Notice: information is for guidance only. Always verify with the official authority.</span>
+                  </small>
+                </div>
+              </div>
+
+              <!-- FAQ Tab -->
+              <div id="tab-faq" style="display:none">
+                <div id="sdFaqList"></div>
+                <div class="mt-4 p-3 rounded-3 text-center" style="background:var(--primary-light);border:1px solid rgba(26,58,143,.15)">
+                    <p class="mb-2 small fw-bold text-primary" data-i18n="faq.prompt">Have another question?</p>
+                  <a href="chatbot.html" class="btn btn-brand btn-sm">
+                      <i class="bi bi-robot me-1"></i> <span data-i18n="chatbot.ask">Ask the assistant</span>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- RIGHT: Sidebar -->
+          <div class="col-lg-4">
+
+            <!-- Start Service Card -->
+            <div class="sd-sidebar-card" style="background:var(--gradient);border:none" id="sdStartCard">
+            <h6 class="text-white fw-black mb-1" data-i18n="service-details.start_card_title">🚀 Start this service now</h6>
+            <p class="small mb-3" style="color:rgba(255,255,255,.75)" id="sdStartCardDesc" data-i18n="service-details.start_card_desc">Click to open the official service portal</p>
+              <a id="sdStartBtnSidebar" href="#" target="_blank" class="btn-start-service d-inline-flex" style="font-size:.88rem;padding:.6rem 1.3rem">
+                <i class="bi bi-box-arrow-up-left"></i>
+              <span id="sdStartBtnLabel" data-i18n="service-details.start_card_button">Go to official site</span>
+              </a>
+            </div>
+
+            <!-- Fees Card -->
+            <div class="sd-sidebar-card">
+              <h6><i class="bi bi-cash-stack me-2 text-success"></i>تقدير الرسوم</h6>
+              <div id="sdFeeDetails"></div>
+            </div>
+
+            <!-- Share Card -->
+            <div class="sd-sidebar-card no-print">
+              <h6><i class="bi bi-share me-2 text-primary"></i>مشاركة الخدمة</h6>
+              <div class="d-flex flex-wrap gap-2">
+                <a class="share-btn" id="shareWhatsapp" href="#" target="_blank">
+                  <i class="bi bi-whatsapp text-success"></i> واتساب
+                </a>
+                <a class="share-btn" id="shareFacebook" href="#" target="_blank">
+                  <i class="bi bi-facebook text-primary"></i> فيسبوك
+                </a>
+                <button class="share-btn" onclick="copyServiceLink()">
+                  <i class="bi bi-link-45deg"></i> نسخ الرابط
+                </button>
+              </div>
+            </div>
+
+            <!-- Related Services -->
+            <div class="sd-sidebar-card">
+              <h6><i class="bi bi-grid me-2 text-accent"></i>خدمات مشابهة</h6>
+              <div id="sdRelated"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div><!-- /sdMain -->
+
+    <!-- ERROR STATE -->
+    <div id="sdError" style="display:none" class="container py-5 text-center">
+      <i class="bi bi-exclamation-triangle display-1 text-warning"></i>
+      <h3 class="mt-3" data-i18n-ar="الخدمة غير موجودة" data-i18n-en="الخدمة غير موجودة">الخدمة غير موجودة</h3>
+      <p class="text-muted" data-i18n-ar="لم نجد الخدمة التي تبحث عنها." data-i18n-en="لم نجد الخدمة التي تبحث عنها.">لم نجد الخدمة التي تبحث عنها.</p>
+      <a href="services.html" class="btn btn-brand">
+        <i class="bi bi-grid me-1"></i> تصفح جميع الخدمات
+      </a>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="assets/js/data.js?v=3.8"></script>
+    <script src="assets/js/db.js?v=3.8"></script>
+    <script src="assets/js/config.js?v=3.8"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+
+    <script>
+      /* ═══════════════ Service Details Engine ═══════════════ */
+
+      let currentService = null;
+      let currentChecklist = [];
+      let allServicesCache = [];
+
+      /* ── helpers ── */
+      function qs(k) {
+        return new URLSearchParams(location.search).get(k);
+      }
+
+      /* ── Bilingual Service Data Map ── */
+      const SERVICE_EN = {
+        'birth-certificate': {
+          name: 'Birth Certificate',
+          desc: 'Extract a computerized birth certificate (permanent or transferred) for any Egyptian citizen.',
+          longDesc: 'The birth certificate is the most important official document proving a citizen\'s identity. It can be extracted from civil registry offices or electronically through the Egypt Digital Portal.',
+          docs: ['Original National ID card of one of the parents (or the person if adult)', 'Receipt of extraction fees', 'Request form stamped by the Civil Registry office', 'For transferred: National ID + original marriage contract'],
+          steps: ['Visit Egypt Digital Portal (digital.gov.eg) or nearest civil registry office', 'Login or create an account on the portal (for online request)', 'Select "Birth Certificate Extraction" and enter required data', 'Pay fees electronically or at the office', 'Receive certificate immediately at office or within 3 days by mail'],
+          duration: '30 minutes to 3 business days',
+          places: ['Civil Registry offices in all Egyptian districts', 'Selected Egypt Post offices', 'Egypt Digital Portal digital.gov.eg'],
+          tips: ['Keep multiple copies as it\'s required for many procedures', 'Online extraction is faster and saves time', 'If original data is lost, you can extract a permanent replacement'],
+          faqs: [{q:'Do I need a power of attorney for someone else?', a:'No, if the request is for the certificate owner, parents, or direct children.'},{q:'What is the validity of a birth certificate?', a:'Lifetime — it does not expire.'},{q:'Can I get it without the father or mother?', a:'Yes, using the marriage contract and one parent\'s ID.'}]
+        },
+        'national-id': {
+          name: 'National ID Card',
+          desc: 'Extract a new National ID card for the first time or renew it after expiry.',
+          longDesc: 'The National ID card is the primary official document for every Egyptian citizen. Used in all governmental, banking, and official transactions.',
+          docs: ['Original computerized birth certificate', 'Recent personal photo (6×4 cm, white background)', 'Recent electricity/gas/water bill (last 3 months) for proof of residence', 'For renewal: expired old card', 'Form 11 Civil Status (from office)'],
+          steps: ['Book an online appointment via Ministry of Interior (moi.gov.eg)', 'Gather all required documents before going', 'Go to the Civil Status office for your residence area', 'Pay fees (145 EGP) and submit documents', 'Receive a collection receipt and wait for notification', 'Collect the card on the specified date'],
+          duration: '15 to 30 business days',
+          places: ['Civil Status offices in all Egyptian governorates', 'Citizen Service Centers'],
+          tips: ['Verify the birth certificate is valid before applying', 'Personal photos must have white background — colored backgrounds are rejected', 'Late penalty fee of 100 EGP after 6 months from expiry'],
+          faqs: [{q:'How long is the card valid?', a:'7 years. Renewed free or with late fees depending on case.'},{q:'Is there a late fee?', a:'Yes, 100 EGP penalty after 6 months from expiry.'},{q:'What if I lose the card?', a:'Go to the police station to file a loss report, then apply for a replacement with additional fees.'}]
+        },
+        'family-record': {
+          name: 'Family Record',
+          desc: 'Extract a family record or family statement stamped from the Civil Registry.',
+          docs: ['National ID card of the record holder', 'Payment receipt'],
+          steps: ['Go to the Civil Registry office in your district', 'Present your National ID card', 'Request the family record form and pay fees', 'Receive it immediately'],
+          duration: 'Same day (30 minutes to 1 hour)',
+          places: ['Civil Registry offices'],
+          tips: ['Also available at some citizen service centers', 'Check that your data is updated before extraction'],
+          faqs: [{q:'What is the difference between a family record and family statement?', a:'A family record covers all family members. A family statement is issued for one person and proves their relationships.'}]
+        },
+        'marriage-certificate': {
+          name: 'Marriage / Divorce Certificate',
+          desc: 'Extract a marriage or divorce certificate matching the original.',
+          docs: ['National ID card', 'Original certificate details (record number and location)'],
+          steps: ['Go to Civil Registry office', 'Provide original certificate details', 'Pay fees', 'Collect certificate'],
+          duration: '1 business day',
+          places: ['Civil Registry offices', 'Egypt Digital Portal'],
+          tips: ['Verify record details before the request'],
+          faqs: [{q:'Do I need a power of attorney?', a:'No, if you are a party to the marriage or divorce contract.'}]
+        },
+        'death-certificate': {
+          name: 'Death Certificate',
+          desc: 'Extract a computerized death certificate for an Egyptian citizen.',
+          docs: ['National ID of the requester', 'Deceased\'s name and National ID (if known)', 'Death report from hospital or physician'],
+          steps: ['Register the death at the Civil Registry within 30 days', 'Go to the Civil Registry office', 'Pay fees and submit documents', 'Collect certificate'],
+          duration: '1 business day',
+          places: ['Civil Registry offices'],
+          tips: ['Death must be registered within 30 days to avoid penalties'],
+          faqs: [{q:'What if death was not registered on time?', a:'Requires Public Prosecution approval and legal proceedings. Consult a lawyer.'}]
+        },
+        'passport': {
+          name: 'Passport Issuance / Renewal',
+          desc: 'Issue or renew an Egyptian passport for travel abroad.',
+          longDesc: 'Passports are issued or renewed at the Passports and Immigration office in the governorate or local police station. Processing time ranges from 3 to 15 business days.',
+          docs: ['Valid National ID (original + copy)', '4 recent personal photos (white background)', 'Previous passport (for renewal)', 'Military status document for males', 'Degree certificate or profession proof'],
+          steps: ['Go to the Passports and Immigration office or authorized police station', 'Submit the required documents', 'Pay fees', 'Receive a tracking receipt', 'Collect your passport after the specified period'],
+          duration: '3 to 15 business days',
+          places: ['Passports and Immigration offices in all governorates', 'Authorized police stations'],
+          tips: ['Check military status before applying', 'Book an appointment online if available to avoid waiting'],
+          faqs: [{q:'Can I apply urgently?', a:'Yes, there is an urgent fee of 335 EGP instead of the regular fee.'},{q:'What is the minimum age for a passport?', a:'No minimum age — children can have their own passports.'}]
+        },
+        'driving-license': {
+          name: 'Driving License',
+          desc: 'Issue a new driving license or renew an existing one.',
+          docs: ['National ID (original + copy)', 'Medical fitness report from authorized physician', 'Previous license (for renewal)', '4 personal photos'],
+          steps: ['Go to the Traffic Department for your governorate', 'Submit medical fitness report', 'Pass the theory and practical exams (for new license)', 'Pay fees', 'Collect the license'],
+          duration: '1 to 5 business days (renewal) / 1 to 3 months (new)',
+          places: ['Traffic Departments in all governorates'],
+          tips: ['Medical fitness report is mandatory for renewal', 'Driving school enrollment required for new license'],
+          faqs: [{q:'What is the license validity period?', a:'3 years for private vehicles, 1 year for commercial vehicles.'},{q:'Can I renew an expired license?', a:'Yes, with an additional late fee.'}]
+        },
+        'vehicle-license': {
+          name: 'Vehicle Registration Renewal',
+          desc: 'Renew vehicle registration license annually.',
+          docs: ['National ID', 'Previous vehicle license', 'Vehicle insurance certificate', 'Traffic violations clearance certificate'],
+          steps: ['Pay any pending traffic violations', 'Get vehicle insurance', 'Go to the Traffic Department', 'Submit documents and pay fees', 'Collect the new license'],
+          duration: '1 to 3 business days',
+          places: ['Traffic Departments'],
+          tips: ['Renew before expiry to avoid late fees', 'Some traffic offices offer online payment'],
+          faqs: [{q:'What is the late renewal penalty?', a:'100 EGP per month late.'}]
+        },
+        'criminal-record': {
+          name: 'Criminal Record (Fiche)',
+          desc: 'Extract a criminal record certificate (Fiche w Tashbih) for employment or official use.',
+          docs: ['National ID (original + copy)', 'Application form from the office'],
+          steps: ['Go to the nearest police station or prosecution office', 'Submit your National ID', 'Pay fees', 'Receive the certificate immediately or within 1 day'],
+          duration: 'Same day to 1 business day',
+          places: ['Police stations', 'General Prosecution offices'],
+          tips: ['Some employers require notarized copies', 'Available electronically via some government portals'],
+          faqs: [{q:'How long is it valid?', a:'Usually 3 months for official use.'}]
+        },
+        'commercial-register': {
+          name: 'Commercial Register',
+          desc: 'Extract or renew the commercial register for companies and businesses.',
+          docs: ['National ID of owner/partners', 'Articles of Association (for companies)', 'Signed application form', 'Proof of business address'],
+          steps: ['Go to the Commercial Register office in your governorate', 'Submit documents and fill the application', 'Pay fees', 'Receive the register after processing'],
+          duration: '3 to 7 business days',
+          places: ['Commercial Register offices at the General Authority for Investment'],
+          tips: ['Register must be renewed annually', 'Electronic registration available on GAFI portal'],
+          faqs: [{q:'What is the renewal period?', a:'Annual renewal is mandatory.'}]
+        },
+        'tax-card': {
+          name: 'Tax Card',
+          desc: 'Extract or renew the tax registration card for taxpayers.',
+          docs: ['National ID', 'Commercial Register (if applicable)', 'Rental contract or ownership proof for business address'],
+          steps: ['Visit the Egyptian Tax Authority', 'Fill registration form', 'Submit documents', 'Collect tax card after processing'],
+          duration: '1 to 3 business days',
+          places: ['Egyptian Tax Authority offices'],
+          tips: ['Tax card is required for commercial activities'],
+          faqs: [{q:'Is the tax card mandatory?', a:'Yes, for all businesses and self-employed individuals.'}]
+        }
+      };
+
+      /* ── Get bilingual field with English fallback ── */
+      function getServiceField(service, field) {
+        if (!service) return '';
+        const lang = getLang();
+        const globalMap = window.SERVICE_TEXT_EN || {};
+        const globalValue = globalMap[service.id]?.[field];
+        if (lang === 'en' && globalValue !== undefined) return globalValue;
+        if (lang === 'en') {
+          const en = SERVICE_EN[service.id];
+          if (en && en[field] !== undefined) return en[field];
+        }
+        return service[field];
+      }
+
+      function fmtFee(fees) {
+              // fees may be an object or a simple string/number; normalize to readable string
+              if (!fees) return getLang() === 'en' ? '0 EGP' : '0 ج';
+              if (typeof fees === 'string') return fees;
+              if (fees.default === 0) return getLang() === 'en' ? 'Free 🆓' : 'مجاني 🆓';
+              // Use fmtCurrency helper for consistent language-aware formatting
+              return fmtCurrency(fees.default);
+            }
+
+            // Format a single numeric currency value according to current language
+            function fmtCurrency(amount) {
+              if (amount === null || amount === undefined) return '';
+              // If an object (fees), delegate to fmtFee
+              if (typeof amount === 'object') return fmtFee(amount);
+              const num = Number(amount);
+              if (isNaN(num)) return String(amount);
+              const isEn = getLang() === 'en';
+              const locale = isEn ? 'en-EG' : 'ar-EG';
+              const formatted = num.toLocaleString(locale);
+              return isEn ? `${formatted} EGP` : `${formatted} ج`;
+            }
+
+            function sanitize(s) {
+        const d = document.createElement('div');
+        d.textContent = s || '';
+        return d.innerHTML;
+      }
+
+      function copyServiceLink() {
+        navigator.clipboard.writeText(location.href).then(() => toast(t('common.copied'), 'success'));
+      }
+
+      /* ── Tab Switching ── */
+      function switchTab(tab, el) {
+        document.querySelectorAll('[id^="tab-"]').forEach(t => t.style.display = 'none');
+        document.querySelectorAll('#sdTabs .nav-link').forEach(a => a.classList.remove('active'));
+        document.getElementById('tab-' + tab).style.display = 'block';
+        el.classList.add('active');
+      }
+
+      /* ── FAQ Toggle ── */
+      function toggleFaq(el) {
+        el.closest('.faq-item').classList.toggle('open');
+      }
+
+      /* ── Checklist ── */
+      function toggleCheck(idx) {
+        const pos = currentChecklist.indexOf(idx);
+        if (pos >= 0) currentChecklist.splice(pos, 1);
+        else currentChecklist.push(idx);
+        saveChecklist();
+        renderChecklist();
+      }
+
+      function checkAll() {
+        if (!currentService) return;
+        currentService.docs.forEach((_, i) => { if (!currentChecklist.includes(i)) currentChecklist.push(i); });
+        saveChecklist();
+        renderChecklist();
+      }
+
+      function resetChecklist() {
+        currentChecklist = [];
+        saveChecklist();
+        renderChecklist();
+      }
+
+      async function saveChecklist() {
+        const user = Auth.current();
+        const userEmail = user ? user.email : 'guest';
+        if (typeof DB !== 'undefined') {
+          await DB.saveChecklist({ id: currentService.id + '_' + userEmail, serviceId: currentService.id, doneIndices: currentChecklist, updatedAt: Date.now() });
+        }
+      }
+
+      function renderChecklist() {
+        const docs = currentService.docs || [];
+        const done = currentChecklist.length;
+        const total = docs.length || 1;
+        const pct = Math.round((done / total) * 100);
+
+        document.getElementById('sdProgText').textContent = pct + '%';
+        document.getElementById('sdProgBar').style.width = pct + '%';
+
+        document.getElementById('sdDocsList').innerHTML = docs.map((d, i) => {
+          const checked = currentChecklist.includes(i);
+          return `
+            <div class="doc-check-item ${checked ? 'checked' : ''}" onclick="toggleCheck(${i})">
+              <div class="check-icon"><i class="bi bi-check2"></i></div>
+              <span class="doc-label" data-i18n-ar="${sanitize(d)}" data-i18n-en="${sanitize(d)}">${sanitize(d)}</span>
+            </div>`;
+        }).join('');
+
+        if (pct === 100 && docs.length > 0) {
+          toast('🎉 ممتاز! جميع المستندات جاهزة. يمكنك الآن ابدأ الخدمة!', 'success');
+        }
+      }
+
+      /* ── Main Init ── */
+      async function initServiceDetails() {
+        const serviceId = qs('id');
+        allServicesCache = await getAllServices();
+        currentService = allServicesCache.find(x => x.id === serviceId);
+
+        const loadingEl = document.getElementById('sdLoading');
+        const mainEl = document.getElementById('sdMain');
+        const errorEl = document.getElementById('sdError');
+
+        if (!currentService) {
+          loadingEl.style.display = 'none';
+          errorEl.style.display = 'block';
+          return;
+        }
+
+        const s = currentService;
+
+        // Page meta
+        document.getElementById('sdCrumb').textContent = s.name;
+        document.title = s.name + ' | DocuMind';
+
+        // Save to recently viewed
+        const rv = JSON.parse(localStorage.getItem('recent') || '[]').filter(x => x !== s.id);
+        rv.unshift(s.id);
+        localStorage.setItem('recent', JSON.stringify(rv.slice(0, 5)));
+
+        // Load checklist
+        const user = Auth.current();
+        const userEmail = user ? user.email : 'guest';
+        if (typeof DB !== 'undefined') {
+          const cl = await DB.getChecklist(s.id, userEmail);
+          currentChecklist = (cl && cl.doneIndices) ? cl.doneIndices : [];
+        }
+
+        // ── Hero ──
+        const isEn = getLang() === 'en';
+        document.getElementById('sdIcon').className = 'bi ' + (s.icon || 'bi-file-earmark-text');
+        document.getElementById('sdTitle').textContent = getServiceField(s, 'name') || s.name;
+        document.getElementById('sdDesc').textContent = getServiceField(s, 'desc') || s.desc || '';
+
+        // Badges
+        const diffClass = s.difficultyColor === 'success' ? 'diff-easy' : s.difficultyColor === 'warning' ? 'diff-medium' : 'diff-hard';
+        document.getElementById('sdBadges').innerHTML = `
+          <span class="sd-badge cat"><i class="bi bi-tag"></i> ${sanitize(s.category)}</span>
+          ${s.online
+            ? `<span class="sd-badge online"><span class="online-pulse"></span> ${t('service.available_online')}</span>`
+            : `<span class="sd-badge offline"><i class="bi bi-building"></i> ${t('service.in_person')}</span>`}
+          ${s.difficulty ? `<span class="sd-badge ${diffClass}"><i class="bi bi-bar-chart"></i> ${sanitize(s.difficulty)}</span>` : ''}
+        `;
+
+        // Info Strip
+        const fees = s.fees || {};
+        const durationText = getServiceField(s, 'duration') || s.duration || '?';
+        document.getElementById('sdInfoStrip').innerHTML = `
+          <div class="sd-info-card">
+            <span class="sd-info-val" data-i18n-ar="${fmtCurrency(fees.default)}" data-i18n-en="${fmtCurrency(fees.default)}">${fmtCurrency(fees.default)}</span>
+            <div class="sd-info-lbl" data-i18n-ar="${fees.default === 0 ? t(&#39;common.free&#39;) : t(&#39;info.egp_approx&#39;)}" data-i18n-en="${fees.default === 0 ? t(&#39;common.free&#39;) : t(&#39;info.egp_approx&#39;)}">${fees.default === 0 ? t('common.free') : t('info.egp_approx')}</div>
+          </div>
+          <div class="sd-info-card">
+            <span class="sd-info-val" style="font-size:1rem" data-i18n-ar="${sanitize(durationText)}" data-i18n-en="${sanitize(durationText)}">${sanitize(durationText)}</span>
+            <div class="sd-info-lbl" data-i18n-ar="${t(&#39;info.processing_time&#39;)}" data-i18n-en="${t(&#39;info.processing_time&#39;)}">${t('info.processing_time')}</div>
+          </div>
+          <div class="sd-info-card">
+            <span class="sd-info-val" data-i18n-ar="${(getServiceField(s, &#39;docs&#39;) || s.docs || []).length}" data-i18n-en="${(getServiceField(s, &#39;docs&#39;) || s.docs || []).length}">${(getServiceField(s, 'docs') || s.docs || []).length}</span>
+            <div class="sd-info-lbl" data-i18n-ar="${t(&#39;info.documents_required&#39;)}" data-i18n-en="${t(&#39;info.documents_required&#39;)}">${t('info.documents_required')}</div>
+          </div>
+          <div class="sd-info-card">
+            <span class="sd-info-val" data-i18n-ar="${(getServiceField(s, &#39;steps&#39;) || s.steps || []).length}" data-i18n-en="${(getServiceField(s, &#39;steps&#39;) || s.steps || []).length}">${(getServiceField(s, 'steps') || s.steps || []).length}</span>
+            <div class="sd-info-lbl" data-i18n-ar="${t(&#39;info.steps&#39;)}" data-i18n-en="${t(&#39;info.steps&#39;)}">${t('info.steps')}</div>
+          </div>
+        `;
+
+        // Start Button (In-App Interactive Modal Runner)
+        const btnMain = document.getElementById('sdStartBtn');
+        const btnSide = document.getElementById('sdStartBtnSidebar');
+
+        btnMain.href = 'javascript:void(0)';
+        btnMain.removeAttribute('target');
+        btnMain.onclick = e => {
+          e.preventDefault();
+          launchInAppService(s.id);
+        };
+
+        btnSide.href = 'javascript:void(0)';
+        btnSide.removeAttribute('target');
+        btnSide.onclick = e => {
+          e.preventDefault();
+          launchInAppService(s.id);
+        };
+
+        document.getElementById('sdStartBtnLabel').textContent = t('start.interactive_label');
+        document.getElementById('sdStartCardDesc').textContent = isEn
+          ? 'Click to open the interactive assistant to complete and save your request'
+          : 'اضغط لفتح المساعد التفاعلي لإنجاز وحفظ طلبك داخل المنصة';
+
+        // Long Description
+        document.getElementById('sdLongDesc').textContent = getServiceField(s, 'longDesc') || s.longDesc || s.desc || '';
+
+        // Share buttons
+        const encoded = encodeURIComponent(s.name + ' — ' + location.href);
+        document.getElementById('shareWhatsapp').href = `https://wa.me/?text=${encoded}`;
+        document.getElementById('shareFacebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}`;
+
+        // Fees sidebar
+        const feesHtml = buildFeesHtml(s.fees);
+        document.getElementById('sdFeeDetails').innerHTML = feesHtml;
+
+        // Render Checklist
+        renderChecklist();
+
+        // Steps
+        const stepsData = getServiceField(s, 'steps') || s.steps || [];
+        document.getElementById('sdStepsList').innerHTML = stepsData.map((st, i) => `
+          <div class="step-item">
+            <div class="step-num" data-i18n-ar="${i + 1}" data-i18n-en="${i + 1}">${i + 1}</div>
+            <div class="step-content">
+              <h6>${isEn ? 'Step' : 'الخطوة'} ${i + 1}</h6>
+              <p data-i18n-ar="${sanitize(st)}" data-i18n-en="${sanitize(st)}">${sanitize(st)}</p>
+            </div>
+          </div>
+        `).join('') || `<p class="text-muted" data-i18n-ar="${isEn ? &#39;No detailed steps for this service.&#39; : &#39;لا توجد خطوات مفصلة لهذه الخدمة.&#39;}" data-i18n-en="${isEn ? &#39;No detailed steps for this service.&#39; : &#39;لا توجد خطوات مفصلة لهذه الخدمة.&#39;}">${isEn ? 'No detailed steps for this service.' : 'لا توجد خطوات مفصلة لهذه الخدمة.'}</p>`;
+
+        // Places
+        const placesData = getServiceField(s, 'places') || s.places || [];
+        document.getElementById('sdPlacesList').innerHTML = placesData.map(p =>
+          `<span class="place-chip"><i class="bi bi-geo-alt-fill"></i>${sanitize(p)}</span>`
+        ).join('') || `<p class="text-muted" data-i18n-ar="${isEn ? &#39;No specific locations.&#39; : &#39;لا توجد أماكن محددة.&#39;}" data-i18n-en="${isEn ? &#39;No specific locations.&#39; : &#39;لا توجد أماكن محددة.&#39;}">${isEn ? 'No specific locations.' : 'لا توجد أماكن محددة.'}</p>`;
+
+        // Tips
+        const tipsData = getServiceField(s, 'tips') || s.tips || [];
+        document.getElementById('sdTipsList').innerHTML = (tipsData && tipsData.length)
+          ? tipsData.map(t => `
+            <div class="tip-item">
+              <i class="bi bi-lightbulb-fill"></i>
+              <p data-i18n-ar="${sanitize(t)}" data-i18n-en="${sanitize(t)}">${sanitize(t)}</p>
+            </div>`).join('')
+          : `<p class="text-muted" data-i18n-ar="${isEn ? &#39;No additional tips for this service.&#39; : &#39;لا توجد نصائح إضافية لهذه الخدمة.&#39;}" data-i18n-en="${isEn ? &#39;No additional tips for this service.&#39; : &#39;لا توجد نصائح إضافية لهذه الخدمة.&#39;}">${isEn ? 'No additional tips for this service.' : 'لا توجد نصائح إضافية لهذه الخدمة.'}</p>`;
+
+        // FAQs
+        const faqsData = getServiceField(s, 'faqs') || s.faqs || [];
+        document.getElementById('sdFaqList').innerHTML = (faqsData && faqsData.length)
+          ? faqsData.map(f => `
+            <div class="faq-item">
+              <div class="faq-q" onclick="toggleFaq(this)">
+                <span data-i18n-ar="${sanitize(f.q)}" data-i18n-en="${sanitize(f.q)}">${sanitize(f.q)}</span>
+                <i class="bi bi-plus-circle-fill"></i>
+              </div>
+              <div class="faq-a" data-i18n-ar="${sanitize(f.a)}" data-i18n-en="${sanitize(f.a)}">${sanitize(f.a)}</div>
+            </div>`).join('')
+          : `<p class="text-muted" data-i18n-ar="${isEn ? &#39;No FAQs for this service yet.&#39; : &#39;لا توجد أسئلة شائعة لهذه الخدمة حالياً.&#39;}" data-i18n-en="${isEn ? &#39;No FAQs for this service yet.&#39; : &#39;لا توجد أسئلة شائعة لهذه الخدمة حالياً.&#39;}">${isEn ? 'No FAQs for this service yet.' : 'لا توجد أسئلة شائعة لهذه الخدمة حالياً.'}</p>`;
+
+        // Related services (same category)
+        const related = allServicesCache
+          .filter(x => x.id !== s.id && x.category === s.category)
+          .slice(0, 4);
+        document.getElementById('sdRelated').innerHTML = related.length
+          ? related.map(r => `
+            <a href="service-details.html?id=${r.id}" class="related-card">
+              <div class="related-icon"><i class="bi ${r.icon || 'bi-file-earmark-text'}"></i></div>
+              <div>
+                <div class="related-name" data-i18n-ar="${sanitize(getServiceField(r, &#39;name&#39;) || r.name)}" data-i18n-en="${sanitize(getServiceField(r, &#39;name&#39;) || r.name)}">${sanitize(getServiceField(r, 'name') || r.name)}</div>
+                <div class="related-cat" data-i18n-ar="${sanitize(r.category)}" data-i18n-en="${sanitize(r.category)}">${sanitize(r.category)}</div>
+              </div>
+            </a>`).join('')
+          : `<p class="text-muted small" data-i18n-ar="${isEn ? &#39;No related services currently.&#39; : &#39;لا توجد خدمات مشابهة حالياً.&#39;}" data-i18n-en="${isEn ? &#39;No related services currently.&#39; : &#39;لا توجد خدمات مشابهة حالياً.&#39;}">${isEn ? 'No related services currently.' : 'لا توجد خدمات مشابهة حالياً.'}</p>`;
+
+        // Show main content
+        loadingEl.style.display = 'none';
+        mainEl.style.display = 'block';
+
+        AOS.init({ duration: 600, once: true, offset: 50 });
+      }
+
+      /* ── Fee Details Builder ── */
+      function buildFeesHtml(fees) {
+        if (!fees) return '<p class="text-muted small" data-i18n-ar="لا تتوفر معلومات الرسوم." data-i18n-en="لا تتوفر معلومات الرسوم.">لا تتوفر معلومات الرسوم.</p>';
+
+        let rows = '';
+        if (fees.default === 0) {
+          rows += `<div class="d-flex justify-content-between py-2 border-bottom">
+            <span class="small text-muted" data-i18n-ar="الرسوم الأساسية" data-i18n-en="الرسوم الأساسية">الرسوم الأساسية</span>
+            <span class="fw-bold text-success" data-i18n-ar="مجاني 🆓" data-i18n-en="مجاني 🆓">مجاني 🆓</span>
+          </div>`;
+        } else if (fees.default !== undefined) {
+          rows += `<div class="d-flex justify-content-between py-2 border-bottom">
+            <span class="small text-muted" data-i18n-ar="الرسوم الأساسية" data-i18n-en="الرسوم الأساسية">الرسوم الأساسية</span>
+            <span class="fw-bold text-primary" data-i18n-ar="${fmtCurrency(fees.default)}" data-i18n-en="${fmtCurrency(fees.default)}">${fmtCurrency(fees.default)}</span>
+          </div>`;
+        }
+        if (fees.urgent) {
+          rows += `<div class="d-flex justify-content-between py-2 border-bottom">
+            <span class="small text-muted" data-i18n-ar="نسخة مستعجلة" data-i18n-en="نسخة مستعجلة">نسخة مستعجلة</span>
+            <span class="fw-bold text-warning" data-i18n-ar="${fmtCurrency(fees.urgent)}" data-i18n-en="${fmtCurrency(fees.urgent)}">${fmtCurrency(fees.urgent)}</span>
+          </div>`;
+        }
+        if (fees.professional) {
+          rows += `<div class="d-flex justify-content-between py-2 border-bottom">
+            <span class="small text-muted" data-i18n-ar="مهنية / تجارية" data-i18n-en="مهنية / تجارية">مهنية / تجارية</span>
+            <span class="fw-bold text-warning" data-i18n-ar="${fmtCurrency(fees.professional)}" data-i18n-en="${fmtCurrency(fees.professional)}">${fmtCurrency(fees.professional)}</span>
+          </div>`;
+        }
+        if (fees.monthlySubscription) {
+          rows += `<div class="d-flex justify-content-between py-2 border-bottom">
+            <span class="small text-muted" data-i18n-ar="اشتراك شهري" data-i18n-en="اشتراك شهري">اشتراك شهري</span>
+            <span class="fw-bold text-info" style="font-size:.8rem" data-i18n-ar="${fees.monthlySubscription}" data-i18n-en="${fees.monthlySubscription}">${fees.monthlySubscription}</span>
+          </div>`;
+        }
+        if (fees.percentage) {
+          rows += `<div class="d-flex justify-content-between py-2 border-bottom">
+            <span class="small text-muted" data-i18n-ar="نسبة" data-i18n-en="نسبة">نسبة</span>
+            <span class="fw-bold text-danger" style="font-size:.8rem" data-i18n-ar="${fees.percentage}" data-i18n-en="${fees.percentage}">${fees.percentage}</span>
+          </div>`;
+        }
+
+        return `<div data-i18n-ar="${rows}" data-i18n-en="${rows}">${rows}</div>
+          <p class="text-muted mt-2 mb-0" style="font-size:.73rem">
+            <i class="bi bi-info-circle me-1"></i>
+            الرسوم تقريبية للاسترشاد فقط. تحقق من الجهة الرسمية.
+          </p>`;
+      }
+
+      /* ── Start ── */
+      window.addEventListener('documind:lang-changed', () => {
+        if (currentService) initServiceDetails();
+      });
+      document.addEventListener('DOMContentLoaded', initServiceDetails);
+    </script>
+
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+  </body>
+</html>
+

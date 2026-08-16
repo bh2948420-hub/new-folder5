@@ -1,0 +1,379 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title data-i18n-ar="لوحة المشرف والإدارة 🛡️ | DocuMind" data-i18n-en="Admin Dashboard 🛡️ | DocuMind">لوحة المشرف والإدارة 🛡️ | DocuMind</title>
+    <meta
+      content="Admin management portal for services, registered users, and messages."
+      name="description"
+    />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+
+    <meta property="og:site_name" content="DocuMind" />
+
+    <meta property="og:type" content="website" />
+
+    <meta property="og:locale" content="ar_EG" />
+
+    <meta property="og:locale:alternate" content="en_US" />
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h2 class="section-title mb-0">
+            <span data-i18n="admin.admin.panel">لوحة المشرف والإدارة</span>
+          </h2>
+          <p class="text-muted mb-0" data-i18n-ar="إدارة الخدمات، المستخدمين المسجلين، والتقارير المباشرة." data-i18n-en="Manage services, registered users, and live reports.">إدارة الخدمات، المستخدمين المسجلين، والتقارير المباشرة.</p>
+        </div>
+        <button class="btn btn-brand" data-bs-toggle="modal" data-bs-target="#addServiceModal">
+          <i class="bi bi-plus-circle me-1"></i>
+          <span data-i18n-ar="إضافة خدمة جديدة" data-i18n-en="Add new service">إضافة خدمة جديدة</span>
+        </button>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6">
+          <div class="card-brand stat">
+            <h3 id="sc">15</h3>
+            <p class="mb-0 text-muted"><span data-i18n="admin.service">إجمالي الخدمات</span></p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card-brand stat">
+            <h3 id="uc">0</h3>
+            <p class="mb-0 text-muted"><span data-i18n="admin.user">مستخدم مسجّل</span></p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card-brand stat">
+            <h3 id="oc">20</h3>
+            <p class="mb-0 text-muted"><span data-i18n="admin.office">مكتب حكومي</span></p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card-brand stat">
+            <h3 id="mc">0</h3>
+            <p class="mb-0 text-muted"><span data-i18n="admin.message">رسالة تواصل</span></p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="nav nav-tabs mb-3">
+        <li class="nav-item">
+          <a class="nav-link active" data-bs-toggle="tab" href="#tabS">
+            <i class="bi bi-grid me-1"></i>
+            <span data-i18n="nav.services">إدارة الخدمات</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-bs-toggle="tab" href="#tabU">
+            <i class="bi bi-people me-1"></i>
+            <span data-i18n="admin.users">المستخدمون</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-bs-toggle="tab" href="#tabM">
+            <i class="bi bi-envelope me-1"></i>
+            <span data-i18n="admin.messages">الرسائل والتقارير</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="tab-content card-brand p-3">
+        <!-- Services tab -->
+        <div class="tab-pane fade show active" id="tabS">
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th><span data-i18n="auth.name">الاسم</span></th>
+                  <th><span data-i18n="admin.classification">التصنيف</span></th>
+                  <th><span data-i18n="admin.fees">الرسوم القياسية</span></th>
+                  <th><span data-i18n="admin.online">أونلاين</span></th>
+                  <th class="text-end" data-i18n-ar="إجراءات" data-i18n-en="إجراءات">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="sb"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Users tab -->
+        <div class="tab-pane fade" id="tabU">
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th><span data-i18n="auth.name">الاسم</span></th>
+                  <th><span data-i18n="admin.mail">البريد</span></th>
+                  <th><span data-i18n="auth.phone">الهاتف</span></th>
+                  <th data-i18n-ar="تاريخ التسجيل" data-i18n-en="تاريخ التسجيل">تاريخ التسجيل</th>
+                  <th class="text-end" data-i18n-ar="حذف" data-i18n-en="حذف">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="ub"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Messages tab -->
+        <div class="tab-pane fade" id="tabM">
+          <div id="mb"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Add New Service -->
+    <div class="modal fade" id="addServiceModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">
+              <i class="bi bi-plus-circle text-primary me-2"></i>
+              <span data-i18n-ar="إضافة خدمة حكومية جديدة" data-i18n-en="Add a government service">إضافة خدمة حكومية جديدة</span>
+            </h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <form
+            id="addSrvForm"
+            onsubmit="
+              event.preventDefault();
+              saveNewService();
+            "
+          >
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label small fw-bold">
+                  اسم الخدمة
+                  <span class="text-danger" data-i18n-ar="*" data-i18n-en="*">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nsName"
+                  required
+                  placeholder="مثال: تصريح سفر للخارج" data-i18n-ph data-i18n-ar="مثال: تصريح سفر للخارج" data-i18n-en="Example: travel permit abroad"
+                />
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label class="form-label small fw-bold">
+                    التصنيف
+                    <span class="text-danger" data-i18n-ar="*" data-i18n-en="*">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nsCat"
+                    required
+                    placeholder="جوازات وهجرة / مرور..."
+                  />
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-bold">
+                    الرسوم (جنيه)
+                    <span class="text-danger" data-i18n-ar="*" data-i18n-en="*">*</span>
+                  </label>
+                  <input type="number" class="form-control" id="nsFee" required placeholder="250" />
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold" data-i18n-ar="الوصف المختصر" data-i18n-en="الوصف المختصر">الوصف المختصر</label>
+                <textarea
+                  class="form-control"
+                  id="nsDesc"
+                  rows="2"
+                  placeholder="وصف الخدمة ومتطلباتها الأساسية..."
+                ></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold" data-i18n-ar="المستندات المطلوبة (تفصل بينها بفواصل)" data-i18n-en="المستندات المطلوبة (تفصل بينها بفواصل)">المستندات المطلوبة (تفصل بينها بفواصل)</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nsDocs"
+                  placeholder="أصل بطاقة الرقم القومي، صورة شخصية"
+                />
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="nsOnline" />
+                <label class="form-check-label small" for="nsOnline" data-i18n-ar="الخدمة متاحة إلكترونياً (أونلاين)" data-i18n-en="الخدمة متاحة إلكترونياً (أونلاين)">الخدمة متاحة إلكترونياً (أونلاين)</label>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-brand w-100" type="submit" data-i18n-ar="حفظ الخدمة بالمنصة" data-i18n-en="حفظ الخدمة بالمنصة">حفظ الخدمة بالمنصة</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script>
+      async function loadAdminData() {
+        if (typeof Auth !== 'undefined' && !Auth.requireAdmin()) return;
+
+        const users = await DB.getAllUsers();
+        const allServices = await getAllServices();
+        const dbMsgs = await DB.getContactMessages();
+        const localMsgs = JSON.parse(localStorage.getItem('msgs') || '[]');
+        const msgs = [...dbMsgs, ...localMsgs];
+
+        document.getElementById('sc').textContent = allServices.length;
+        document.getElementById('uc').textContent = users.length;
+        document.getElementById('mc').textContent = msgs.length;
+
+        // Render Services
+        document.getElementById('sb').innerHTML = allServices
+          .map(
+            s => `
+    <tr>
+      <td class="fw-bold" data-i18n-ar="${sanitizeHTML(s.name)}" data-i18n-en="${sanitizeHTML(s.name)}">${sanitizeHTML(s.name)}</td>
+      <td><span class="badge-soft" data-i18n-ar="${sanitizeHTML(s.category)}" data-i18n-en="${sanitizeHTML(s.category)}">${sanitizeHTML(s.category)}</span></td>
+      <td class="fw-bold text-primary-brand" data-i18n-ar="${fmtEGP((s.fees &amp;&amp; s.fees.default) || 0)}" data-i18n-en="${fmtEGP((s.fees &amp;&amp; s.fees.default) || 0)}">${fmtEGP((s.fees && s.fees.default) || 0)}</td>
+      <td>${s.online ? '<span class="text-success" data-i18n-ar="✓ أونلاين" data-i18n-en="✓ أونلاين">✓ أونلاين</span>' : '<span class="text-secondary" data-i18n-ar="✗ حضوري" data-i18n-en="✗ حضوري">✗ حضوري</span>'}</td>
+      <td class="text-end">
+        ${s.isCustom ? `<button class="btn btn-sm btn-outline-danger" onclick="deleteCustomSrv('${s.id}')"><i class="bi bi-trash"></i></button>` : '<span class="text-muted small" data-i18n-ar="أساسية" data-i18n-en="أساسية">أساسية</span>'}
+      </td>
+    </tr>`
+          )
+          .join('');
+
+        // Render Users
+        document.getElementById('ub').innerHTML =
+          users
+            .map(
+              u => `
+    <tr>
+      <td class="fw-bold" data-i18n-ar="${sanitizeHTML(u.name)}" data-i18n-en="${sanitizeHTML(u.name)}">${sanitizeHTML(u.name)}</td>
+      <td data-i18n-ar="${sanitizeHTML(u.email)}" data-i18n-en="${sanitizeHTML(u.email)}">${sanitizeHTML(u.email)}</td>
+      <td data-i18n-ar="${sanitizeHTML(u.phone || &#39;-&#39;)}" data-i18n-en="${sanitizeHTML(u.phone || &#39;-&#39;)}">${sanitizeHTML(u.phone || '-')}</td>
+      <td data-i18n-ar="${new Date(u.createdAt || Date.now()).toLocaleDateString(&#39;ar-EG&#39;)}" data-i18n-en="${new Date(u.createdAt || Date.now()).toLocaleDateString(&#39;ar-EG&#39;)}">${new Date(u.createdAt || Date.now()).toLocaleDateString('ar-EG')}</td>
+      <td class="text-end">
+        <button class="btn btn-sm btn-outline-danger" onclick="deleteUserRecord('${u.email}')"><i class="bi bi-person-x"></i></button>
+      </td>
+    </tr>`
+            )
+            .join('') ||
+          '<tr><td colspan="5" class="text-center text-muted py-4" data-i18n-ar="لا يوجد مستخدمون مسجلون بعد." data-i18n-en="لا يوجد مستخدمون مسجلون بعد.">لا يوجد مستخدمون مسجلون بعد.</td></tr>';
+
+        // Render Messages
+        document.getElementById('mb').innerHTML =
+          msgs
+            .map(
+              m => `
+    <div class="card-brand mb-2 p-3">
+      <div class="d-flex justify-content-between">
+        <strong data-i18n-ar="${sanitizeHTML(m.name)}" data-i18n-en="${sanitizeHTML(m.name)}">${sanitizeHTML(m.name)}</strong>
+        <span class="text-muted small" data-i18n-ar="${sanitizeHTML(m.email)}" data-i18n-en="${sanitizeHTML(m.email)}">${sanitizeHTML(m.email)}</span>
+      </div>
+      <h6 class="mt-2 text-primary-brand">${sanitizeHTML(m.subject || 'بدون عنوان')}</h6>
+      <p class="mb-0 text-muted small" data-i18n-ar="${sanitizeHTML(m.msg)}" data-i18n-en="${sanitizeHTML(m.msg)}">${sanitizeHTML(m.msg)}</p>
+    </div>`
+            )
+            .join('') || '<p class="text-center text-muted py-4" data-i18n-ar="لا توجد رسائل واردة." data-i18n-en="لا توجد رسائل واردة.">لا توجد رسائل واردة.</p>';
+      }
+
+      async function saveNewService() {
+        const name = document.getElementById('nsName').value.trim();
+        const cat = document.getElementById('nsCat').value.trim();
+        const fee = parseInt(document.getElementById('nsFee').value) || 0;
+        const desc = document.getElementById('nsDesc').value.trim();
+        const docs = document
+          .getElementById('nsDocs')
+          .value.split(',')
+          .map(d => d.trim())
+          .filter(Boolean);
+        const online = document.getElementById('nsOnline').checked;
+
+        const newSrv = {
+          id: 'custom_' + Date.now(),
+          name,
+          category: cat,
+          fees: { default: fee },
+          desc,
+          docs: docs.length ? docs : ['أصل بطاقة الرقم القومي'],
+          online,
+          isCustom: true,
+          icon: 'bi-stars',
+          duration: '1-3 أيام عمل',
+          steps: ['تقديم الطلب بالجهة المختصة', 'سداد الرسوم', 'استلام المستند'],
+          places: ['الجهة الحكومية المختصة'],
+          faqs: [],
+        };
+
+        await DB.saveCustomService(newSrv);
+        toast('تمت إضافة الخدمة بنجاح 🎉', 'success');
+
+        const modal = bootstrap.Modal.getInstance(document.getElementById('addServiceModal'));
+        if (modal) modal.hide();
+
+        loadAdminData();
+      }
+
+      async function deleteCustomSrv(id) {
+        if (confirm('حذف هذه الخدمة؟')) {
+          await DB.deleteCustomService(id);
+          toast('تم حذف الخدمة', 'info');
+          loadAdminData();
+        }
+      }
+
+      async function deleteUserRecord(email) {
+        if (confirm(`حذف حساب المستخدم (${email})؟`)) {
+          await DB.deleteUser(email);
+          toast('تم حذف الحساب', 'info');
+          loadAdminData();
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', loadAdminData);
+    </script>
+  
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>
+

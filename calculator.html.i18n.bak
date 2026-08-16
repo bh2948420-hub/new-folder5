@@ -1,0 +1,213 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title data-i18n-ar="حاسبة الرسوم الحكومية 🧮 | DocuMind" data-i18n-en="Fees Calculator 🧮 | DocuMind">حاسبة الرسوم الحكومية 🧮 | DocuMind</title>
+    <meta
+      content="احسب التكلفة الإجمالية والتقريبية لإصدار المستندات والخدمات الحكومية."
+      name="description"
+    />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+
+    <meta property="og:site_name" content="DocuMind" />
+
+    <meta property="og:type" content="website" />
+
+    <meta property="og:locale" content="ar_EG" />
+
+    <meta property="og:locale:alternate" content="en_US" />
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <h2 class="section-title text-center mb-1">
+            <span data-i18n="nav.calc">حاسبة الرسوم الحكومية</span>
+          </h2>
+          <p class="text-muted text-center mb-4">
+            <span data-i18n="calculator.select.services.and.see.the.approximate">
+              اختر الخدمات المعنية وشوف إجمالي التكلفة التقريبية مع خيارات المستعجل والمحافظة.
+            </span>
+          </p>
+
+          <div class="card-brand p-4">
+            <!-- Controls -->
+            <div class="row g-3 mb-4 pb-3 border-bottom">
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">
+                  <i class="bi bi-geo-alt me-1 text-primary"></i>
+                  المحافظة
+                </label>
+                <select class="form-select" id="govSelect" onchange="draw()">
+                  <option value="default" data-i18n-ar="كل المحافظات (الرسوم القياسية)" data-i18n-en="All governorates (standard fees)">كل المحافظات (الرسوم القياسية)</option>
+                  <option value="cairo" data-i18n-ar="القاهرة" data-i18n-en="Cairo">القاهرة</option>
+                  <option value="giza" data-i18n-ar="الجيزة" data-i18n-en="Giza">الجيزة</option>
+                  <option value="alex" data-i18n-ar="الإسكندرية" data-i18n-en="Alexandria">الإسكندرية</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">
+                  <i class="bi bi-lightning-charge me-1 text-warning"></i>
+                  نوع المعاملة
+                </label>
+                <select class="form-select" id="speedSelect" onchange="draw()">
+                  <option value="1" data-i18n-ar="عادية (المواعيد الرسمية القياسية)" data-i18n-en="Normal (standard official schedules)">عادية (المواعيد الرسمية القياسية)</option>
+                  <option value="1.5" data-i18n-ar="مستعجلة (تسليم فوري / VIP +50%)" data-i18n-en="Urgent (instant / VIP +50%)">مستعجلة (تسليم فوري / VIP +50%)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="rows"></div>
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <button class="btn btn-outline-brand" onclick="addRow()">
+                <i class="bi bi-plus-lg me-1"></i>
+                <span data-i18n="calculator.add.a.service">إضافة خدمة</span>
+              </button>
+              <button class="btn btn-sm btn-outline-secondary" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i>
+               <span data-i18n-ar="طباعة البيان" data-i18n-en="Print statement">طباعة البيان</span>
+              </button>
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded">
+              <div>
+                <h5 class="mb-0 fw-bold">
+                  <span data-i18n="calculator.total">إجمالي التكلفة التقديرية</span>
+                </h5>
+                <small class="text-muted">شاملة رسوم الخدمات المختارة</small>
+              </div>
+              <h2 class="mb-0 text-primary-brand fw-black" id="total">
+                <span data-i18n="calculator.0.pounds">0 جنيه</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="alert alert-info small text-center mt-3 mb-0">
+            <i class="bi bi-info-circle me-1"></i>
+            <span data-i18n="calculator.fees.are.approximate.for.guidance.only">
+              الرسوم استرشادية وتقريبية وفقاً للتحديثات الأخيرة للجهات الحكومية المعنية.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script>
+      let availableServices = [];
+      let rows = [];
+
+      async function initCalculator() {
+        availableServices = await getAllServices();
+        if (availableServices.length > 0) {
+          rows.push({ sid: availableServices[0].id, qty: 1 });
+        }
+        draw();
+      }
+
+      function addRow() {
+        if (availableServices.length > 0) {
+          rows.push({ sid: availableServices[0].id, qty: 1 });
+          draw();
+        }
+      }
+
+      function getServiceFee(service, govKey, multiplier) {
+        if (!service || !service.fees) return 0;
+        const baseFee =
+          service.fees[govKey] !== undefined ? service.fees[govKey] : service.fees.default || 0;
+        return Math.round(baseFee * multiplier);
+      }
+
+      function draw() {
+        const govKey = document.getElementById('govSelect').value;
+        const speedMult = parseFloat(document.getElementById('speedSelect').value) || 1;
+
+        const rowsContainer = document.getElementById('rows');
+        rowsContainer.innerHTML = rows
+          .map((r, i) => {
+            const s = availableServices.find(x => x.id === r.sid) || availableServices[0];
+            const unitFee = getServiceFee(s, govKey, speedMult);
+            const subtotal = unitFee * r.qty;
+
+            return `
+      <div class="row g-2 mb-3 align-items-center card-brand p-2" data-aos="fade-up">
+        <div class="col-md-5">
+          <select class="form-select" onchange="rows[${i}].sid=this.value;draw()">
+            ${availableServices.map(srv => `<option value="${srv.id}" ${srv.id === r.sid ? 'selected' : ''}>${sanitizeHTML(srv.name)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="col-md-2 col-6">
+          <input type="number" min="1" max="10" value="${r.qty}" class="form-control" onchange="rows[${i}].qty=Math.max(1, +this.value||1);draw()">
+        </div>
+        <div class="col-md-3 col-6 text-center">
+          <span class="text-muted small d-block">الوحدة: ${fmtEGP(unitFee)}</span>
+          <strong class="text-primary-brand">${fmtEGP(subtotal)}</strong>
+        </div>
+        <div class="col-md-2 text-end">
+          <button class="btn btn-sm btn-outline-danger" onclick="rows.splice(${i},1);draw()"><i class="bi bi-trash me-1"></i> حذف</button>
+        </div>
+      </div>`;
+          })
+          .join('');
+
+        const grandTotal = rows.reduce((acc, r) => {
+          const s = availableServices.find(x => x.id === r.sid) || availableServices[0];
+          return acc + getServiceFee(s, govKey, speedMult) * r.qty;
+        }, 0);
+
+        document.getElementById('total').textContent = fmtEGP(grandTotal);
+      }
+
+      document.addEventListener('DOMContentLoaded', initCalculator);
+    </script>
+  
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>

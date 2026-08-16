@@ -1,0 +1,215 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title data-i18n-ar="المدفوعات | DocuMind" data-i18n-en="Payments | DocuMind">المدفوعات | DocuMind</title>
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css" id="bootstrapCSS">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+    <style>
+      .pay-hero { border-radius:18px; padding:2rem; background:linear-gradient(135deg,#0f172a,#111827); color:#fff; border:1px solid rgba(255,255,255,0.06) }
+      .plan-card { border-radius:14px; padding:1.2rem; border:1px solid var(--border); background:var(--surface); }
+    </style>
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <div class="container py-4">
+      <div class="row g-4 mb-4">
+        <div class="col-12">
+          <div class="pay-hero d-flex align-items-center gap-3">
+            <div style="width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0">💳</div>
+            <div>
+              <h2 class="fw-bold mb-1" data-i18n-ar="الدفع والاشتراكات" data-i18n-en="Payments & Subscriptions">الدفع والاشتراكات</h2>
+              <p class="mb-0 text-white-50" data-i18n-ar="إدارة خطط الاشتراك، طرق الدفع، والفواتير — نظام مدفوعات مستقل عن DocuMind Drive." data-i18n-en="Manage subscriptions, payment methods and invoices — a payments area separated from DocuMind Drive.">إدارة خطط الاشتراك، طرق الدفع، والفواتير — نظام مدفوعات مستقل عن DocuMind Drive.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <h5 class="fw-bold mb-3" data-i18n-ar="الخطط المتاحة" data-i18n-en="Available plans">الخطط المتاحة</h5>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="plan-card text-center">
+                <h6 class="fw-bold" data-i18n-ar="الخطة المجانية" data-i18n-en="Free plan">الخطة المجانية<br><small class="text-muted" data-i18n-ar="مجاني" data-i18n-en="Free">Free</small></h6>
+                <p class="mb-2 text-muted" data-i18n-ar="مساحة تخزين محلية محدودة • ميزات أساسية" data-i18n-en="Limited storage • Basic features">مساحة تخزين محلية محدودة • ميزات أساسية</p>
+                <div class="fw-bold">15 GB</div>
+                <div class="mt-3"><button class="btn btn-outline-primary" disabled data-i18n-ar="مجاني" data-i18n-en="Free">مجاني</button></div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="plan-card text-center">
+                <h6 class="fw-bold" data-i18n-ar="خطة Pro" data-i18n-en="Pro plan">خطة Pro<br><small class="text-muted" data-i18n-ar="اشتراك شهري" data-i18n-en="Monthly subscription">اشتراك شهري</small></h6>
+                <p class="mb-2 text-muted" data-i18n-ar="مساحة أكبر • ميزات متقدمة • دعم أولوي" data-i18n-en="More storage • advanced features • priority support">مساحة أكبر • ميزات متقدمة • دعم أولوي</p>
+                <div class="fw-bold" data-i18n-ar="السعر عبر لوحة الإدارة" data-i18n-en="Pricing via admin panel">السعر عبر لوحة الإدارة</div>
+                <div class="mt-3"><button class="btn btn-primary" onclick="subscribePro()" data-i18n-ar="الاشتراك في Pro" data-i18n-en="Subscribe Pro">الاشتراك في Pro</button></div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="plan-card text-center">
+                <h6 class="fw-bold" data-i18n-ar="Business" data-i18n-en="Business">Business</h6>
+                <p class="mb-2 text-muted" data-i18n-ar="تسعير مخصص للشركات — تواصل معنا" data-i18n-en="Custom pricing for businesses — contact us">تسعير مخصص للشركات — تواصل معنا</p>
+                <div class="fw-bold" data-i18n-ar="تسعير مخصص" data-i18n-en="Custom pricing">تسعير مخصص</div>
+                <div class="mt-3"><a href="#contact-sales" class="btn btn-outline-secondary" data-i18n-ar="اتصل بالمبيعات" data-i18n-en="Contact sales">اتصل بالمبيعات</a></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Promo & Mock Pay (Standalone payment actions) -->
+          <div class="mt-4">
+            <div class="card p-3 mb-3">
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <h6 class="fw-bold mb-1" data-i18n-ar="تفعيل كود تجريبي / شحن فوري (محاكاة)" data-i18n-en="Apply promo code / Instant top-up (simulation)">تفعيل كود تجريبي / شحن فوري (محاكاة)</h6>
+                  <div class="small text-muted" data-i18n-ar="ادخل الكود لتفعيل PRO أو استخدم الشحن التجريبي بالدفع لمحاكاة تفعيل اشتراك." data-i18n-en="Enter a code to activate PRO, or use the mock checkout to simulate a payment activation.">ادخل الكود لتفعيل PRO أو استخدم الشحن التجريبي بالدفع لمحاكاة تفعيل اشتراك.</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="small text-muted" id="walletBalanceLabel" data-i18n-ar="رصيد المحفظة:" data-i18n-en="Wallet balance:">رصيد المحفظة:</div>
+                  <div class="fw-bold" id="walletBalanceMain">--</div>
+                </div>
+              </div>
+
+              <div class="row g-2 align-items-center mt-3">
+                <div class="col-md-7">
+                  <input id="promoInputMain" class="form-control" data-i18n-ph data-i18n-ar="أدخل الكود التجريبي هنا" data-i18n-en="Enter promo code here" placeholder="أدخل الكود التجريبي هنا" />
+                </div>
+                <div class="col-md-2">
+                  <button id="promoApplyBtnMain" class="btn btn-outline-primary w-100" data-i18n-ar="تفعيل الكود" data-i18n-en="Apply code">تفعيل الكود</button>
+                </div>
+                <div class="col-md-3 text-md-end">
+                  <button id="mockPayBtnMain" class="btn btn-primary" data-i18n-ar="محاكاة دفع 250 EGP" data-i18n-en="Simulate 250 EGP payment">محاكاة دفع 250 EGP</button>
+                </div>
+              </div>
+              <div class="mt-2 small text-muted" data-i18n-ar="الأكواد المتاحة: DOCUMIND-TRIAL-PRO, DOCUMIND-2026, FREEPRO" data-i18n-en="Available codes: DOCUMIND-TRIAL-PRO, DOCUMIND-2026, FREEPRO">الأكواد المتاحة: DOCUMIND-TRIAL-PRO, DOCUMIND-2026, FREEPRO</div>
+            </div>
+
+            <h5 class="fw-bold mb-2" data-i18n-ar="السجلات والمعاملات" data-i18n-en="Records & Transactions">السجلات والمعاملات</h5>
+            <p class="text-muted" data-i18n-ar="لا توجد مدفوعات مثبتة بعد. عند ربط مزود دفع حقيقي، ستظهر هنا المعاملات الموثقة، تاريخ التجديد، والفواتير المدعومة." data-i18n-en="No confirmed payments yet. When a real payment provider is connected, documented transactions, renewal dates and invoices will appear here.">لا توجد مدفوعات مثبتة بعد. عند ربط مزود دفع حقيقي، ستظهر هنا المعاملات الموثقة، تاريخ التجديد، والفواتير المدعومة.</p>
+            <div class="alert alert-secondary mb-0" role="alert">
+              <strong data-i18n-ar="لا توجد سجلات دفع" data-i18n-en="No payment history yet">No payment history yet.</strong>
+              <div class="small mt-1" data-i18n-ar="لم يتم تأكيد أي مدفوعات من الخادم بعد" data-i18n-en="No payments have been confirmed by the backend yet.">No payments have been confirmed by the backend yet.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <h5 class="fw-bold mb-3" data-i18n-ar="حالة مزود الدفع" data-i18n-en="Payment provider status">حالة مزود الدفع</h5>
+          <div class="list-group">
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold" data-i18n-ar="Paymob" data-i18n-en="Paymob">Paymob</div>
+                <small class="text-muted" data-i18n-ar="مزود دفع مصري" data-i18n-en="Egyptian payment provider">Egyptian payment provider</small>
+              </div>
+              <span class="badge bg-secondary rounded-pill" data-i18n-ar="غير مكوّن" data-i18n-en="Not configured">Not configured</span>
+            </div>
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold" data-i18n-ar="Visa / Mastercard" data-i18n-en="Visa / Mastercard">Visa / Mastercard</div>
+                <small class="text-muted" data-i18n-ar="مدفوعات بالبطاقة" data-i18n-en="Card payments">Card payments</small>
+              </div>
+              <span class="badge bg-secondary rounded-pill" data-i18n-ar="قيد الانتظار" data-i18n-en="Pending">Pending</span>
+            </div>
+          </div>
+
+          <div class="mt-4">
+          <p class="text-muted" data-i18n-ar="الاشتراك الحقيقي لا يُفعل من الواجهة فقط. يجب أن يتم إنشاء الجلسة، والتحقق من الدفع، وتحديث الاشتراك من الخادم عبر webhook ومعتمدات مزود الدفع الحقيقي." data-i18n-en="Real subscription activation cannot be completed from the frontend alone. A server must create sessions, verify payments, and update subscriptions via webhooks and provider credentials.">الاشتراك الحقيقي لا يُفعل من الواجهة فقط. يجب أن يتم إنشاء الجلسة، والتحقق من الدفع، وتحديث الاشتراك من الخادم عبر webhook ومعتمدات مزود الدفع الحقيقي.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 text-center">
+        <a href="wallet.html" class="btn btn-outline-brand" data-i18n-ar="العودة إلى الخزنة (Drive)" data-i18n-en="Back to Vault (Drive)">العودة إلى الخزنة (Drive)</a>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js?v=3.7" defer></script>
+    <script src="assets/js/db.js?v=3.7" defer></script>
+    <script src="assets/js/config.js?v=3.7" defer></script>
+    <script src="assets/js/theme.js?v=5.5" defer></script>
+    <script src="assets/js/main.js?v=5.5" defer></script>
+    <script src="assets/js/payments.js?v=1.0" defer></script>
+    <script>
+      function subscribePro(){
+        // Open the PRO unlock modal (payments.js provides it) or redirect to mock pay flow
+        if (typeof checkPro === 'function') {
+          // show modal
+          try{ new bootstrap.Modal(document.getElementById('proUnlockModal')).show(); }catch(e){ location.href='pay.html'; }
+        } else {
+          alert(getLang && getLang() === 'ar' ? 'لم يتم ربط مزود دفع حقيقي بعد. تفعيل الاشتراك الحقيقي يتطلب إعداد مفاتيح Paymob وwebhook على الخادم.' : 'No real payment provider is connected yet. Real subscription activation requires Paymob credentials and backend webhook setup.');
+        }
+      }
+    </script>
+
+    <script>
+      // Wire promo + mock pay buttons on the standalone pay page
+      function updateWalletDisplay(){
+        try{
+          const balEl = document.getElementById('walletBalanceMain');
+          const u = (typeof Auth !== 'undefined' && Auth.current) ? (Auth.current() || {}) : {};
+          const bal = (u.walletBalance || 0);
+          if (balEl && typeof window.formatMoney === 'function') balEl.textContent = window.formatMoney(bal);
+        }catch(e){ console.error(e); }
+      }
+
+      async function initPayPage(){
+        updateWalletDisplay();
+
+        // promo apply
+        const promoBtn = document.getElementById('promoApplyBtnMain');
+        const promoInput = document.getElementById('promoInputMain');
+        if (promoBtn && promoInput){
+          promoBtn.addEventListener('click', async ()=>{
+            const code = promoInput.value.trim().toUpperCase();
+            if (!code) return toast && toast((getLang && getLang() === 'ar') ? 'أدخل الكود' : 'Enter code', 'warning');
+            if (typeof window.applyPromoCode === 'function'){
+              const ok = await window.applyPromoCode(code);
+              if (ok){ updateWalletDisplay(); }
+            } else {
+              toast && toast((getLang && getLang() === 'ar') ? 'وظيفة التفعيل غير متوفرة' : 'Activation not available', 'danger');
+            }
+          });
+        }
+
+        // mock pay
+        const mockBtn = document.getElementById('mockPayBtnMain');
+        if (mockBtn){
+          mockBtn.addEventListener('click', async ()=>{
+            if (typeof window.mockCardCheckout === 'function'){
+              mockBtn.disabled = true;
+              await window.mockCardCheckout(250);
+              mockBtn.disabled = false;
+              updateWalletDisplay();
+            } else {
+              toast && toast((getLang && getLang() === 'ar') ? 'محاكاة الدفع غير متاحة' : 'Mock payment not available', 'danger');
+            }
+          });
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', ()=> initPayPage());
+      window.addEventListener('documind:lang-changed', ()=>{
+        // re-run display update so currency/labels reflect current language
+        updateWalletDisplay();
+      });
+    </script>
+  </body>
+</html>

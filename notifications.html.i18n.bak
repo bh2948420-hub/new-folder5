@@ -1,0 +1,273 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title data-i18n-ar="التنبيهات 🔔 | DocuMind" data-i18n-en="Notifications 🔔 | DocuMind">التنبيهات 🔔 | DocuMind</title>
+    <meta
+      content="متابعة تنبيهات انتهاء صلاحية المستندات والبطاقات الشخصية والخدمات الحكومية."
+      name="description"
+    />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+
+    <meta property="og:site_name" content="DocuMind" />
+
+    <meta property="og:type" content="website" />
+
+    <meta property="og:locale" content="ar_EG" />
+
+    <meta property="og:locale:alternate" content="en_US" />
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h2 class="section-title mb-0">
+            <span data-i18n="notifications.alerts">التنبيهات وإشعارات الصلاحية</span>
+          </h2>
+          <p class="text-muted mb-0">متابعة مواعيد تجديد الوثائق الرسمية والتنبيهات المباشرة.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-brand btn-sm" onclick="markAllRead()">
+            <i class="bi bi-check2-all me-1"></i>
+            تحديد الكل كتمت قراءته
+          </button>
+          <button class="btn btn-outline-danger btn-sm" onclick="clearAllNotifs()">
+            <i class="bi bi-trash me-1"></i>
+            مسح التنبيهات
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div id="notList">
+            <div class="text-center py-4">
+              <div class="spinner-border text-primary" role="status"></div>
+              <p class="mt-2 text-muted">جاري فحص التنبيهات وصلاحية المستندات...</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card-brand p-3">
+            <h6 class="fw-bold mb-3">
+              <i class="bi bi-sliders me-1"></i>
+              <span data-i18n="notifications.settings">إعدادات التنبيهات</span>
+            </h6>
+            <div class="form-check form-switch mb-2">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="nCard"
+                checked
+                onchange="saveSettings()"
+              />
+              <label class="form-check-label small" for="nCard">
+                <span data-i18n="notifications.card.expiration.alert">
+                  تنبيه انتهاء البطاقة القومية
+                </span>
+              </label>
+            </div>
+            <div class="form-check form-switch mb-2">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="nLicense"
+                checked
+                onchange="saveSettings()"
+              />
+              <label class="form-check-label small" for="nLicense">
+                <span data-i18n="notifications.license.expiration.alert">
+                  تنبيه انتهاء رخصة القيادة والسيارة
+                </span>
+              </label>
+            </div>
+            <div class="form-check form-switch mb-2">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="nPlatform"
+                checked
+                onchange="saveSettings()"
+              />
+              <label class="form-check-label small" for="nPlatform">
+                <span data-i18n="notifications.platform.alerts">تنبيهات خدمات المنصة والرسوم</span>
+              </label>
+            </div>
+            <hr class="my-3" />
+            <div class="small text-muted">
+              <i class="bi bi-shield-check text-success me-1"></i>
+              يتم فحص المستندات المحفوظة بمحفظتك آلياً وإخطارك قبل انتهائها بـ 30 يوماً.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script>
+      let notifList = [];
+
+      async function loadNotifications() {
+        const user = Auth.current();
+        const dbNotifs = await DB.getNotifications();
+
+        // Dynamic document scan for expiry alerts
+        const docs = await DB.getDocuments(user ? user.email : '');
+        const now = Date.now();
+        const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
+
+        const scannedNotifs = [];
+        docs.forEach(doc => {
+          if (doc.expiryDate) {
+            const expTime = new Date(doc.expiryDate).getTime();
+            const diff = expTime - now;
+            if (diff > 0 && diff <= thirtyDaysMs) {
+              const daysLeft = Math.ceil(diff / (24 * 60 * 60 * 1000));
+              scannedNotifs.push({
+                id: 'exp_' + doc.id,
+                icon: 'bi-exclamation-triangle',
+                color: '#eab308',
+                t: `تنبيه قرب انتهاء (${doc.name})`,
+                m: `تبقى ${daysLeft} يوماً على انتهاء صلاحية المستند. سارع بحجز موعد للتجديد.`,
+                date: now,
+                read: false,
+              });
+            }
+          }
+        });
+
+        // Default system notifications if DB is empty
+        let defaultNotifs = [
+          {
+            id: 'sys_1',
+            icon: 'bi-exclamation-triangle',
+            color: '#eab308',
+            t: 'تذكير بطاقة الرقم القومي',
+            m: 'تأكد من تجديد بطاقتك الشخصية قبل مرور 6 أشهر على انتهائها لتجنب الغرامة.',
+            date: now - 3600000,
+            read: false,
+          },
+          {
+            id: 'sys_2',
+            icon: 'bi-bell',
+            color: '#2196f3',
+            t: 'تحديث جديد بالمنصة',
+            m: 'تم إضافة ميزة صانع السيرة الذاتية الذكي بالذكاء الاصطناعي والقراءة الآلية للمستندات.',
+            date: now - 86400000,
+            read: true,
+          },
+          {
+            id: 'sys_3',
+            icon: 'bi-check-circle',
+            color: '#16a34a',
+            t: 'تحديث دليل الرسوم الرسمية',
+            m: 'تم مراجعة وتحديث أسعار رسوم استخراج جوازات السفر ورخص القيادة.',
+            date: now - 172800000,
+            read: true,
+          },
+        ];
+
+        notifList = [...scannedNotifs, ...dbNotifs, ...defaultNotifs];
+        renderNotifs();
+      }
+
+      function renderNotifs() {
+        const container = document.getElementById('notList');
+        if (notifList.length === 0) {
+          container.innerHTML =
+            '<div class="text-center py-5 card-brand"><i class="bi bi-bell-slash display-3 text-muted mb-2"></i><h6>لا توجد تنبيهات حالياً</h6></div>';
+          return;
+        }
+
+        container.innerHTML = notifList
+          .map(
+            n => `
+    <div class="card-brand mb-2 p-3 d-flex gap-3 align-items-start ${n.read ? 'opacity-75' : 'border-primary'}" data-aos="fade-up">
+      <div style="width:44px;height:44px;background:${n.color}20;color:${n.color};border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <i class="bi ${n.icon} fs-4"></i>
+      </div>
+      <div class="flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center">
+          <h6 class="mb-1 fw-bold ${n.read ? '' : 'text-primary'}">${sanitizeHTML(n.t)}</h6>
+          <small class="text-muted">${new Date(n.date).toLocaleDateString('ar-EG')}</small>
+        </div>
+        <p class="text-muted mb-0 small">${sanitizeHTML(n.m)}</p>
+      </div>
+    </div>`
+          )
+          .join('');
+      }
+
+      async function markAllRead() {
+        notifList.forEach(n => (n.read = true));
+        renderNotifs();
+        toast('تم تحديد جميع التنبيهات كـ مقروءة', 'success');
+      }
+
+      async function clearAllNotifs() {
+        if (confirm('مسح كل التنبيهات؟')) {
+          await DB.clearNotifications();
+          notifList = [];
+          renderNotifs();
+          toast('تم مسح التنبيهات', 'info');
+        }
+      }
+
+      function saveSettings() {
+        const settings = {
+          card: document.getElementById('nCard').checked,
+          license: document.getElementById('nLicense').checked,
+          platform: document.getElementById('nPlatform').checked,
+        };
+        localStorage.setItem('notif_settings', JSON.stringify(settings));
+        toast('تم حفظ إعدادات التنبيهات ✓', 'success');
+      }
+
+      document.addEventListener('DOMContentLoaded', loadNotifications);
+    </script>
+  
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>

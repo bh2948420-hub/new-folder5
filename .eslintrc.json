@@ -1,0 +1,52 @@
+{
+  "env": {
+    "browser": true,
+    "es2020": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "script"
+  },
+  "globals": {
+    "bootstrap": "readonly",
+    "L": "readonly",
+    "AOS": "readonly",
+    "puter": "readonly",
+    "DB": "readonly",
+    "Auth": "readonly",
+    "AI_CONFIG": "readonly",
+    "TELEGRAM_CONFIG": "readonly",
+    "SERVICES": "readonly",
+    "OFFICES": "readonly",
+    "FAQS": "readonly",
+    "ThemeEngine": "readonly",
+    "I18N": "readonly",
+    "getAllServices": "readonly",
+    "sanitizeHTML": "readonly",
+    "toast": "readonly",
+    "t": "readonly",
+    "getLang": "readonly",
+    "setLang": "readonly",
+    "fmtEGP": "readonly",
+    "qs": "readonly",
+    "askAI": "readonly",
+    "saveAISettings": "readonly",
+    "sendToTelegram": "readonly",
+    "analyzeDocumentOCR": "readonly",
+    "summarizeDocumentText": "readonly",
+    "translateDocumentText": "readonly",
+    "generateGovernmentCV": "readonly",
+    "hashPass": "readonly",
+    "copyText": "readonly"
+  },
+  "rules": {
+    "no-unused-vars": "warn",
+    "no-undef": "error",
+    "prefer-const": "warn",
+    "no-var": "warn",
+    "eqeqeq": "warn",
+    "no-console": "off",
+    "semi": ["warn", "always"],
+    "quotes": ["warn", "single", { "avoidEscape": true }]
+  }
+}

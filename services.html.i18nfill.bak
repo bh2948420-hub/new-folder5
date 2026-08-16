@@ -1,0 +1,360 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title data-i18n-ar="دليل الخدمات الحكومية 🏛️ | DocuMind" data-i18n-en="Government Services Directory 🏛️ | DocuMind">دليل الخدمات الحكومية 🏛️ | DocuMind</title>
+    <meta content="تصفح كل الخدمات الحكومية المصرية مع الفلترة والبحث السريع." name="description" />
+    <script>
+      (function () {
+        var l = localStorage.getItem('lang') || 'ar';
+        var r = l === 'ar';
+        document.write(
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' +
+            (r ? '.rtl' : '') +
+            '.min.css">'
+        );
+        document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', l);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+
+    <meta property="og:site_name" content="DocuMind" />
+
+    <meta property="og:type" content="website" />
+
+    <meta property="og:locale" content="ar_EG" />
+
+    <meta property="og:locale:alternate" content="en_US" />
+  
+    <link rel="preload" href="assets/css/style.css?v=6.0" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" as="style">
+  </head>
+  <body>
+    <div id="nav"></div>
+    <div class="container py-4">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <a href="index.html"><span data-i18n="nav.home">الرئيسية</span></a>
+          </li>
+          <li class="breadcrumb-item active"><span data-i18n="nav.services">الخدمات</span></li>
+        </ol>
+      </nav>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-5">
+          <input
+            class="form-control form-control-lg"
+            data-i18n-ph="services.search"
+            id="q"
+            placeholder="ابحث عن خدمة…"
+          />
+        </div>
+        <div class="col-md-3">
+          <select class="form-select form-select-lg" id="cat">
+            <option data-i18n="services.all.categories" value="">كل التصنيفات</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select class="form-select form-select-lg" id="online">
+            <option data-i18n="services.everyone" value="">الكل</option>
+            <option data-i18n="services.online.only" value="1">أونلاين فقط</option>
+            <option data-i18n="services.in.person.only" value="0">حضورياً فقط</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select class="form-select form-select-lg" id="sort">
+            <option data-i18n="services.order.name" value="name">ترتيب: الاسم</option>
+            <option data-i18n="services.lowest.fees" value="fees-asc">الأقل رسوماً</option>
+            <option data-i18n="services.highest.fees" value="fees-desc">الأعلى رسوماً</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row g-4" id="grid">
+        <div class="col-12 text-center py-5">
+          <div class="spinner-border text-primary" role="status"></div>
+          <p class="mt-2 text-muted" data-i18n-ar="جاري تحميل دليل الخدمات..." data-i18n-en="جاري تحميل دليل الخدمات...">جاري تحميل دليل الخدمات...</p>
+        </div>
+      </div>
+
+      <!-- Load more container for progressive rendering -->
+      <div id="loadMoreContainer" class="text-center my-4 d-none"></div>
+
+      <div class="text-center py-5 d-none" id="empty">
+        <i class="bi bi-inbox display-1 text-muted"></i>
+        <h4 class="mt-3"><span data-i18n="services.no.results.found">لا توجد نتائج</span></h4>
+        <p class="text-muted">
+          <span data-i18n="services.try.different.search.terms">جرّب كلمات بحث مختلفة.</span>
+        </p>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="assets/js/data.js?v=3.7"></script>
+    <script src="assets/js/db.js?v=3.7"></script>
+    <script src="assets/js/config.js?v=3.7"></script>
+    <script src="assets/js/theme.js?v=5.5"></script>
+    <script src="assets/js/main.js?v=5.5"></script>
+    <script>
+      let allServicesList = [];
+      const grid = document.getElementById('grid');
+      const qI = document.getElementById('q');
+      const cI = document.getElementById('cat');
+      const oI = document.getElementById('online');
+      const sI = document.getElementById('sort');
+      const em = document.getElementById('empty');
+      const loadMoreContainer = document.getElementById('loadMoreContainer');
+      const ITEMS_PER_PAGE = 18; // number of service cards to render per page (tunable)
+      let currentPage = 0;
+      let filteredListCache = null; // cached filtered list between renders
+      // helper to create Load More button
+      function ensureLoadMoreButton(){
+        if (!loadMoreContainer) return null;
+        let btn = document.getElementById('loadMoreBtn');
+        if (!btn){
+          btn = document.createElement('button');
+          btn.id = 'loadMoreBtn';
+          btn.className = 'btn btn-outline-primary';
+          btn.textContent = getLang() === 'ar' ? 'المزيد' : 'Load more';
+          btn.addEventListener('click', () => { appendNextPage(); });
+          loadMoreContainer.appendChild(btn);
+        }
+        loadMoreContainer.classList.remove('d-none');
+        return btn;
+      }
+      function hideLoadMore(){ if (loadMoreContainer) loadMoreContainer.classList.add('d-none'); }
+      function showLoadMore(){ if (loadMoreContainer) loadMoreContainer.classList.remove('d-none'); }
+
+      const CATEGORY_EN_MAP = {
+        'أحوال مدنية': 'Civil Status',
+        'جوازات وهجرة': 'Passports & Immigration',
+        'وثائق رسمية': 'Official Documents',
+        'مرور': 'Traffic & Driving',
+        'تعليم': 'Education',
+        'توثيق ورخص': 'Notary & Licenses',
+        'شركات وأعمال': 'Business & Commercial',
+        'عقارات وأراضي': 'Real Estate & Properties',
+        'تأمينات ومعاشات': 'Pensions & Insurance',
+        'قضاء ومحاكم': 'Judicial & Courts'
+      };
+
+      async function initServicesPage() {
+        allServicesList = await getAllServices();
+        const isAr = getLang() === 'ar';
+        cI.innerHTML = `<option value="" data-i18n-ar="${isAr ? &#39;كل التصنيفات&#39; : &#39;All categories&#39;}" data-i18n-en="${isAr ? &#39;كل التصنيفات&#39; : &#39;All categories&#39;}">${isAr ? 'كل التصنيفات' : 'All categories'}</option>`;
+
+        const cats = [...new Set(allServicesList.map(s => s.category))];
+        cats.forEach(c => {
+          if (c) {
+            const label = isAr ? c : (CATEGORY_EN_MAP[c] || window.SERVICE_TEXT_EN?.[allServicesList.find(x => x.category === c)?.id]?.category || c);
+            cI.insertAdjacentHTML(
+              'beforeend',
+              `<option value="${sanitizeHTML(c)}" data-i18n-ar="${sanitizeHTML(label)}" data-i18n-en="${sanitizeHTML(label)}">${sanitizeHTML(label)}</option>`
+            );
+          }
+        });
+
+        render();
+      }
+
+      function render() {
+        // Build filtered list and render the first page only
+        const favs = JSON.parse(localStorage.getItem('favs') || '[]');
+        const isAr = getLang() === 'ar';
+
+        const list = allServicesList.filter(s => {
+          const translatedName = isAr ? s.name : (window.SERVICE_TEXT_EN?.[s.id]?.name || s.name);
+          const translatedCategory = isAr ? s.category : (window.SERVICE_TEXT_EN?.[s.id]?.category || CATEGORY_EN_MAP[s.category] || s.category);
+          const translatedDesc = isAr ? (s.desc || '') : (window.SERVICE_TEXT_EN?.[s.id]?.desc || s.desc || '');
+          const q = qI.value.trim().toLowerCase();
+          const catLabel = CATEGORY_EN_MAP[s.category] || translatedCategory;
+          if (q && !(translatedName + ' ' + translatedDesc + ' ' + translatedCategory + ' ' + catLabel).toLowerCase().includes(q)) return false;
+          if (cI.value && s.category !== cI.value) return false;
+          if (oI.value === '1' && !s.online) return false;
+          if (oI.value === '0' && s.online) return false;
+          return true;
+        });
+
+        // Apply sorting
+        if (sI.value === 'fees-asc')
+          list.sort((a, b) => ((a.fees && a.fees.default) || 0) - ((b.fees && b.fees.default) || 0));
+        if (sI.value === 'fees-desc')
+          list.sort((a, b) => ((b.fees && b.fees.default) || 0) - ((a.fees && a.fees.default) || 0));
+        if (sI.value === 'name')
+          list.sort((a, b) => (isAr ? a.name : (window.SERVICE_TEXT_EN?.[a.id]?.name || a.name)).localeCompare(isAr ? b.name : (window.SERVICE_TEXT_EN?.[b.id]?.name || b.name), isAr ? 'ar' : 'en'));
+
+        // Cache filtered list
+        filteredListCache = list;
+        currentPage = 0; // reset to first page on each render/filter change
+
+        // Render first page
+        const pageSlice = list.slice(0, ITEMS_PER_PAGE);
+        grid.innerHTML = pageSlice
+          .map((s, idx) => {
+            const isFav = favs.includes(s.id);
+            const feeVal = (s.fees && s.fees.default) || 0;
+            const categoryText = isAr ? s.category : (window.SERVICE_TEXT_EN?.[s.id]?.category || CATEGORY_EN_MAP[s.category] || s.category);
+            const serviceName = isAr ? s.name : (window.SERVICE_TEXT_EN?.[s.id]?.name || s.name);
+            const serviceDesc = isAr ? (s.desc || '') : (window.SERVICE_TEXT_EN?.[s.id]?.desc || s.desc || '');
+            const serviceDuration = isAr ? (s.duration || '?') : (window.SERVICE_TEXT_EN?.[s.id]?.duration || s.duration || '?');
+            const onlineText = isAr ? 'أونلاين' : 'Online';
+
+            // Only animate items on first page to reduce AOS work
+            const aosAttr = 'data-aos="fade-up"';
+
+            return `
+      <div class="col-md-4 col-sm-6" ${aosAttr}>
+        <a href="service-details.html?id=${s.id}" class="text-decoration-none text-reset">
+          <div class="card-brand h-100 p-3">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div class="icon-box mb-0"><i class="bi ${s.icon || 'bi-file-earmark-text'}"></i></div>
+              <button class="btn btn-sm text-muted p-1" onclick="event.preventDefault();fav('${s.id}',this)">
+                <i class="bi ${isFav ? 'bi-star-fill text-warning' : 'bi-star'}"></i>
+              </button>
+            </div>
+            <div class="mb-2">
+              <span class="badge-soft" data-i18n-ar="${sanitizeHTML(categoryText)}" data-i18n-en="${sanitizeHTML(categoryText)}">${sanitizeHTML(categoryText)}</span>
+              ${s.online ? `<span class="badge-soft badge-online ms-1" data-i18n-ar="${onlineText}" data-i18n-en="${onlineText}">${onlineText}</span>` : ''}
+            </div>
+            <h5 class="fw-bold mb-1" data-i18n-ar="${sanitizeHTML(serviceName)}" data-i18n-en="${sanitizeHTML(serviceName)}">${sanitizeHTML(serviceName)}</h5>
+            <p class="text-muted small mb-3 text-truncate" data-i18n-ar="${sanitizeHTML(serviceDesc)}" data-i18n-en="${sanitizeHTML(serviceDesc)}">${sanitizeHTML(serviceDesc)}</p>
+            <div class="d-flex justify-content-between small text-muted mt-auto pt-2 border-top">
+              <span><i class="bi bi-clock me-1"></i> ${sanitizeHTML(serviceDuration)}</span>
+              <span class="fw-bold text-primary-brand"><i class="bi bi-cash me-1"></i> ${fmtEGP(feeVal)}</span>
+            </div>
+          </div>
+        </a>
+      </div>`;
+          })
+          .join('');
+
+        em.classList.toggle('d-none', list.length > 0);
+
+        // Setup Load more
+        if (list.length > ITEMS_PER_PAGE) {
+          ensureLoadMoreButton();
+        } else {
+          hideLoadMore();
+        }
+
+        // Refresh AOS if available but limit to light call
+        if (window.AOS && typeof window.AOS.refresh === 'function') {
+          try { window.AOS.refresh(); } catch(e){}
+        }
+      }
+
+      function appendNextPage(){
+        if (!filteredListCache) return;
+        const favs = JSON.parse(localStorage.getItem('favs') || '[]');
+        const isAr = getLang() === 'ar';
+        const start = (currentPage + 1) * ITEMS_PER_PAGE;
+        const slice = filteredListCache.slice(start, start + ITEMS_PER_PAGE);
+        if (!slice || slice.length === 0) { hideLoadMore(); return; }
+
+        const html = slice.map(s => {
+          const isFav = favs.includes(s.id);
+          const feeVal = (s.fees && s.fees.default) || 0;
+          const categoryText = isAr ? s.category : (window.SERVICE_TEXT_EN?.[s.id]?.category || CATEGORY_EN_MAP[s.category] || s.category);
+          const serviceName = isAr ? s.name : (window.SERVICE_TEXT_EN?.[s.id]?.name || s.name);
+          const serviceDesc = isAr ? (s.desc || '') : (window.SERVICE_TEXT_EN?.[s.id]?.desc || s.desc || '');
+          const serviceDuration = isAr ? (s.duration || '?') : (window.SERVICE_TEXT_EN?.[s.id]?.duration || s.duration || '?');
+          const onlineText = isAr ? 'أونلاين' : 'Online';
+
+          return `
+      <div class="col-md-4 col-sm-6">
+        <a href="service-details.html?id=${s.id}" class="text-decoration-none text-reset">
+          <div class="card-brand h-100 p-3">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div class="icon-box mb-0"><i class="bi ${s.icon || 'bi-file-earmark-text'}"></i></div>
+              <button class="btn btn-sm text-muted p-1" onclick="event.preventDefault();fav('${s.id}',this)">
+                <i class="bi ${isFav ? 'bi-star-fill text-warning' : 'bi-star'}"></i>
+              </button>
+            </div>
+            <div class="mb-2">
+              <span class="badge-soft" data-i18n-ar="${sanitizeHTML(categoryText)}" data-i18n-en="${sanitizeHTML(categoryText)}">${sanitizeHTML(categoryText)}</span>
+              ${s.online ? `<span class="badge-soft badge-online ms-1" data-i18n-ar="${onlineText}" data-i18n-en="${onlineText}">${onlineText}</span>` : ''}
+            </div>
+            <h5 class="fw-bold mb-1" data-i18n-ar="${sanitizeHTML(serviceName)}" data-i18n-en="${sanitizeHTML(serviceName)}">${sanitizeHTML(serviceName)}</h5>
+            <p class="text-muted small mb-3 text-truncate" data-i18n-ar="${sanitizeHTML(serviceDesc)}" data-i18n-en="${sanitizeHTML(serviceDesc)}">${sanitizeHTML(serviceDesc)}</p>
+            <div class="d-flex justify-content-between small text-muted mt-auto pt-2 border-top">
+              <span><i class="bi bi-clock me-1"></i> ${sanitizeHTML(serviceDuration)}</span>
+              <span class="fw-bold text-primary-brand"><i class="bi bi-cash me-1"></i> ${fmtEGP(feeVal)}</span>
+            </div>
+          </div>
+        </a>
+      </div>`;
+        }).join('');
+
+        grid.insertAdjacentHTML('beforeend', html);
+        currentPage += 1;
+
+        // Hide load more if we've reached the end
+        if ((currentPage + 1) * ITEMS_PER_PAGE >= filteredListCache.length) hideLoadMore();
+
+        if (window.AOS && typeof window.AOS.refresh === 'function') {
+          try { window.AOS.refresh(); } catch(e){}
+        }
+      }
+
+      function fav(id, btn) {
+        const favs = JSON.parse(localStorage.getItem('favs') || '[]');
+        const i = favs.indexOf(id);
+        const icon = btn.querySelector('i');
+        const isAr = getLang() === 'ar';
+
+        if (i >= 0) {
+          favs.splice(i, 1);
+          icon.className = 'bi bi-star';
+          toast(isAr ? 'تم إزالة الخدمة من المفضلة' : 'Removed from favorites', 'info');
+        } else {
+          favs.push(id);
+          icon.className = 'bi bi-star-fill text-warning';
+          toast(isAr ? 'تم إضافة الخدمة للمفضلة ⭐' : 'Added to favorites ⭐', 'success');
+        }
+        localStorage.setItem('favs', JSON.stringify(favs));
+      }
+
+      // Debounce helper to avoid re-rendering on every keystroke
+      function debounce(fn, wait){
+        let t = null;
+        return function(...args){
+          clearTimeout(t);
+          t = setTimeout(()=>fn.apply(this,args), wait);
+        };
+      }
+      const debouncedRender = debounce(render, 180);
+      // Attach handlers: debounce search input, and use light debounce for selects
+      qI.addEventListener('input', debouncedRender);
+      [cI, oI, sI].forEach(e => e.addEventListener('input', debounce(render, 80)));
+      window.addEventListener('documind:lang-changed', () => {
+        initServicesPage();
+      });
+      document.addEventListener('DOMContentLoaded', initServicesPage);
+    </script>
+  
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+</body>
+</html>
+

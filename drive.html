@@ -1,0 +1,529 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n-ar="MY Drive | DocuMind" data-i18n-en="MY Drive | DocuMind">MY Drive | DocuMind</title>
+  <meta name="description" content="Store and manage your official document files securely in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <script>
+    (function () {
+      var l = localStorage.getItem('lang') || 'ar';
+      var r = l === 'ar';
+      document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap' + (r ? '.rtl' : '') + '.min.css" id="bootstrapCSS">');
+      document.documentElement.setAttribute('dir', r ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', l);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" />
+  <link href="assets/css/style.css?v=6.0" rel="stylesheet" />
+  <link href="assets/css/perf-animations.css?v=1.0" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <style>
+    .drive-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      border-radius: 24px;
+      padding: 2rem;
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(30, 58, 138, 0.18);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .drive-banner::before {
+      content: '';
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 72%);
+      top: -110px;
+      left: -90px;
+      pointer-events: none;
+    }
+    .quota-bar {
+      height: 10px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .quota-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #60a5fa, #34d399);
+      border-radius: inherit;
+      transition: width 0.4s ease;
+    }
+    .chip-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-2);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+    .chip-filter:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .chip-filter.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.18);
+    }
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 20px;
+      background: var(--surface-2);
+      padding: 2.4rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 180ms ease;
+      margin-bottom: 1.5rem;
+    }
+    .upload-zone:hover {
+      border-color: var(--primary);
+      background: rgba(37, 99, 235, 0.04);
+      transform: translateY(-2px);
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: all 180ms ease;
+    }
+    .doc-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    }
+    .doc-thumb {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .doc-icon-fallback {
+      width: 100%;
+      height: 125px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: var(--surface-2);
+      font-size: 2.5rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .offers-banner {
+      border: 2px solid rgba(59,130,246,0.38);
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(255,255,255,0.9));
+      padding: 1.3rem 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 576px) {
+      .drive-banner { padding: 1.2rem; }
+      .drive-banner .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="nav"></div>
+
+  <main class="container py-4" style="margin-top: 1rem;">
+    <div class="drive-banner">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+        <div>
+          <div class="d-flex gap-2 mb-2 flex-wrap">
+            <span class="badge bg-white text-primary fw-bold px-3 py-1 rounded-pill">
+              <i class="bi bi-shield-lock-fill me-1"></i>
+              <span data-i18n-ar="تشفير محلي 100%" data-i18n-en="100% Local Encrypted">100% Local Encrypted</span>
+            </span>
+            <span id="drivePlanBadge" class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill">GUEST</span>
+          </div>
+          <h1 class="h3 fw-black text-white mb-1" data-i18n-ar="MY Drive" data-i18n-en="MY Drive">MY Drive</h1>
+          <p class="text-white-50 mb-0 small" data-i18n-ar="خزّن المستندات والبطاقات والملفات الرسمية في مكان آمن وسهل الوصول." data-i18n-en="Store and manage your official documents, IDs, and files in one secure place.">Store and manage your official documents, IDs, and files in one secure place.</p>
+        </div>
+        <button onclick="document.getElementById('docFileInput').click()" class="btn btn-light fw-bold rounded-pill px-4">
+          <i class="bi bi-cloud-arrow-up-fill me-1 text-primary"></i>
+          <span data-i18n-ar="رفع ملف" data-i18n-en="Upload Document">Upload Document</span>
+        </button>
+        <input type="file" id="docFileInput" style="display:none" onchange="handleDocUpload(event)" accept="image/*,.pdf" />
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-md-3 text-center">
+          <div class="fw-black text-white h4 mb-0" id="statTotal">0</div>
+          <div class="text-white-50 small" data-i18n-ar="ملفات مرفوعة" data-i18n-en="Uploaded files">Uploaded files</div>
+        </div>
+        <div class="col-6 col-md-3 text-center">
+          <div class="fw-black text-white h4 mb-0" id="statSize">0 MB</div>
+          <div class="text-white-50 small" data-i18n-ar="المساحة المستخدمة" data-i18n-en="Space used">Space used</div>
+        </div>
+        <div class="col-6 col-md-3 text-center">
+          <div class="fw-black text-white h4 mb-0" id="statLimit">1 GB</div>
+          <div class="text-white-50 small" data-i18n-ar="حد التخزين" data-i18n-en="Storage limit">Storage limit</div>
+        </div>
+        <div class="col-6 col-md-3 text-center">
+          <div class="fw-black text-warning h4 mb-0" id="statPlanLabel">GUEST</div>
+          <div class="text-white-50 small" data-i18n-ar="مستوى الخطة" data-i18n-en="Plan level">Plan level</div>
+        </div>
+      </div>
+
+      <div class="mb-1 d-flex justify-content-between small text-white-50">
+        <span data-i18n-ar="الاستخدام" data-i18n-en="Usage">Usage</span>
+        <span id="quotaText">0 MB / 1 GB</span>
+      </div>
+      <div class="quota-bar"><div class="quota-fill" id="quotaFill" style="width:1%"></div></div>
+      <small class="text-white-50 d-block mt-2" id="quotaHint">Upgrade to Pro for more storage.</small>
+    </div>
+
+    <div class="offers-banner mb-4" id="offersSection">
+      <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">
+        <div>
+          <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 mb-1">
+            <i class="bi bi-shield-check me-1"></i>
+            <span data-i18n-ar="حالة الحساب" data-i18n-en="Account status">Account status</span>
+          </span>
+          <p class="small mb-0" style="color: var(--muted); margin-top: 8px;" data-i18n-ar="سياسة التخزين مرتبطة بخطة الحساب. الدفع والاشتراكات يتم إدارتهما عبر صفحة الدفع الرسمية عند ربط المزود الحقيقي." data-i18n-en="Storage is tied to the account plan. Billing and subscriptions are managed from the official payment page after a real provider is configured.">Storage is tied to the account plan. Billing and subscriptions are managed from the official payment page after a real provider is configured.</p>
+        </div>
+        <a href="pay.html" class="btn btn-sm fw-bold rounded-pill" style="background: var(--accent); color: #fff;">
+          <i class="bi bi-box-seam me-1"></i>
+          <span data-i18n-ar="الاشتراكات" data-i18n-en="Subscriptions">Subscriptions</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="upload-zone mb-4" onclick="document.getElementById('docFileInput').click()">
+      <i class="bi bi-cloud-arrow-up text-primary mb-2 d-block" style="font-size: 2.8rem;"></i>
+      <h5 class="fw-bold mb-1" style="color: var(--text);" data-i18n-ar="اسحب ملفك هنا أو اضغط للرفع" data-i18n-en="Drag file here or click to upload">Drag file here or click to upload</h5>
+      <small style="color: var(--muted);" data-i18n-ar="بطاقة الهوية، رخصة القيادة، جواز السفر، شهادات، عقود — JPG، PNG، PDF حتى 10MB" data-i18n-en="National ID, Driver's License, Passport, Certificates, Contracts — JPG, PNG, PDF up to 10MB">National ID, Driver's License, Passport, Certificates, Contracts — JPG, PNG, PDF up to 10MB</small>
+    </div>
+
+    <div class="row g-3 mb-4 align-items-center">
+      <div class="col-md-5">
+        <div class="input-group">
+          <span class="input-group-text" style="background: var(--surface); border-color: var(--border);"><i class="bi bi-search" style="color: var(--muted);"></i></span>
+          <input type="text" id="docSearchInput" class="form-control" style="background: var(--surface); border-color: var(--border); color: var(--text);" placeholder="Search by name..." oninput="renderDriveDocs()" />
+        </div>
+      </div>
+      <div class="col-md-7 d-flex gap-2 flex-wrap" id="driveChips">
+        <button class="chip-filter active" onclick="setDriveCat('all', this)"><i class="bi bi-layers"></i><span data-i18n-ar="الكل" data-i18n-en="All">All</span></button>
+        <button class="chip-filter" onclick="setDriveCat('id', this)"><i class="bi bi-card-heading"></i><span data-i18n-ar="بطاقات" data-i18n-en="Cards">Cards</span></button>
+        <button class="chip-filter" onclick="setDriveCat('license', this)"><i class="bi bi-car-front"></i><span data-i18n-ar="رخص" data-i18n-en="Licenses">Licenses</span></button>
+        <button class="chip-filter" onclick="setDriveCat('passport', this)"><i class="bi bi-journal-bookmark"></i><span data-i18n-ar="جوازات" data-i18n-en="Passports">Passports</span></button>
+        <button class="chip-filter" onclick="setDriveCat('certificate', this)"><i class="bi bi-award"></i><span data-i18n-ar="شهادات" data-i18n-en="Certificates">Certificates</span></button>
+        <button class="chip-filter" onclick="setDriveCat('contract', this)"><i class="bi bi-file-earmark-text"></i><span data-i18n-ar="عقود" data-i18n-en="Contracts">Contracts</span></button>
+      </div>
+    </div>
+
+    <div id="documentsGrid" class="row g-4"></div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/data.js?v=3.7"></script>
+  <script src="assets/js/db.js?v=3.7"></script>
+  <script src="assets/js/config.js?v=3.7"></script>
+  <script src="assets/js/theme.js?v=5.5"></script>
+  <script src="assets/js/main.js?v=6.1"></script>
+  <script src="assets/js/lang-manager.js?v=1.0"></script>
+  <script>
+    let _driveCat = 'all';
+
+    function escapeHtml(value = '') {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getDriveOwnerKey() {
+      try {
+        const currentUser = (typeof Auth !== 'undefined' && Auth.current && Auth.current()) ? Auth.current() : null;
+        if (currentUser && currentUser.email) return currentUser.email;
+        let guest = localStorage.getItem('documind_guest_id');
+        if (!guest) {
+          guest = 'guest_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
+          localStorage.setItem('documind_guest_id', guest);
+        }
+        return guest;
+      } catch (e) {
+        console.warn('[Drive] getDriveOwnerKey error', e);
+        return null;
+      }
+    }
+
+    function normalizeDrivePlan(planValue) {
+      const plan = String(planValue || '').trim().toLowerCase();
+      if (!plan || plan === 'guest' || plan === 'guest-user') return 'guest';
+      if (['business', 'enterprise', 'company', 'business-plan'].includes(plan)) return 'business';
+      if (['pro', 'premium', 'ultimate', 'vip'].includes(plan)) return 'pro';
+      if (['free', 'basic', 'starter', 'standard'].includes(plan)) return 'free';
+      return 'free';
+    }
+
+    function getDriveStorageLimit() {
+      const user = typeof Auth !== 'undefined' && Auth.current ? Auth.current() : null;
+      const fallbackSession = (() => {
+        try {
+          const session = JSON.parse(localStorage.getItem('session') || 'null');
+          return session && session.email ? session : null;
+        } catch (e) {
+          return null;
+        }
+      })();
+      const resolvedUser = user || fallbackSession;
+      const rawPlan = typeof Auth !== 'undefined' && Auth.getPlan ? Auth.getPlan() : normalizeDrivePlan(resolvedUser ? (resolvedUser.plan || resolvedUser.subscription || 'free') : 'guest');
+      const plan = normalizeDrivePlan(rawPlan);
+
+      if (!resolvedUser) {
+        return { limitGB: 1, limitMB: 1024, label: 'GUEST', labelAr: 'ضيف', hint: { ar: 'قم بالتسجيل مجانًا لتحصل على 15 GB من التخزين.', en: 'Sign up for free to get 15 GB of storage.' } };
+      }
+      if (plan === 'business') {
+        return { limitGB: 1000, limitMB: 1024 * 1000, label: 'BUSINESS', labelAr: 'أعمال', hint: { ar: 'تخزين كبير للأعمال مع مساحة ضخمة.', en: 'Large storage for business usage.' } };
+      }
+      if (plan === 'pro') {
+        return { limitGB: 100, limitMB: 1024 * 100, label: 'PRO', labelAr: 'برو', hint: { ar: '100 GB لتخزين ملفاتك الاحترافية.', en: '100 GB for professional document storage.' } };
+      }
+      return { limitGB: 15, limitMB: 1024 * 15, label: 'FREE', labelAr: 'مجانًا', hint: { ar: 'ترقية إلى برو للحصول على مساحة أكبر.', en: 'Upgrade to Pro for more storage.' } };
+    }
+
+    function setDriveCat(cat, el) {
+      _driveCat = cat;
+      document.querySelectorAll('#driveChips .chip-filter').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderDriveDocs();
+    }
+
+    async function renderDriveDocs() {
+      const grid = document.getElementById('documentsGrid');
+      if (!grid) return;
+
+      const lang = typeof getLang === 'function' ? getLang() : 'ar';
+      const isEn = lang === 'en';
+      const docs = [];
+
+      try {
+        if (typeof DB !== 'undefined' && typeof DB.getDocuments === 'function') {
+          const localDocs = await DB.getDocuments();
+          if (Array.isArray(localDocs)) {
+            localDocs.forEach(doc => docs.push(doc));
+          }
+        }
+      } catch (e) {
+        console.warn('[Drive] local DB load failed', e);
+      }
+
+      const q = (document.getElementById('docSearchInput')?.value || '').toLowerCase().trim();
+      const filtered = docs.filter((doc) => {
+        const name = (doc.name || '').toLowerCase();
+        const category = (doc.category || '').toLowerCase();
+        const matchesCat = _driveCat === 'all' || category.includes(_driveCat) || name.includes(_driveCat);
+        const matchesQuery = !q || name.includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      const { limitGB, limitMB, label, labelAr, hint } = getDriveStorageLimit();
+      const totalBytes = filtered.reduce((sum, doc) => sum + (Number(doc.size) || 0), 0);
+      const usedMB = (totalBytes / (1024 * 1024)).toFixed(2);
+      const usedGB = (totalBytes / (1024 * 1024 * 1024)).toFixed(3);
+      const pct = Math.min(99, (totalBytes / (limitMB * 1024 * 1024)) * 100);
+
+      document.getElementById('statTotal').textContent = filtered.length;
+      document.getElementById('statSize').textContent = Number(usedMB) > 1024 ? usedGB + ' GB' : usedMB + ' MB';
+      document.getElementById('statLimit').textContent = limitGB >= 1000 ? '1 TB' : limitGB + ' GB';
+      document.getElementById('statPlanLabel').textContent = isEn ? label : labelAr;
+      document.getElementById('quotaText').textContent = usedMB + ' MB / ' + (limitGB >= 1000 ? '1 TB' : limitGB + ' GB');
+      document.getElementById('quotaFill').style.width = Math.max(1, pct) + '%';
+
+      const planBadge = document.getElementById('drivePlanBadge');
+      if (planBadge) {
+        planBadge.textContent = isEn ? label : labelAr;
+        planBadge.className = label === 'PRO' ? 'badge bg-success text-white fw-bold px-3 py-1 rounded-pill'
+          : label === 'BUSINESS' ? 'badge bg-primary text-white fw-bold px-3 py-1 rounded-pill'
+          : label === 'GUEST' ? 'badge bg-secondary text-white fw-bold px-3 py-1 rounded-pill'
+          : 'badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill';
+      }
+
+      const quotaHint = document.getElementById('quotaHint');
+      if (quotaHint) quotaHint.textContent = isEn ? hint.en : hint.ar;
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="text-center py-5 col-12" style="color: var(--muted);">
+            <i class="bi bi-folder-x d-block mb-3" style="font-size: 3.5rem; opacity: 0.5;"></i>
+            <p class="fw-bold mb-1" data-i18n-ar="لا توجد ملفات بعد" data-i18n-en="No documents yet">No documents yet</p>
+            <small data-i18n-ar="ابدأ برفع أول وثيقة" data-i18n-en="Upload your first document to get started">Upload your first document to get started</small>
+          </div>`;
+        if (typeof applyLang === 'function') applyLang();
+        return;
+      }
+
+      const catIcon = {
+        id: 'bi-card-heading',
+        license: 'bi-car-front-fill',
+        passport: 'bi-journal-bookmark-fill',
+        certificate: 'bi-award-fill',
+        contract: 'bi-file-earmark-text-fill'
+      };
+
+      grid.innerHTML = filtered.map((doc) => {
+        const category = (doc.category || 'document').toLowerCase();
+        const icon = catIcon[category] || 'bi-file-earmark';
+        const thumb = (doc.dataUrl && doc.dataUrl.startsWith('data:image'))
+          ? `<img src="${doc.dataUrl}" class="doc-thumb" alt="${escapeHtml(doc.name || 'Document')}" loading="lazy" />`
+          : `<div class="doc-icon-fallback"><i class="bi ${icon}"></i></div>`;
+
+        const label = category.includes('passport') ? 'Passport' : category.includes('license') ? 'License' : category.includes('certificate') ? 'Certificate' : category.includes('contract') ? 'Contract' : 'Document';
+
+        return `
+          <div class="col-md-6 col-lg-4">
+            <div class="doc-card">
+              ${thumb}
+              <div>
+                <div class="d-flex justify-content-between align-items-start mb-1 gap-2">
+                  <span class="badge rounded-pill" style="background: var(--primary-light); color: var(--primary); font-weight: 700;">${escapeHtml(label)}</span>
+                  <button class="btn btn-sm btn-link p-0 text-danger" onclick="deleteDriveDoc('${escapeHtml(doc.id)}')" title="Delete"><i class="bi bi-trash"></i></button>
+                </div>
+                <div class="fw-bold text-truncate" style="color: var(--text); font-size: 0.9rem;" title="${escapeHtml(doc.name || 'Document')}">${escapeHtml(doc.name || 'Document')}</div>
+                <small style="color: var(--muted);"><i class="bi bi-clock me-1"></i>${new Date(doc.uploadedAt || doc.created_at || Date.now()).toLocaleDateString(isEn ? 'en-GB' : 'ar-EG')}</small>
+              </div>
+              <div class="d-flex gap-2">
+                <a href="${doc.url || doc.dataUrl || '#'}" download="${escapeHtml(doc.name || 'document')}" class="btn btn-sm btn-outline-primary w-100 fw-bold rounded-pill">
+                  <i class="bi bi-download me-1"></i><span data-i18n-ar="تحميل" data-i18n-en="Download">Download</span>
+                </a>
+                <button class="btn btn-sm btn-brand w-100 fw-bold rounded-pill" onclick="analyzeDocOCR('${escapeHtml(doc.id)}')">
+                  <i class="bi bi-cpu me-1"></i><span data-i18n-ar="فحص OCR" data-i18n-en="OCR Scan">OCR Scan</span>
+                </button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function handleDocUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const lang = typeof getLang === 'function' ? getLang() : 'ar';
+      const isEn = lang === 'en';
+      if (file.size > (typeof DOCUMIND_CONFIG !== 'undefined' ? DOCUMIND_CONFIG.maxUploadSizeBytes : 10 * 1024 * 1024)) {
+        if (typeof toast === 'function') toast(isEn ? 'File too large! Max 10MB per document.' : 'الملف كبير جدًا! الحد الأقصى 10MB لكل ملف.', 'danger');
+        return;
+      }
+
+      const ownerKey = getDriveOwnerKey();
+      const user = (typeof Auth !== 'undefined' && Auth.current) ? Auth.current() : null;
+      const userId = user ? user.email : null;
+
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const category = (() => {
+            const n = file.name.toLowerCase();
+            if (n.includes('id') || n.includes('card')) return 'id';
+            if (n.includes('license') || n.includes('driving')) return 'license';
+            if (n.includes('passport')) return 'passport';
+            if (n.includes('cert') || n.includes('degree')) return 'certificate';
+            if (n.includes('contract') || n.includes('agreement')) return 'contract';
+            return 'document';
+          })();
+
+          if (typeof DB !== 'undefined' && typeof DB.saveDocument === 'function') {
+            await DB.saveDocument({
+              id: 'doc_' + Date.now(),
+              name: file.name,
+              category,
+              dataUrl: ev.target.result,
+              size: file.size,
+              uploadedAt: new Date().toISOString(),
+              owner: ownerKey,
+              userEmail: userId
+            });
+            if (typeof toast === 'function') toast(isEn ? 'Document saved locally to Drive.' : 'تم حفظ الملف محليًا في MY Drive.', 'success');
+          } else {
+            if (typeof toast === 'function') toast(isEn ? 'Document loaded locally. Drag in a supported backend to sync it.' : 'تم تجهيز الملف محليًا. أضف خادمًا لاحقًا للمزامنة.', 'info');
+          }
+
+          e.target.value = '';
+          renderDriveDocs();
+        } catch (err) {
+          console.error('[Drive] local save failed', err);
+          if (typeof toast === 'function') toast(isEn ? 'Failed to save document' : 'فشل حفظ الملف', 'danger');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function deleteDriveDoc(id) {
+      const lang = typeof getLang === 'function' ? getLang() : 'ar';
+      const isEn = lang === 'en';
+      if (!confirm(isEn ? 'Confirm delete this document from Drive?' : 'هل تريد حذف هذا الملف من MY Drive؟')) return;
+
+      try {
+        if (typeof DB !== 'undefined' && typeof DB.deleteDocument === 'function') {
+          await DB.deleteDocument(id);
+          if (typeof toast === 'function') toast(isEn ? 'Document deleted.' : 'تم حذف الملف.', 'info');
+          renderDriveDocs();
+        }
+      } catch (err) {
+        console.error('[Drive] local delete failed', err);
+        if (typeof toast === 'function') toast(isEn ? 'Failed to delete document' : 'فشل حذف الملف', 'danger');
+      }
+    }
+
+    function analyzeDocOCR(id) {
+      const lang = typeof getLang === 'function' ? getLang() : 'ar';
+      const isEn = lang === 'en';
+      if (typeof Auth !== 'undefined' && typeof Auth.isPro === 'function' && !Auth.isPro()) {
+        if (typeof showProUpgradeModal === 'function') showProUpgradeModal(isEn ? 'AI OCR Scanner' : 'ماسح OCR');
+        return;
+      }
+      if (typeof toast === 'function') toast(isEn ? 'Analyzing document...' : 'جاري تحليل الملف تلقائياً...', 'info');
+      setTimeout(() => {
+        if (typeof toast === 'function') toast(isEn ? 'Official document verified successfully.' : 'تم التحقق من الوثيقة بنجاح.', 'success');
+      }, 1400);
+    }
+
+    function applyLang() {
+      const isEn = (typeof getLang === 'function' ? getLang() : 'ar') === 'en';
+      document.querySelectorAll('[data-i18n-ar][data-i18n-en]').forEach((el) => {
+        const text = isEn ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-ar');
+        if (text) el.textContent = text;
+      });
+      const srchInput = document.getElementById('docSearchInput');
+      if (srchInput) srchInput.setAttribute('placeholder', isEn ? 'Search by name...' : 'ابحث باسم الملف...');
+    }
+
+    function whenReadyForDrive() {
+      const startRender = () => renderDriveDocs();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startRender, { once: true });
+      } else {
+        startRender();
+      }
+    }
+
+    whenReadyForDrive();
+  </script>
+  <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js')); }</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DocuMind — محادثة ذكية متعددة الوسائط</title>
+  <link rel="stylesheet" href="assets/css/chat-ui.css">
+</head>
+<body class="dm-body">
+  <main class="chat-app">
+    <aside class="chat-sidebar">
+      <header class="sidebar-header">
+        <h2 data-i18n="ai.chat_title">محادثة الذكاء الاصطناعي</h2>
+        <div class="conv-actions">
+          <button id="newConvBtn" class="btn small">+ <span data-i18n="ai.new">جديد</span></button>
+        </div>
+      </header>
+      <div id="conversationsList" class="conversations-list"></div>
+    </aside>
+
+    <section class="chat-main">
+      <header class="chat-main-header">
+        <h3 id="convTitle" data-i18n-ar="محادثة جديدة" data-i18n-en="محادثة جديدة">محادثة جديدة</h3>
+        <div class="header-controls">
+          <button id="renameConv" class="btn tiny" data-i18n="ai.rename">إعادة تسمية</button>
+          <button id="clearConv" class="btn tiny" data-i18n="ai.clear">مسح</button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages" role="log" aria-live="polite"></div>
+
+      <div id="attachmentsPreview" class="attachments-preview"></div>
+
+      <div class="composer">
+        <label class="attach-btn" for="fileInput" data-i18n-ar="+" data-i18n-en="+">+</label>
+        <input id="fileInput" type="file" multiple hidden />
+        <div class="input-wrap">
+          <textarea id="messageInput" placeholder="اكتب رسالة..." aria-label="Message"></textarea>
+          <div class="composer-actions">
+            <button id="sendBtn" class="btn primary" data-i18n="ai.send">إرسال</button>
+            <button id="stopBtn" class="btn" style="display:none;" data-i18n="ai.stop">إيقاف</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/ai.js"></script>
+  <script src="assets/js/chat-ui.js"></script>
+</body>
+</html>
